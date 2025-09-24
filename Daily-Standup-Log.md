@@ -1,4 +1,9 @@
-## Date: 2025-09-24
+# 🗓 Daily Standup Log
+
+---
+
+<details>
+<summary>## Date: 2025-09-24</summary>
 
 ### 👤 Doyeon Kim
 - ✅ Yesterday: Created wireframes for settings screen  
@@ -24,3 +29,14 @@
 - ✅ Yesterday: Refactored database schema  
 - 🔧 Today: Update backend endpoints to match schema  
 - ⚠ Blockers: Merge conflict in DB branch  
+
+</details>
+
+---
+
+<details>
+<summary>## Date: 2025-09-25</summary>
+
+📌 다음날 로그 작성
+
+</details>
