@@ -1,10 +1,10 @@
-# 📚 Project Wiki
+# Project Wiki
 
-- [🏠 Home](Home)
+- [Home](Home)
 
-## 📌 Project Documents
+## Project Documents
 - [Requirements & Specifications](Requirements-&-Specifications)
 - [Design Documentation](Design-Documentation)
 
-## 📅 Team Collaboration
+## Team Collaboration
 - [Daily Standup Log](Daily-Standup-Log)
