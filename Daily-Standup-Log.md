@@ -46,7 +46,7 @@
 
 ### 👤 Junha Kim
 - ✅ Yesterday: Created wireframes for settings screen  
-- 🔧 Today: Start implementing frontend for settings  
+- 🔧 Today: Planned Iter#1 kickoff meeting  
 - ⚠ Blockers: None  
 
 ### 👤 Junyoung An
