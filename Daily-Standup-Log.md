@@ -55,9 +55,9 @@
 - ⚠ Blockers: Merge conflict in DB branch  
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: Refactored database schema  
-- 🔧 Today: Update backend endpoints to match schema  
-- ⚠ Blockers: Merge conflict in DB branch  
+- ✅ Yesterday: Search for korean speech dataset  
+- 🔧 Today: Investigate papers related to verbal features used to estimate uncertainty of the speech  
+- ⚠ Blockers: None  
 
 </details>
 
