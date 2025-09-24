@@ -1,5 +1,3 @@
-# 🗓 Daily Standup Log
-
 ---
 
 <details>
@@ -33,10 +31,3 @@
 </details>
 
 ---
-
-<details>
-<summary>## Date: 2025-09-25</summary>
-
-📌 다음날 로그 작성
-
-</details>
