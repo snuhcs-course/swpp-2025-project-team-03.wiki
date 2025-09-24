@@ -1,7 +1,7 @@
 ## 1. Document Revision History
 | Version | Date       | Message              |
 |---------|------------|----------------------|
-| 0.1     | YYYY-MM-DD | Initial draft created |
+| 0.1     | 2025-09-24 | Initial draft created |
 
 ---
 
