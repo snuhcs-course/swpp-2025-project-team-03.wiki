@@ -1,16 +1,26 @@
-## Date: YYYY-MM-DD (HH:MM – HH:MM)
+## Date: 2025-09-24
 
-### 👤 Alice
-- ✅ Yesterday: Fixed bug in login API  
-- 🔧 Today: Implement password reset feature  
-- ⚠ Blockers: Waiting on UI design from Bob  
-
-### 👤 Bob
+### 👤 Doyeon Kim
 - ✅ Yesterday: Created wireframes for settings screen  
 - 🔧 Today: Start implementing frontend for settings  
 - ⚠ Blockers: None  
 
-### 👤 Charlie
+### 👤 Jiho Chang
+- ✅ Yesterday: Fixed bug in login API  
+- 🔧 Today: Implement password reset feature  
+- ⚠ Blockers: Waiting on UI design from Bob  
+
+### 👤 Junha Kim
+- ✅ Yesterday: Created wireframes for settings screen  
+- 🔧 Today: Start implementing frontend for settings  
+- ⚠ Blockers: None  
+
+### 👤 Junyoung An
+- ✅ Yesterday: Refactored database schema  
+- 🔧 Today: Update backend endpoints to match schema  
+- ⚠ Blockers: Merge conflict in DB branch  
+
+### 👤 Suhan Jang
 - ✅ Yesterday: Refactored database schema  
 - 🔧 Today: Update backend endpoints to match schema  
 - ⚠ Blockers: Merge conflict in DB branch  
