@@ -3,8 +3,8 @@
 <summary> Date: 2025-09-25</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: Created wireframes for settings screen  
-- 🔧 Today: Start implementing frontend for settings  
+- ✅ Yesterday: tech survey about AI interview methods  
+- 🔧 Today: searched more about AI interview methods(voice stress analysis) 
 - ⚠ Blockers: None  
 
 ### 👤 Jiho Chang
@@ -35,8 +35,8 @@
 <summary> Date: 2025-09-24</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: Created wireframes for settings screen  
-- 🔧 Today: Start implementing frontend for settings  
+- ✅ Yesterday: Wrote User story / User acceptance criteria 
+- 🔧 Today: Start tech survey about AI interview methods  
 - ⚠ Blockers: None  
 
 ### 👤 Jiho Chang
