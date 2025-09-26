@@ -1,6 +1,6 @@
 # Conventions
 
-### Branch Convention
+### Branch Name Convention
 ex) feat/user-auth-error
 |Type|feature|
 |------|---|
@@ -9,7 +9,7 @@ ex) feat/user-auth-error
 |hotfix|Fix an **urgent** bug|
 
 
-### Commit Convention
+### Commit Message Convention
 ex) feat; create login page
 |Type|feature|
 |------|---|
