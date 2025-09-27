@@ -14,6 +14,38 @@
 - ⚠ Blockers: 
 
 ### 👤 Junha Kim
+- ✅ Yesterday: Set branch/commit conventions, Get ready for designing wireframes
+- 🔧 Today: Connected Github - Slack for RNR management
+- ⚠ Blockers: 
+
+### 👤 Junyoung An
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: 
+
+### 👤 Suhan Jang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None  
+
+</details>
+
+---
+
+<details>
+<summary> Date: 2025-09-26</summary>
+
+### 👤 Doyeon Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: 
+
+### 👤 Jiho Chang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: 
+
+### 👤 Junha Kim
 - ✅ Yesterday: Managed Iter#1 kickoff meeting, Distributed resources among team members
 - 🔧 Today: Set branch/commit conventions, Get ready for designing wireframes
 - ⚠ Blockers: 
