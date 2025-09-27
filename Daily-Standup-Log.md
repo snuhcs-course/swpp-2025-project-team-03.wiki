@@ -19,9 +19,9 @@
 - ⚠ Blockers: 
 
 ### 👤 Junyoung An
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠ Blockers: 
+- ✅ Yesterday: Nothing
+- 🔧 Today: Set linter/formatter to backend project & initialize simple django settings & wrote DEVELOPMENT.md file
+- ⚠ Blockers: None
 
 ### 👤 Suhan Jang
 - ✅ Yesterday: 
@@ -51,9 +51,9 @@
 - ⚠ Blockers: 
 
 ### 👤 Junyoung An
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠ Blockers: 
+- ✅ Yesterday: Participated in Iter#1 kickoff meeting
+- 🔧 Today: Nothing
+- ⚠ Blockers: None
 
 ### 👤 Suhan Jang
 - ✅ Yesterday: 
@@ -83,11 +83,11 @@
 - ⚠ Blockers: None  
 
 ### 👤 Junyoung An
-- ✅ Yesterday: Refactored database schema  
-- 🔧 Today: Update backend endpoints to match schema  
-- ⚠ Blockers: Merge conflict in DB branch  
+- ✅ Yesterday: Investigated papers related to affective tutoring system & prosodic data used to estimate uncertainty of the speech  
+- 🔧 Today: Participated in Iter#1 kickoff meeting 
+- ⚠ Blockers: None
 
-### 👤 Suhan Jang
+### 👤 Susan Jang
 - ✅ Yesterday: Refactored database schema  
 - 🔧 Today: Update backend endpoints to match schema  
 - ⚠ Blockers: Merge conflict in DB branch  
@@ -115,9 +115,9 @@
 - ⚠ Blockers: None  
 
 ### 👤 Junyoung An
-- ✅ Yesterday: Refactored database schema  
-- 🔧 Today: Update backend endpoints to match schema  
-- ⚠ Blockers: Merge conflict in DB branch  
+- ✅ Yesterday: Writed user stories & user acceptance criteria 
+- 🔧 Today: Investigate papers related to affective tutoring system & prosodic data used to estimate uncertainty of the speech 
+- ⚠ Blockers: None
 
 ### 👤 Suhan Jang
 - ✅ Yesterday: Search for korean speech dataset  
