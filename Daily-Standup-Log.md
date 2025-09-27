@@ -115,7 +115,7 @@
 - ⚠ Blockers: None  
 
 ### 👤 Junyoung An
-- ✅ Yesterday: Writed user stories & user acceptance criteria 
+- ✅ Yesterday: Wrote user stories & user acceptance criteria 
 - 🔧 Today: Investigate papers related to affective tutoring system & prosodic data used to estimate uncertainty of the speech 
 - ⚠ Blockers: None
 
