@@ -24,8 +24,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: speed up using soundfile instead of librosa (when loading), add isort, fix pre-commit
+- 🔧 Today: find korean speech dataset, extract features + refactor
 - ⚠ Blockers: None  
 
 </details>
@@ -56,8 +56,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: pr merged, feature extraction working code on develop branch
+- 🔧 Today: check time spent w/ the feature extraction process
 - ⚠ Blockers: None  
 
 </details>
@@ -88,8 +88,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: review junyoung's pr, write some naive codes (f0 analysis)
+- 🔧 Today: refactor, commit and push feature extraction code on research folder
 - ⚠ Blockers: None  
 
 </details>
