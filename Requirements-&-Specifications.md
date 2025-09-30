@@ -8,7 +8,7 @@
 
 ## 2. Project Abstract
 This platform is an **AI-powered learning and assignment management system**.  
-Users (students and teachers) can register with role-based accounts, manage courses and assignments, and interact with AI-driven personalized assessments. The system integrates a Jetpack Compose frontend, FastAPI backend with MySQL, and GPT-based AI server. Key features include AI-generated continuous question-answer quizzes, STT (Speech-to-Text) based student responses, and detailed performance reports.
+Users (students and teachers) can register with role-based accounts, manage courses and assignments, and interact with AI-driven personalized assessments. The system integrates a Jetpack Compose frontend, Django backend. Key features include AI-generated continuous question-answer quizzes, STT (Speech-to-Text) based student responses, and detailed performance reports.
 
 ---
 
