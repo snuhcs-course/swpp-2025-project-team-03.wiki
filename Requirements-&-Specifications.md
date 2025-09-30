@@ -64,8 +64,7 @@ Users (students and teachers) can register with role-based accounts, manage cour
 
 ## 6. Non-Functional Requirements
 - **Latency**: AI feedback (quiz or evaluation) in < 5 seconds.  
-- **Scalability**: Support at least 10,000 concurrent users.  
-- **Security**: Role-based authentication, encrypted passwords, secure storage of audio and text.  
+- **Scalability**: Support at least 500 concurrent users, storage of audio and text. 
 - **Reliability**: Ensure submission integrity (voice files, STT transcription, evaluation logs).  
 - **Usability**: Simple onboarding for both students and teachers.  
 
