@@ -1,6 +1,102 @@
 ---
 
 <details>
+<summary> Date: 2025-09-30</summary>
+
+### 👤 Doyeon Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: 
+
+### 👤 Jiho Chang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: 
+
+### 👤 Junha Kim
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠ Blockers: 
+
+### 👤 Junyoung An
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None  
+
+</details>
+
+---
+
+<details>
+<summary> Date: 2025-09-29</summary>
+
+### 👤 Doyeon Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: 
+
+### 👤 Jiho Chang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: 
+
+### 👤 Junha Kim
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠ Blockers: 
+
+### 👤 Junyoung An
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None  
+
+</details>
+
+---
+
+<details>
+<summary> Date: 2025-09-28</summary>
+
+### 👤 Doyeon Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: 
+
+### 👤 Jiho Chang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: 
+
+### 👤 Junha Kim
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠ Blockers: 
+
+### 👤 Junyoung An
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None  
+
+</details>
+
+---
+
+<details>
 <summary> Date: 2025-09-27</summary>
 
 ### 👤 Doyeon Kim
