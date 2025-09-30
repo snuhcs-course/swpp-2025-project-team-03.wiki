@@ -24,8 +24,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: study signal processing and librosa, soundfile module
+- 🔧 Today: review junyoung's pr, write some codes for feature extraction
 - ⚠ Blockers: None  
 
 </details>
@@ -56,8 +56,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: read papers (recognizing uncertainty in speech)
+- 🔧 Today: study theoretical background, learn python module: librosa, soundfile
 - ⚠ Blockers: None  
 
 </details>
@@ -88,8 +88,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Susan Jang
-- ✅ Yesterday: Refactored database schema  
-- 🔧 Today: Update backend endpoints to match schema  
+- ✅ Yesterday: found papers related to speech uncertainty and verbal features  
+- 🔧 Today: carefully read papers and design the flow of (verbal) feature extraction  
 - ⚠ Blockers: Merge conflict in DB branch  
 
 </details>
