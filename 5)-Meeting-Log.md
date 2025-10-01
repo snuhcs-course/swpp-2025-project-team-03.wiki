@@ -8,7 +8,7 @@
 ## Meeting Goal
 - Define strategy for handling **ASR evaluation** and **filled pause detection**  
 - Plan data utilization and feature extraction for presentation speech evaluation  
-- Discuss potential approaches for personalization and per-speaker calibration 
+- Discuss potential approaches for personalization and per-speaker calibration  
 
 ## Key Discussion Points & Action Items
 
@@ -18,7 +18,8 @@
 - **Dataset:**  
   - AI Hub – Korean speech presentation dataset (~3–4 mins per sample)  
   - Includes various speaker groups (middle school, high school, 20s–50s).  
-  - [AI Hub Dataset Link](https://www.aihub.or.kr/aihubdata/data/view.do?pageIndex=1&currMenu=115&topMenu=100&srchOneDepthYn=N&dataSetSn=100)
+    - middle school + high school + 20s ~= 450 data
+  - [AI Hub Dataset Link](https://www.aihub.or.kr/aihubdata/data/view.do?pageIndex=1&currMenu=115&topMenu=100&srchOneDataTy=DATA004&srchOptnCnd=OPTNCND001&searchKeyword=&srchDetailCnd=DETAILCND001&srchOrder=ORDER001&srchPagePer=20&srchDataRealmCode=REALM002&srchDataRealmCode=REALM010&aihubDataSe=data&dataSetSn=71663)
 
 - **Annotations included:**  
   - Filled pauses: “음... 어... 그러니까...”  
@@ -29,12 +30,16 @@
 
 ### 2. Approach – How We Plan to Use the Data
 - Use features extracted from **acoustic modules** (e.g., `librosa`) and **transcripts** (e.g., frequency of filled pauses).  
+- Here, the word 'features' means acoustic measures such as slope of f0, min/max/variance of f0, silence ratio, etc.
 - Train a model to predict `eval_grad` (presentation quality label) from combined features.  
-- Goal: Evaluate **overall speech quality** per speaker rather than per utterance.  
+  - possibly decision tree based algorithm (needs more experiments)  
+- Since labeling needs too much effort, we need to use existing labeled dataset  
+- Goal: Evaluate (estimate) **overall speech quality**  
 - During actual service:  
   - Use model output together with LLM-generated evaluations.  
   - Provide feedback on whether the answer is logically correct.  
   - Generate follow-up questions based on evaluation results.
+  - Store those infos and use them when we make a summary report for the teacher.
 
 ---
 
@@ -42,10 +47,11 @@
 - **Accuracy:**  
   - ASR results should capture filled pauses (“음... 어...”) with high precision.  
 - **Data Requirements:**  
-  - Must include `transcript` and `eval_grad`.  
-  - Should list 1–3 potential **emotional cues or hesitation markers** likely to influence evaluation.  
+  - Must include `transcript` and `evaluation grade`.  
+  - Should list 1–3 potential **signs of cognitive load or hesitation markers** likely to influence evaluation.  
 - **Data Processing:**  
   - Download and preprocess the dataset for internal use.  
+    - make the format consistent!
 
 ---
 
@@ -54,12 +60,14 @@
 - **Uncertainty Estimation:**  
   - Public datasets often lack uncertainty labels.  
   - We may need to label data ourselves if uncertainty estimation is required.  
+  - Tentatively concluded that evaluation on overall performance is enough.
 - **Per-Speaker Calibration:**  
   - Normalizing features per speaker appears important.  
-  - However, applying per-speaker normalization to the dataset is difficult.  
+  - However, applying per-speaker normalization to the dataset is often very difficult.  
   - In a real service, we could collect a short sample recording for calibration — but feasibility remains uncertain.  
 - **Decision:**  
   - Calibration seems possible but may not be essential if feature extraction and labeling are sufficient.
+  - We focus on overall performance as a supplementary indicator when generating further questions.
 
 ---
 
@@ -72,7 +80,7 @@
 ---
 
 ⭐️ **Conclusion:**  
-The team agreed that focusing on **filled pause detection**, **feature extraction**, and **eval_grad prediction** is a feasible path forward. While per-speaker calibration might improve accuracy, it is not mandatory at this stage. The emphasis is on building a working evaluation model and integrating feedback generation into the product’s core logic.
+The team agreed that focusing on **filled pause detection**, **verbal feature extraction**, and **eval_grad prediction** is a feasible path forward. While per-speaker calibration might improve accuracy, it is not mandatory at this stage. The emphasis is on building a working evaluation model and integrating feedback generation into the product’s core logic.
 
 </details>
 
