@@ -1,11 +1,11 @@
 <details>
-<summary>📁 Project Wiki</summary>
+<summary>Project Wiki</summary>
 
 - [Home](Home)
 </details>
 
 <details>
-<summary>📁 Project Documents</summary>
+<summary>Project Documents</summary>
 
 - [Requirements & Specifications](Requirements)
 - [Design Documentation](Design)
@@ -13,7 +13,7 @@
 </details>
 
 <details>
-<summary>🤝 Team Collaboration</summary>
+Team Collaboration
 
 - [Daily Standup Log](DailyStandup)
 - [Meeting Log](MeetingLog)
