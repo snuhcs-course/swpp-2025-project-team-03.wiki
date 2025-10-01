@@ -1,4 +1,4 @@
-# Conventions
+# [Conventions]
 
 ### Branch Name Convention
 ex) feat/user-auth-error
@@ -23,7 +23,7 @@ ex) feat; create login page
 
 
 ---
-# Meeting Log
+# [Meeting Logs]
 
 <details>
 <summary> Date: 2025-09-19</summary>
