@@ -1,3 +1,33 @@
+<details>
+<summary> Date: 2025-10-01</summary>
+
+### 👤 Doyeon Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: 
+
+### 👤 Junha Kim
+- ✅ Yesterday:
+- 🔧 Today:
+- ⚠ Blockers: 
+
+### 👤 Junyoung An
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+- ✅ Yesterday: examine korean public speech dataset, extract verbal features + minor code fix
+- 🔧 Today: documentation (dataset, research papers, etc)
+- ⚠ Blockers: None  
+
+</details>
+
 ---
 
 <details>
