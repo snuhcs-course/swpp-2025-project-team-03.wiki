@@ -27,6 +27,7 @@ ex) feat; create login page
 
 <details>
 <summary> Date: 2025-09-19</summary>
+
 ## Meeting Goal
 - Validate the **core idea at MVP level**
 - Finalize initial development and research directions
