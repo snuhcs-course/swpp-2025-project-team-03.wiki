@@ -80,7 +80,7 @@
 ---
 
 ⭐️ **Conclusion:**  
-The team agreed that focusing on **filled pause detection**, **verbal feature extraction**, and **eval_grad prediction** is a feasible path forward. While per-speaker calibration might improve accuracy, it is not mandatory at this stage. The emphasis is on building a working evaluation model and integrating feedback generation into the product’s core logic.
+The team agreed that focusing on **filled pause detection**, **acoustic/verbal feature extraction**, and **eval_grad prediction** is a feasible path forward. While per-speaker calibration might improve accuracy, it is not mandatory at this stage. The emphasis is on building a working evaluation model and integrating feedback generation into the product’s core logic.
 
 </details>
 
@@ -177,7 +177,7 @@ The team agreed that focusing on **filled pause detection**, **verbal feature ex
 ---
 
 ### 2. Research & Technology Review
-- **Literature Review – Signal Processing for Verbal Response Analysis** – `Suhan`, `Junyoung` (4hr)  
+- **Literature Review – Signal Processing for Acoustic Response Analysis** – `Suhan`, `Junyoung` (4hr)  
 - **Research on AI Interviews & Follow-up Question Techniques** – `Doyeon` (4hr)  
 - **Speech Processing (ARS) Technology Review** – `Jiho` (4hr)  
   - Includes Speech-to-Text capabilities  
