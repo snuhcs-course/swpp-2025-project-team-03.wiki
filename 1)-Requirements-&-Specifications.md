@@ -143,7 +143,11 @@ And I have a PDF file prepared for class,
 ---
 
 ## 7. User Interface Requirements
-### Wireframes (to be added)
+### Wireframes
+![Student Wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/Wireframe_student.png)
+
+![Teacher Wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/Wireframe_teacher.png)
+
 - **Onboarding**: Role selection (student/teacher), sign-up/login.  
 - **Settings**: Notifications, language, help, app info.  
 - **Teacher Dashboard**:  
