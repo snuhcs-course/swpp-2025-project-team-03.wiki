@@ -13,7 +13,7 @@
 </details>
 
 <details>
-Team Collaboration
+<summary>Team Collaboration</summary>
 
 - [Daily Standup Log](DailyStandup)
 - [Meeting Log](MeetingLog)
