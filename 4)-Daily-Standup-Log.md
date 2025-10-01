@@ -20,7 +20,7 @@
 
 ### 👤 Junyoung An
 - ✅ Yesterday: Designed ERD prototype
-- 🔧 Today: Nothing
+- 🔧 Today: Review meeting log documentation & complement the content
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
