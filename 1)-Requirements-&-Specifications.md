@@ -148,15 +148,18 @@ And I have a PDF file prepared for class,
 
 ![Teacher Wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/Wireframe_teacher.png)
 
+### Key Screens Overview
 - **Onboarding**: Role selection (student/teacher), sign-up/login.  
 - **Settings**: Notifications, language, help, app info.  
-- **Teacher Dashboard**:  
-  - Assignment list view  
-  - Assignment creation/edit form  
-  - Student submission detail view (answer correctness, certainty, scores)  
-  - Messaging interface (class/student level)  
-- **Student Dashboard**:  
-  - Assignment list (with due dates)  
-  - Voice recording submission UI  
-  - AI quiz interaction screen (continuous Q&A flow)  
-  - Report screen (answers vs. model answers, review, scores).  
+- **Teacher**:  
+  - **Landing & Sign-Up**: Teachers register and access their dashboard.
+  - **Dashboard**: Overview of classes, quizzes, and student progress.
+  - **Quiz Management**: Create, edit, or delete quizzes.
+  - **Student Monitoring**: View student details, performance, and send feedback.
+  - **Reports**: Check class-wide insights and learning trends.
+- **Student**:  
+  - **Landing & Sign-Up**: Users enter the app and create an account as a student.
+  - **Dashboard**: Main hub showing quizzes, progress, and quick navigation.
+  - **Quiz Details & Start**: View quiz info and begin solving.
+  - **Recording & Results**: Answers are recorded and results shown with basic analytics.
+  - **Reports & Profile**: Students can track performance trends and edit personal settings.
