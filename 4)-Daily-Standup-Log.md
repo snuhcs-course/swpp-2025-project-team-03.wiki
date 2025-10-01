@@ -4,9 +4,9 @@
 <summary> Date: 2025-09-30</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠ Blockers: 
+- ✅ Yesterday: Implementing extra feature extraction from text/voice
+- 🔧 Today: Implementing extra feature extraction from text/voice
+- ⚠ Blockers: None
 
 ### 👤 Jiho Chang
 - ✅ Yesterday: 
@@ -36,9 +36,9 @@
 <summary> Date: 2025-09-29</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠ Blockers: 
+- ✅ Yesterday: Searched for korean voice datasets to use, Participated in Iter#1 meeting
+- 🔧 Today: Strated implementing extra feature extraction from text/voice
+- ⚠ Blockers: None
 
 ### 👤 Jiho Chang
 - ✅ Yesterday: 
@@ -68,9 +68,9 @@
 <summary> Date: 2025-09-28</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠ Blockers: 
+- ✅ Yesterday: Tested pretrained voice stress analysis model with demo data
+- 🔧 Today: Searched for korean voice datasets to use, Participated in Iter#1 meeting
+- ⚠ Blockers: None
 
 ### 👤 Jiho Chang
 - ✅ Yesterday: 
@@ -100,9 +100,9 @@
 <summary> Date: 2025-09-27</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠ Blockers: 
+- ✅ Yesterday: Nothing
+- 🔧 Today: Tested pretrained voice stress analysis model with demo data
+- ⚠ Blockers: None
 
 ### 👤 Jiho Chang
 - ✅ Yesterday: 
@@ -132,9 +132,9 @@
 <summary> Date: 2025-09-26</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠ Blockers: 
+- ✅ Yesterday: searched more about AI interview methods(voice stress analysis), Participated in Iter#1 kickoff meeting
+- 🔧 Today: Nothing
+- ⚠ Blockers: None
 
 ### 👤 Jiho Chang
 - ✅ Yesterday: 
