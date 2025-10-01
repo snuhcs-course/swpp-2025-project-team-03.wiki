@@ -4,6 +4,9 @@
 - [Home](Home)
 </details>
 
+<details>
+<summary>Project Documents</summary>
+
 - [Requirements & Specifications](Requirements)
 - [Design Documentation](Design)
 - [Research Documentation](Research)
