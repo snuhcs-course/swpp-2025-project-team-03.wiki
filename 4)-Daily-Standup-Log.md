@@ -199,9 +199,9 @@
 - ⚠ Blockers: None  
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: Fixed bug in login API  
-- 🔧 Today: Implement password reset feature  
-- ⚠ Blockers: Waiting on UI design from Bob  
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
 
 ### 👤 Junha Kim
 - ✅ Yesterday: Planned Iter#1 kickoff meeting
@@ -231,9 +231,9 @@
 - ⚠ Blockers: None  
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: Fixed bug in login API  
-- 🔧 Today: Implement password reset feature  
-- ⚠ Blockers: Waiting on UI design from Bob  
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
 
 ### 👤 Junha Kim
 - ✅ Yesterday: Created initial ver. of wireframes
