@@ -39,7 +39,7 @@ The goal is to enable research and development in:
 <html>
 <body>
 <!--StartFragment--><html><head></head><body>
-<hr>
+
 <h1>Speech Presentation Dataset Schema</h1>
 
 Category | Field | Description | Type
