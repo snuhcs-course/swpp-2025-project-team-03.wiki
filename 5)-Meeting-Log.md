@@ -3,7 +3,7 @@
 ---
 
 <details>
-<summary> Date: 2025-09-28</summary>
+<summary> Date: 2025-09-28 [ASR & Speech Evaluation Discussion]</summary>
 
 ## Meeting Goal
 - Define strategy for handling **ASR evaluation** and **filled pause detection**  
@@ -87,7 +87,7 @@ The team agreed that focusing on **filled pause detection**, **acoustic/verbal f
 ---
 
 <details>
-<summary> Date: 2025-09-25</summary>
+<summary> Date: 2025-09-25 [Team Sync]</summary>
 
 ## Meeting Goal
 - Define detailed tasks and deadlines for the MVP phase
@@ -154,7 +154,7 @@ The team agreed that focusing on **filled pause detection**, **acoustic/verbal f
 ---
 
 <details>
-<summary> Date: 2025-09-19</summary>
+<summary> Date: 2025-09-19 [Iteration 1 Kickoff]</summary>
 
 ## Meeting Goal
 - Validate the **core idea at MVP level**
