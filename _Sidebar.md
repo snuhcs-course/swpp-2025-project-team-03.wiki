@@ -1,28 +1,29 @@
 <details>
   <summary>
-    <a href="Home" style="text-decoration: none; font-weight: bold;">Home</a>
-  </summary>
-</details>
-
-<details>
-  <summary>
-    <a href="DailyStandup" style="text-decoration: none; font-weight: bold;">Daily Standup Meeting Log</a>
-  </summary>
-</details>
-
-<details open>
-  <summary>
-    <a href="Design" style="text-decoration: none; font-weight: bold;">Design Documentation</a>
+    <a href="Home" style="text-decoration: none; font-weight: bold;">Project Wiki</a>
   </summary>
   <ul>
-    <li><a href="DocumentRevision">Document Revision History</a></li>
-    <li><a href="SystemDesign">System Design</a></li>
-    <li><a href="TestingPlan">Testing Plan</a></li>
+    <li><a href="Home">Home</a></li>
   </ul>
 </details>
 
 <details>
   <summary>
-    <a href="Requirements" style="text-decoration: none; font-weight: bold;">Requirements & Specifications</a>
+    <a href="Requirements" style="text-decoration: none; font-weight: bold;">Project Documents</a>
   </summary>
+  <ul>
+    <li><a href="Requirements">Requirements & Specifications</a></li>
+    <li><a href="Design">Design Documentation</a></li>
+    <li><a href="Research">Research Documentation</a></li>
+  </ul>
+</details>
+
+<details>
+  <summary>
+    <a href="DailyStandup" style="text-decoration: none; font-weight: bold;">Team Collaboration</a>
+  </summary>
+  <ul>
+    <li><a href="DailyStandup">Daily Standup Log</a></li>
+    <li><a href="MeetingLog">Meeting Log</a></li>
+  </ul>
 </details>
