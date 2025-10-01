@@ -2,11 +2,17 @@
 
 - [Home](Home)
 
-## Project Documents
-- [Requirements & Specifications](Requirements-&-Specifications)
-- [Design Documentation](Design-Documentation)
-- [Research Documentation](Research-Documentation)
+<details>
+<summary>Project Documents</summary>
 
-## Team Collaboration
-- [Daily Standup Log](Daily-Standup-Log)
-- [Meeting Log](Meeting-Log)
+- [Requirements & Specifications](Requirements)
+- [Design Documentation](Design)
+- [Research Documentation](Research)
+</details>
+
+<details>
+<summary>Team Collaboration</summary>
+
+- [Daily Standup Log](DailyStandup)
+- [Meeting Log](MeetingLog)
+</details>
