@@ -25,6 +25,73 @@ ex) feat; create login page
 ---
 # [Meeting Logs]
 
+---
+
+<details>
+<summary> Date: 2025-09-25</summary>
+
+## Meeting Goal
+- Define detailed tasks and deadlines for the MVP phase
+- Finalize logging, communication, and branching strategies
+- Review current prototype and assign conversion tasks
+- Share key research findings and discuss their implications
+
+## Key Discussion Points & Action Items
+
+### 1. Task & Deadline Planning
+- ✅ Set deadlines for each task and ensure accountability.
+- ✅ Decide on logging format and tool stack for task management.
+  - Options discussed:
+    - a. Notion, Git – possible double tracking  
+    - b. Slack, Discord, KakaoTalk – too fragmented → need consolidation
+
+---
+
+### 2. Prototype Review & Next Steps
+- **Current version review:** Shared screen to demonstrate existing features – `Junha`  
+- Plan to deliver `.zip` version to team members if needed.
+
+**Next steps:**  
+- ✅ Build **wireframe** – `Junha`
+
+---
+
+### 3. Paper Review & Insights
+- Discussed current research direction and insights.  
+- **Key points shared:**
+  - “Total duration” feature in existing research is **not relevant** for our project.
+  - How to **personalize speech habits/characteristics**? (e.g., normalization by speaker)
+  - During signup, consider collecting **personal questions** that don’t add difficulty but allow personalization.
+  - Define **value metrics per feature** (importance and impact).
+  - Most research is **English-centric** — plan small **beta tests with students** for contextual validation.
+
+---
+
+### 4. Git Workflow & Branching Plan
+- **Branch structure:**  
+  - `main` → split into `front/` and `back/` folders → each folder contains feature-specific branches.  
+
+- **Front-end plan:**  
+  - Create feature branches and incrementally push Kotlin-converted code.  
+  - Use `pre-commit` for code formatting and style checks.
+
+- **Back-end plan:**  
+  - `9/25 (Thu)` – Push initial Django project version  
+  - `9/26 (Fri)` – Pull updates and set up pre-commit hooks  
+
+---
+
+## Decisions & Next Steps
+- 📍 Consolidate communication and logging tools to avoid fragmentation.
+- 📍 Continue Kotlin conversion and wireframe building in parallel.
+- 📍 Review signup flow and personalization approach based on research insights.
+- 📍 Beta test the system with a small student group for qualitative feedback.
+
+
+</details>
+
+---
+
 <details>
 <summary> Date: 2025-09-19</summary>
 
