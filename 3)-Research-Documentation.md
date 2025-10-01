@@ -1,8 +1,7 @@
 <details>
 <summary><b>Recognizing Uncertainty in Speech</b></summary>  
 
-## Research Article  
-published: 2011 (57 citations)
+- published in 2011 (57 citations)
 
 ## Topic
 The study investigates how **prosody** (intonation, stress, and speech rate) differs when a speaker is **confident** versus **uncertain**, and whether these cues appear **across the whole utterance** or are **localized around critical/target words**.
@@ -115,4 +114,20 @@ The study investigates how **prosody** (intonation, stress, and speech rate) dif
 
 * **Incorrect + Confident:**
   *“This is a common misconception. Let’s carefully compare the key differences.”*
+</details>
+
+<details>
+<summary><b>Response latency as a predictor of the accuracy of children's reports</b></summary>  
+
+- published in 2011 (69 citations)
+
+As obvious as it may sound,  
+the longer a student takes to select an answer, the more uncertain they are.  
+
+Although the study was conducted in a multiple-choice selection scenario (not directly aligned with our speech-based service),  
+the analogy is straightforward:  
+
+Problem presented → student begins recording / begins speaking  
+
+The time lag between these two points can reasonably be considered a meaningful feature for uncertainty. 
 </details>
