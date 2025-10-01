@@ -1,4 +1,36 @@
 <details>
+<summary> Date: 2025-10-02</summary>
+
+### 👤 Doyeon Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+- ✅ Yesterday: Sketch wireframe both in teacher/student sides
+- 🔧 Today: Prepare Iter #1 Final meeting
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None  
+
+</details>
+
+---
+
+<details>
 <summary> Date: 2025-10-01</summary>
 
 ### 👤 Doyeon Kim
@@ -12,9 +44,9 @@
 - ⚠ Blockers: 
 
 ### 👤 Junha Kim
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠ Blockers: 
+- ✅ Yesterday: Overall wiki update, Set wireframe template in Figma
+- 🔧 Today: Sketch wireframe both in teacher/student sides
+- ⚠ Blockers: None
 
 ### 👤 Junyoung An
 - ✅ Yesterday: 
@@ -44,9 +76,9 @@
 - ⚠ Blockers: 
 
 ### 👤 Junha Kim
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠ Blockers: 
+- ✅ Yesterday: Iter #1 Progress Check and Overall Wiki Update
+- 🔧 Today: Overall wiki update, Set wireframe template in Figma
+- ⚠ Blockers: None
 
 ### 👤 Junyoung An
 - ✅ Yesterday: Designed ERD prototype
@@ -76,9 +108,9 @@
 - ⚠ Blockers: 
 
 ### 👤 Junha Kim
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠ Blockers: 
+- ✅ Yesterday: Set meeting for sharing research contents & schedule update
+- 🔧 Today: Iter #1 Progress Check and Overall Wiki Update
+- ⚠ Blockers: None
 
 ### 👤 Junyoung An
 - ✅ Yesterday: Participated in Iter#1 meeting
@@ -108,9 +140,9 @@
 - ⚠ Blockers: 
 
 ### 👤 Junha Kim
-- ✅ Yesterday:
-- 🔧 Today:
-- ⚠ Blockers: 
+- ✅ Yesterday: Connected Github - Slack for RNR management
+- 🔧 Today: Set meeting for sharing research contents & Align methodology
+- ⚠ Blockers: None
 
 ### 👤 Junyoung An
 - ✅ Yesterday: Set linter/formatter to backend project & initialize simple django settings & wrote DEVELOPMENT.md file
@@ -142,7 +174,7 @@
 ### 👤 Junha Kim
 - ✅ Yesterday: Set branch/commit conventions, Get ready for designing wireframes
 - 🔧 Today: Connected Github - Slack for RNR management
-- ⚠ Blockers: 
+- ⚠ Blockers: None
 
 ### 👤 Junyoung An
 - ✅ Yesterday: Nothing
@@ -174,7 +206,7 @@
 ### 👤 Junha Kim
 - ✅ Yesterday: Managed Iter#1 kickoff meeting, Distributed resources among team members
 - 🔧 Today: Set branch/commit conventions, Get ready for designing wireframes
-- ⚠ Blockers: 
+- ⚠ Blockers: None
 
 ### 👤 Junyoung An
 - ✅ Yesterday: Participated in Iter#1 kickoff meeting
