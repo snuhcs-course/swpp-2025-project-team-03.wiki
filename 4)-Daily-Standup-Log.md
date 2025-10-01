@@ -19,8 +19,8 @@
 - ⚠ Blockers: 
 
 ### 👤 Junyoung An
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: Designed ERD prototype
+- 🔧 Today: Nothing
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -51,8 +51,8 @@
 - ⚠ Blockers: 
 
 ### 👤 Junyoung An
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: Participated in Iter#1 meeting
+- 🔧 Today: Designed ERD prototype
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -83,8 +83,8 @@
 - ⚠ Blockers: 
 
 ### 👤 Junyoung An
-- ✅ Yesterday:
-- 🔧 Today:
+- ✅ Yesterday: Set linter/formatter to backend project & initialize simple django settings & wrote DEVELOPMENT.md file
+- 🔧 Today: Participated in Iter#1 meeting
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
