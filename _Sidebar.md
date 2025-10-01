@@ -1,9 +1,8 @@
-# Project Wiki
+<details>
+<summary>Project Wiki</summary>
 
 - [Home](Home)
-
-<details>
-<summary>Project Documents</summary>
+</details>
 
 - [Requirements & Specifications](Requirements)
 - [Design Documentation](Design)
