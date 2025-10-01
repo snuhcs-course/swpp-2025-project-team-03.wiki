@@ -1,29 +1,80 @@
-# [Conventions]
-
-### Branch Name Convention
-ex) feat/user-auth-error
-|Type|feature|
-|------|---|
-|feat|Add a new feature|
-|fix|Fix a bug|
-|hotfix|Fix an **urgent** bug|
-
-
-### Commit Message Convention
-ex) feat; create login page
-|Type|feature|
-|------|---|
-|feat|Add a new feature|
-|fix|Fix a bug|
-|refactor|Refactor code (no change in behavior, only internal structure)|
-|style|Change code style (formatting, adding/removing semicolons, etc.)|
-|docs|Update documentation (e.g., README, comments, etc.)|
-|test|Add or update test code|
-|chore|Update build settings, package manager settings, etc.|
-
+# [Meeting Logs]
 
 ---
-# [Meeting Logs]
+
+<details>
+<summary> Date: 2025-09-28</summary>
+
+## Meeting Goal
+- Define strategy for handling **ASR evaluation** and **filled pause detection**  
+- Plan data utilization and feature extraction for presentation speech evaluation  
+- Discuss potential approaches for personalization and per-speaker calibration 
+
+## Key Discussion Points & Action Items
+
+### 1. Dataset & Labeling Strategy
+- **ASR System:** Using NAVER CLOVA ASR.  
+  - Goal: Handle pauses and filler sounds ("음", "어", etc.) accurately and for free where possible.  
+- **Dataset:**  
+  - AI Hub – Korean speech presentation dataset (~3–4 mins per sample)  
+  - Includes various speaker groups (middle school, high school, 20s–50s).  
+  - [AI Hub Dataset Link](https://www.aihub.or.kr/aihubdata/data/view.do?pageIndex=1&currMenu=115&topMenu=100&srchOneDepthYn=N&dataSetSn=100)
+
+- **Annotations included:**  
+  - Filled pauses: “음... 어... 그러니까...”  
+  - Mispronunciations, hesitations, prolonged expressions  
+  - `eval_grad`: letter-grade style evaluation of presentation quality  
+
+---
+
+### 2. Approach – How We Plan to Use the Data
+- Use features extracted from **acoustic modules** (e.g., `librosa`) and **transcripts** (e.g., frequency of filled pauses).  
+- Train a model to predict `eval_grad` (presentation quality label) from combined features.  
+- Goal: Evaluate **overall speech quality** per speaker rather than per utterance.  
+- During actual service:  
+  - Use model output together with LLM-generated evaluations.  
+  - Provide feedback on whether the answer is logically correct.  
+  - Generate follow-up questions based on evaluation results.
+
+---
+
+### 3. Key Considerations
+- **Accuracy:**  
+  - ASR results should capture filled pauses (“음... 어...”) with high precision.  
+- **Data Requirements:**  
+  - Must include `transcript` and `eval_grad`.  
+  - Should list 1–3 potential **emotional cues or hesitation markers** likely to influence evaluation.  
+- **Data Processing:**  
+  - Download and preprocess the dataset for internal use.  
+
+---
+
+## Discussion Outcomes & Reflections
+
+- **Uncertainty Estimation:**  
+  - Public datasets often lack uncertainty labels.  
+  - We may need to label data ourselves if uncertainty estimation is required.  
+- **Per-Speaker Calibration:**  
+  - Normalizing features per speaker appears important.  
+  - However, applying per-speaker normalization to the dataset is difficult.  
+  - In a real service, we could collect a short sample recording for calibration — but feasibility remains uncertain.  
+- **Decision:**  
+  - Calibration seems possible but may not be essential if feature extraction and labeling are sufficient.
+
+---
+
+## Decisions & Next Steps
+- 📍 Proceed with model training using `librosa` features + transcript features.  
+- 📍 Explore per-speaker calibration but keep it optional at MVP stage.  
+- 📍 Utilize `eval_grad` as the primary metric for evaluating presentation quality.  
+- 📍 Design service logic to provide feedback and follow-up questions based on evaluation results.
+
+---
+
+⭐️ **Conclusion:**  
+The team agreed that focusing on **filled pause detection**, **feature extraction**, and **eval_grad prediction** is a feasible path forward. While per-speaker calibration might improve accuracy, it is not mandatory at this stage. The emphasis is on building a working evaluation model and integrating feedback generation into the product’s core logic.
+
+</details>
 
 ---
 
@@ -163,3 +214,26 @@ ex) feat; create login page
 </details>
 
 ---
+
+# [Conventions]
+
+### Branch Name Convention
+ex) feat/user-auth-error
+|Type|feature|
+|------|---|
+|feat|Add a new feature|
+|fix|Fix a bug|
+|hotfix|Fix an **urgent** bug|
+
+
+### Commit Message Convention
+ex) feat; create login page
+|Type|feature|
+|------|---|
+|feat|Add a new feature|
+|fix|Fix a bug|
+|refactor|Refactor code (no change in behavior, only internal structure)|
+|style|Change code style (formatting, adding/removing semicolons, etc.)|
+|docs|Update documentation (e.g., README, comments, etc.)|
+|test|Add or update test code|
+|chore|Update build settings, package manager settings, etc.|
