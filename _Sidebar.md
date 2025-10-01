@@ -1,29 +1,20 @@
 <details>
-  <summary>
-    <a href="Home" style="text-decoration: none; font-weight: bold;">Project Wiki</a>
-  </summary>
-  <ul>
-    <li><a href="Home">Home</a></li>
-  </ul>
+<summary>📁 Project Wiki</summary>
+
+- [Home](Home)
 </details>
 
 <details>
-  <summary>
-    <a href="Requirements" style="text-decoration: none; font-weight: bold;">Project Documents</a>
-  </summary>
-  <ul>
-    <li><a href="Requirements">Requirements & Specifications</a></li>
-    <li><a href="Design">Design Documentation</a></li>
-    <li><a href="Research">Research Documentation</a></li>
-  </ul>
+<summary>📁 Project Documents</summary>
+
+- [Requirements & Specifications](Requirements)
+- [Design Documentation](Design)
+- [Research Documentation](Research)
 </details>
 
 <details>
-  <summary>
-    <a href="DailyStandup" style="text-decoration: none; font-weight: bold;">Team Collaboration</a>
-  </summary>
-  <ul>
-    <li><a href="DailyStandup">Daily Standup Log</a></li>
-    <li><a href="MeetingLog">Meeting Log</a></li>
-  </ul>
+<summary>🤝 Team Collaboration</summary>
+
+- [Daily Standup Log](DailyStandup)
+- [Meeting Log](MeetingLog)
 </details>
