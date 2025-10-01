@@ -115,6 +115,8 @@ The team agreed that focusing on **filled pause detection**, **feature extractio
   - During signup, consider collecting **personal questions** that don’t add difficulty but allow personalization.
   - Define **value metrics per feature** (importance and impact).
   - Most research is **English-centric** — plan small **beta tests with students** for contextual validation.
+  - Which deep learning architectures (e.g., Bayesian neural networks, variational inference models, or decision tree) are most effective for uncertainty prediction in speech-based tasks.
+  - How to collect Korean speech datasets for machine learnig.
 
 ---
 
