@@ -131,3 +131,123 @@ Problem presented → student begins recording / begins speaking
 
 The time lag between these two points can reasonably be considered a meaningful feature for uncertainty. 
 </details>
+
+<details>
+<summary><b>Fluency issues in L2 academic presentations: Linguistic, cognitive and psychological influences on pausing behaviour</b></summary>
+
+- published in 2024 (4 citations)
+
+## Focus
+
+This study, conducted in an **EAP (English for Academic Purposes)** class, explored **where and why pauses occur** in **academic presentations by L2 (English as a foreign language) learners**, and how they influence **fluency**.
+Unlike previous research that mainly emphasized **quantitative measures** (e.g., number/length of pauses), this work sought to explain the **underlying causes**—linguistic, cognitive, and psychological.
+
+* (1) What are the **types, positions, and frequencies** of pauses?
+* (2) What are the **reasons** for pauses?
+
+---
+
+## Method
+
+1. **Data**
+
+   * 22 EAP students at an Australian university
+   * Each gave ~15-minute presentations
+   * A **1-minute segment** was sampled for each; some 5-minute samples were also analyzed to test representativeness (t-test showed no significant difference)
+
+2. **Acoustic & Transcript Analysis**
+
+   * Tools like Praat were used to measure the **frequency, duration, and position** of **silent pauses** and **filled pauses** (um, uh)
+   * Position categories: **within-clause (MOC)** vs. **end-of-clause (EOC)**
+
+3. **Stimulated Recall Interviews (SRI)**
+
+   * Students re-watched their own presentation videos and were asked: *“Why did you pause here?”*
+   * 7 participants took part
+   * Researchers compared **self-reports** with **observer interpretations**
+
+---
+
+## Results
+
+* **332 pauses total** across 22 speakers
+
+  * **210 filled pauses**, **122 silent pauses**
+  * → Filled pauses more frequent
+
+* **Distribution by position**
+
+  * **End-of-clause (EOC): 65.6%**
+  * **Mid-clause (MOC): 34.4%**
+
+* **Types of pauses**
+
+  * **Silent pause**: complete break in sound, only breathing or silence
+  * **Filled pause**: hesitation sounds (um, uh, er, hmm, “like,” “so,” “you know”)
+
+* **Planned pauses**
+
+  * Typically at **clause ends** or after formulaic phrases (*“first of all,” “generally speaking”*)
+  * Functions: breathing, emphasis, giving processing time to listeners
+
+* **Unplanned pauses**
+
+  * Occurred during **repetition, self-repair, lexical retrieval, planning**, or unclassified cases
+  * Lexical retrieval/planning pauses often co-occurred with fillers like *um/uh*
+
+---
+
+## Causal Model (from SRI)
+
+The study identified **overlapping linguistic, cognitive, and psychological causes** for pauses:
+
+1. **Linguistic**
+
+   * Pauses due to **word search, pronunciation difficulty, or L1–L2 translation**
+   * Self-monitoring and self-repair also triggered pauses
+
+2. **Cognitive**
+
+   * Burden of **recalling and organizing content** (especially interpreting graphs) → more mid-clause pauses and repetitions
+   * Observers sometimes assumed “grammar checking,” but SRIs revealed it was often **conceptual recall/restructuring** instead
+
+3. **Psychological**
+
+   * **Anxiety/nervousness** disrupted language and cognitive processing → increased silent/filled pauses and repetitions
+   * Conversely, **confident speakers** used **clause-final pauses strategically** (checking audience reaction, emphasis, giving processing time)
+
+> A single pause may have multiple overlapping causes (e.g., lexical search + anxiety).
+> The same type of pause may stem from different reasons depending on the speaker.
+> This shows how **observer-only analysis can be misleading**.
+
+---
+
+## Implications
+
+* **Fluency is not just about speed or number of pauses.**
+  Effective presentations require simultaneous **conceptual processing (cognitive)**, **language production (linguistic)**, and **psychological management**.
+* **Clause-final pauses** can be **strategic and beneficial**, serving discourse segmentation, emphasis, or audience processing time.
+* **Mid-clause silent pauses** generally indicate processing difficulties, though causes vary by individual.
+
+---
+
+## Reflections
+
+* Differentiating pause types is insightful:
+
+  * **Silent pause**
+
+    * Short, clause-final → marks discourse boundaries
+    * Long, mid-clause → failed recall, conceptual overload
+  * **Filled pause**
+
+    * Short → minor planning strategy, not problematic
+    * Long → lexical difficulty, insufficient mastery to express concepts fluently
+  * **Planned pause**
+
+    * Often for emphasis or breathing
+  * **Unplanned pause**
+
+    * Common during recall, self-repair, or at ungrammatical break points
+
+</details>
