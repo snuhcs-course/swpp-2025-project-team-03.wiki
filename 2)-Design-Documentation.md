@@ -12,7 +12,7 @@
 - **AI Server**: Gemini Flash API  
 - **Pattern**: Client–Server with API integration  
 
-📌 Insert high-level architecture diagram
+<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/refs/heads/main/docs/images/architecture_diagram.png" width="800">
 
 ---
 
