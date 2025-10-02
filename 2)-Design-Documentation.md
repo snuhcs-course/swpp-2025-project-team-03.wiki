@@ -17,7 +17,8 @@
 ---
 
 ### 2.2 Class Diagrams & Data Models
-- **Frontend**: Show class diagram (BookListPage, BookViewerPage, SummaryPage, QuizPage, SettingsPage).  
+- **Frontend**: Show class diagram (BookListPage, BookViewerPage, SummaryPage, QuizPage, SettingsPage).
+![Class Diagram Front](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/class diagram_front.png)
 - **Backend**: Show service/controller/entity structure.  
 - **Database**: Include ER diagram (Users, Books, Progress, Quizzes).  
 
