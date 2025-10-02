@@ -1,15 +1,15 @@
 ## 1. Document Revision History
 | Version | Date       | Message              |
 |---------|------------|----------------------|
-| 0.1     | YYYY-MM-DD | Initial draft created |
+| 0.1     | 2025-10-02 | Initial draft created |
 
 ---
 
 ## 2. System Design
 ### 2.1 System Architecture
-- **Frontend**: Jetpack Compose + Retrofit, Room, Hilt  
-- **Backend**: FastAPI + MySQL  
-- **AI Server**: OpenAI GPT API  
+- **Frontend**: Jetpack Compose + Retrofit
+- **Backend**: Django + MySQL  
+- **AI Server**: Gemini Flash API  
 - **Pattern**: Client–Server with API integration  
 
 📌 Insert high-level architecture diagram
@@ -35,5 +35,4 @@
 
 ## 4. External Libraries
 - **Frontend**: Jetpack Compose, Retrofit, Room, Hilt  
-- **Backend**: FastAPI, SQLAlchemy  
-- **AI**: OpenAI API client  
+- **Backend**: Django
