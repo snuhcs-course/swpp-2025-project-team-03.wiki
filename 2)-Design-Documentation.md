@@ -21,7 +21,7 @@
 ![Class Diagram Front](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/class%20diagram_front.png)
 - **Backend**: Show service/controller/entity structure.  
 - **Database**: Include ER diagram (Accounts, Classes, Assignments, Questions).
-![ER diagram]()  
+![ER diagram](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/class%20ERD_prototype.png)  
 
 ---
 
