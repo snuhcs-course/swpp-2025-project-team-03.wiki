@@ -7,8 +7,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Sketch core interaction flow
+- 🔧 Today: Write Design Documentation
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -39,9 +39,9 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠ Blockers: 
+- ✅ Yesterday: Create initial android app
+- 🔧 Today: Sketch core interaction flow
+- ⚠ Blockers: None
 
 ### 👤 Junha Kim
 - ✅ Yesterday: Overall wiki update, Set wireframe template in Figma
@@ -71,9 +71,9 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠ Blockers: 
+- ✅ Yesterday: Implementing STT 
+- 🔧 Today: Create initial android app
+- ⚠ Blockers: None
 
 ### 👤 Junha Kim
 - ✅ Yesterday: Iter #1 Progress Check and Overall Wiki Update
@@ -103,9 +103,9 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠ Blockers: 
+- ✅ Yesterday: Implementing STT 
+- 🔧 Today: Implementing STT 
+- ⚠ Blockers: None
 
 ### 👤 Junha Kim
 - ✅ Yesterday: Set meeting for sharing research contents & schedule update
@@ -135,9 +135,9 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠ Blockers: 
+- ✅ Yesterday: Sketch core interaction flow
+- 🔧 Today: Implementing STT 
+- ⚠ Blockers: None
 
 ### 👤 Junha Kim
 - ✅ Yesterday: Connected Github - Slack for RNR management
@@ -167,9 +167,9 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠ Blockers: 
+- ✅ Yesterday: Search STT research
+- 🔧 Today: Sketch core interaction flow
+- ⚠ Blockers: None
 
 ### 👤 Junha Kim
 - ✅ Yesterday: Set branch/commit conventions, Get ready for designing wireframes
@@ -199,9 +199,9 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
-- ⚠ Blockers: 
+- ✅ Yesterday: Search learning app
+- 🔧 Today: Search STT research
+- ⚠ Blockers: None
 
 ### 👤 Junha Kim
 - ✅ Yesterday: Managed Iter#1 kickoff meeting, Distributed resources among team members
@@ -231,8 +231,8 @@
 - ⚠ Blockers: None  
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Create initial android app
+- 🔧 Today: Search learning app
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -263,8 +263,8 @@
 - ⚠ Blockers: None  
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Create initial android app
+- 🔧 Today: Create initial android app
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
