@@ -54,7 +54,7 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: examine korean public speech dataset, extract verbal features + minor code fix
+- ✅ Yesterday: examine korean public speech dataset, extract acoustic features + minor code fix
 - 🔧 Today: documentation (dataset, research papers, etc)
 - ⚠ Blockers: None  
 
@@ -246,8 +246,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Susan Jang
-- ✅ Yesterday: found papers related to speech uncertainty and verbal features  
-- 🔧 Today: carefully read papers and design the flow of (verbal) feature extraction  
+- ✅ Yesterday: found papers related to speech uncertainty and acoustic features  
+- 🔧 Today: carefully read papers and design the flow of (acoustic) feature extraction  
 - ⚠ Blockers: Merge conflict in DB branch  
 
 </details>
@@ -279,7 +279,7 @@
 
 ### 👤 Suhan Jang
 - ✅ Yesterday: Search for korean speech dataset  
-- 🔧 Today: Investigate papers related to verbal features used to estimate uncertainty of the speech  
+- 🔧 Today: Investigate papers related to acoustic features used to estimate uncertainty of the speech  
 - ⚠ Blockers: None  
 
 </details>
