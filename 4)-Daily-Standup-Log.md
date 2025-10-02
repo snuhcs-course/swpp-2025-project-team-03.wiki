@@ -17,8 +17,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Receive feedback about ERD & reflect to ERD
+- 🔧 Today: Write Design Documentation & Build backend class diagram
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -49,8 +49,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Reviewed meeting log documentation & complement the content
+- 🔧 Today: Receive feedback about ERD & reflect to ERD
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
