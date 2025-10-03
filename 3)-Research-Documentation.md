@@ -254,7 +254,7 @@ The study identified **overlapping linguistic, cognitive, and psychological caus
 
 <details>
 <summary><b>Prosodic Manifestations of Confidence and Uncertainty in Spoken Language — Structured Summary</b></summary>
-  
+<br>  
 
 - **Published:** 2008 (Interspeech/ICSLP, Brisbane)  
 - **Author:** Heather Pon-Barry (Harvard SEAS)
