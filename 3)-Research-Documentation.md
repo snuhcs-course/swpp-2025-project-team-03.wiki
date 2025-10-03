@@ -253,7 +253,8 @@ The study identified **overlapping linguistic, cognitive, and psychological caus
 </details>
 
 <details>
-<summary>**Prosodic Manifestations of Confidence and Uncertainty in Spoken Language — Structured Summary**</summary>
+<summary><b>Prosodic Manifestations of Confidence and Uncertainty in Spoken Language — Structured Summary</b></summary>
+  
 
 - **Published:** 2008 (Interspeech/ICSLP, Brisbane)  
 - **Author:** Heather Pon-Barry (Harvard SEAS)
@@ -298,16 +299,16 @@ To localize cues, authors **manually removed the target word region** (including
 
 ### Whole-utterance correlates (with perceived certainty)
 From **Table 1** (correlations with mean perceived rating), the **strongest** effects are **temporal**:  
-- **Total duration:** −0.653** (longer ⇒ less certain)  
-- **Total silence:** −0.644** (more silence ⇒ less certain)  
-- **Percent silence:** −0.459**  
-- **Speaking duration:** −0.515**  
-- **Speaking rate:** +0.134* (faster ⇒ slightly more certain)  
-Among f0/RMS: **absolute f0 slope:** +0.312** (steeper global slope associates with higher perceived certainty).
+- **Total duration:** −0.653 (longer ⇒ less certain)  
+- **Total silence:** −0.644 (more silence ⇒ less certain)  
+- **Percent silence:** −0.459  
+- **Speaking duration:** −0.515  
+- **Speaking rate:** +0.134 (faster ⇒ slightly more certain)  
+Among f0/RMS: **absolute f0 slope:** +0.312 (steeper global slope associates with higher perceived certainty).
 
 ### Where do cues live? (Context vs. Target)
-- **Percent silence** is **much stronger in the target region** (−0.568**) than in context (−0.198**): localized hesitations around the decision word flag uncertainty.  
-- **Range f0** is **stronger in context** (−0.247**) than target (≈0): broader pitch excursions in the surrounding phrase relate to uncertainty.  
+- **Percent silence** is **much stronger in the target region** (−0.568) than in context (−0.198): localized hesitations around the decision word flag uncertainty.  
+- **Range f0** is **stronger in context** (−0.247) than target (≈0): broader pitch excursions in the surrounding phrase relate to uncertainty.  
 - Similar **context-dominant** patterns appear for **min f0, max f0, f0 stdev, min RMS**.  
 - Some features (e.g., **absolute f0 slope**, **total duration**, **total silence**) are best at the **whole-utterance** level; splitting doesn’t add predictive value for those.
 
