@@ -5,6 +5,7 @@
 | 0.2    | 2025-09-30 | Added login, roles, class & assignment flows |
 | 0.3    | 2025-10-01 | Revised user stories, added user acceptance criteria |
 | 0.4    | 2025-10-03 | Updated customer (persona) |
+| 0.5    | 2025-10-04 | Updated competitive landscape |
 
 ---
 
@@ -33,12 +34,30 @@ Users (students and teachers) can register with role-based accounts, manage cour
 ---
 
 ## 4. Competitive Landscape
-| Feature                        | Kahoot! | Vocal Image | Our System |
-|--------------------------------|---------------|--------------|------------|
-| Role-based sign-up (student/teacher) | O             | X            | O          |
-| STT-based voice submission     | X             | O            | O          |
-| PDF & curriculum-based quiz generation | O       | X            | O          |
-| Personalized performance report| O             | X            | O          |
+| Feature | Kahoot! | Vocal Image | Quizlet | Google Classroom | VoiceTutor |
+|---------|---------|-------------|---------|------------------|--------------------------|
+| Role-based sign-up (student/teacher) | O | X | O | O | O |
+| STT-based voice submission | X | O | X | X | O |
+| AI-based comprehension feedback | X | △  | X | X | O |
+| PDF & curriculum-based quiz generation | O | X | O  | X | O |
+
+- Kahoot!, Quizlet  
+  They are known for their quiz platforms, offering students a flexible way to practice and review materials.  
+  However, they mainly focus on multiple-choice answers, not verbal explanations.
+
+- Vocal Image  
+  It specializes in voice-based analysis for communication skills, particularly pronunciation and emotional tone detection.  
+  It provides only surface-level analysis of voice without linking to academic content or structured curriculum.
+
+- Google Classroom  
+  It is strong in logistics and assignment management.  
+  However, it lacks advanced assessment tools, AI-driven feedback, and voice-based evaluation.
+
+- VoiceTutor  
+  VoiceTutor uniquely combines the strengths of existing solutions while addressing their limitations.  
+  Unlike Kahoot! and Quizlet, it goes beyond memorization and competition, focusing on students’ verbal explanations to measure true comprehension.  
+  Unlike Vocal Image, it doesn’t stop at voice analytics. It connects voice responses directly to curriculum content, generating AI-based follow-up questions.
+
 
 
 ---
