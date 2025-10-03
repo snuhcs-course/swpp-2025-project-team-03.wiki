@@ -2,8 +2,8 @@
 <summary> Date: 2025-10-02</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Implementing semantic feature extraction from text/voice
+- 🔧 Today: feature extranction from dataset
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -34,8 +34,8 @@
 <summary> Date: 2025-10-01</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Implementing extra feature extraction from text/voice
+- 🔧 Today: Implementing semantic feature extraction from text/voice
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
