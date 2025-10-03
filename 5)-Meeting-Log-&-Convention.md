@@ -1,4 +1,4 @@
-# [Meeting Logs]
+# [Meeting Log]
 
 ---
 
