@@ -33,15 +33,13 @@ Users (students and teachers) can register with role-based accounts, manage cour
 ---
 
 ## 4. Competitive Landscape
-| Feature                        | Baseline LMS | Competitor X | Our System |
+| Feature                        | Kahoot! | Vocal Image | Our System |
 |--------------------------------|---------------|--------------|------------|
-| Role-based sign-up (student/teacher) | O             | O            | O          |
-| Class & assignment dashboard   | O             | O            | O          |
-| AI continuous Q&A quiz         | X             | X            | O          |
-| STT-based voice submission     | X             | X            | O          |
-| PDF & curriculum-based quiz generation | X       | X            | O          |
-| Personalized performance report| X             | X            | O          |
-| Messaging (teacher → class/student) | O         | X            | O          |
+| Role-based sign-up (student/teacher) | O             | X            | O          |
+| STT-based voice submission     | X             | O            | O          |
+| PDF & curriculum-based quiz generation | O       | X            | O          |
+| Personalized performance report| O             | X            | O          |
+
 
 ---
 
