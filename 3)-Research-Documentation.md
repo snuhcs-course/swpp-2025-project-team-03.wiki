@@ -251,3 +251,86 @@ The study identified **overlapping linguistic, cognitive, and psychological caus
     * Common during recall, self-repair, or at ungrammatical break points
 
 </details>
+
+<details>
+<summary>**Prosodic Manifestations of Confidence and Uncertainty in Spoken Language — Structured Summary**</summary>
+
+- **Published:** 2008 (Interspeech/ICSLP, Brisbane)  
+- **Author:** Heather Pon-Barry (Harvard SEAS)
+
+---
+
+## Topic
+The paper asks **where** prosodic cues to confidence/uncertainty live in an utterance—are they concentrated on the **target word/phrase** that triggered the decision, or distributed in the **surrounding context**? It further contrasts **self-reported** certainty with **perceived** (listener-rated) certainty.
+
+---
+
+## Method
+
+### Participants & Material
+- **Speakers:** 20 native English speakers (14F/6M).  
+- **Annotators:** 5 native English raters (perceived certainty).  
+- **Utterances:** 600 total: **200 transit Q&A** + **400 vocabulary** sentences.
+
+### Two elicitation domains
+1. **Boston public transit**: fill-in-the-blank responses with constrained options (e.g., “Take the red line to the ___ and get off at ___”).  
+   - Procedure included viewing the **context** alone, then context+options; a **beep at 1500 ms** cued reading aloud; speakers then **self-rated certainty (1–5)**.  
+2. **Vocabulary**: sentences completed by choosing 1 of 4 words from a small pool (incl. rare words to induce uncertainty). Same timing as above.
+
+### Annotation
+- **Five raters** judged **perceived certainty** (1–5) for **all 600** utterances, presented **without any textual context**. Inter-rater agreement (κ) was modest and in line with prior affect work.
+
+### Prosodic features & normalization
+- **Pitch (f0):** min, max, mean, stdev, range, relative positions (min/max), **absolute slope**.  
+- **Intensity (RMS):** min, max, mean, stdev, relative positions (min/max).  
+- **Temporal:** total/percent **silence**, **total duration**, **speaking duration** (minus pauses), **speaking rate**.  
+- **Normalization:** all features **z-scored per speaker** (centered/standardized within speaker).
+
+### Context vs. Target segmentation
+To localize cues, authors **manually removed the target word region** (including any immediately preceding pause) from each recording, producing separate **context** and **target** segments for parallel feature extraction.
+
+---
+
+## Results
+
+### Perception vs. self-report
+- **Perceived certainty exceeded self-reported certainty in 67%** of utterances. This gap cautions that listeners often **over-estimate** a speaker’s confidence relative to the speaker’s own rating.
+
+### Whole-utterance correlates (with perceived certainty)
+From **Table 1** (correlations with mean perceived rating), the **strongest** effects are **temporal**:  
+- **Total duration:** −0.653** (longer ⇒ less certain)  
+- **Total silence:** −0.644** (more silence ⇒ less certain)  
+- **Percent silence:** −0.459**  
+- **Speaking duration:** −0.515**  
+- **Speaking rate:** +0.134* (faster ⇒ slightly more certain)  
+Among f0/RMS: **absolute f0 slope:** +0.312** (steeper global slope associates with higher perceived certainty).
+
+### Where do cues live? (Context vs. Target)
+- **Percent silence** is **much stronger in the target region** (−0.568**) than in context (−0.198**): localized hesitations around the decision word flag uncertainty.  
+- **Range f0** is **stronger in context** (−0.247**) than target (≈0): broader pitch excursions in the surrounding phrase relate to uncertainty.  
+- Similar **context-dominant** patterns appear for **min f0, max f0, f0 stdev, min RMS**.  
+- Some features (e.g., **absolute f0 slope**, **total duration**, **total silence**) are best at the **whole-utterance** level; splitting doesn’t add predictive value for those.
+
+---
+
+## Interpretation & Takeaways
+
+1. **Temporal rhythm dominates:** pauses, silence proportion, and overall length are the most reliable global indicators of perceived certainty.  
+2. **Local vs. global cues:**  
+   - If you want to **locate** the uncertainty source, inspect **target-region** features—especially **percent silence**.  
+   - If you’re **classifying certainty** for the whole utterance, **global temporal features** and **absolute f0 slope** are high-value.  
+3. **Perception ≠ self-report:** Systems optimized only for perceived certainty risk **missing actual uncertainty** that speakers feel but listeners don’t detect.
+
+---
+
+## Limitations (noted by the authors)
+- **Read (non-spontaneous) speech** was used to tightly control lexical content and repeat target words across certainty levels; generalization to spontaneous speech is **future work**.  
+- Additional planned work includes within-speaker analyses and feature-set comparisons for classification accuracy.
+
+---
+
+### Quick Reference: Most Diagnostic Signals from the Paper
+- **↓ Certainty:** more/longer pauses (**total/percent silence**), longer utterances.  
+- **↑ Certainty (weak-moderate):** steeper **absolute f0 slope**, slightly **faster** rate.  
+- **Localization:** **percent silence** peaks in **target**; **f0 range** patterns dominate in **context**.
+</details>
