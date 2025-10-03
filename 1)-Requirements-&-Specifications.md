@@ -4,6 +4,7 @@
 | 0.1     | 2025-09-24 | Initial draft created |
 | 0.2    | 2025-09-30 | Added login, roles, class & assignment flows |
 | 0.3    | 2025-10-01 | Revised user stories, added user acceptance criteria |
+| 0.4    | 2025-10-03 | Updated customer (persona) |
 
 ---
 
@@ -14,12 +15,20 @@ Users (students and teachers) can register with role-based accounts, manage cour
 ---
 
 ## 3. Customer
-- **Primary users**:  
-  - **Students**: Complete assignments, record voice answers, receive AI-driven personalized follow-up questions, and review performance reports.  
-  - **Teachers**: Manage classes, create/edit assignments, view student submissions, and send feedback.  
+### Students (Primary)
+- **Who they are**: Middle and high school students in after-school academies or private tutoring programs.  
+- **Current pain**: Lessons are often one-directional; students memorize procedures but struggle to explain concepts, making it unclear if they truly understand.  
+- **Why VoiceTutor**: Encourages verbal explanation with AI feedback, helping students strengthen comprehension, build confidence, and close knowledge gaps.  
 
-- **Secondary users**:  
-  - Educational institutions seeking **AI-enhanced comprehension and evaluation tools**.
+### Teachers (Primary)
+- **Who they are**: Instructors at academies or schools managing large groups with diverse comprehension levels.  
+- **Current pain**: Difficult to individually assess conceptual understanding; most evaluation relies only on written tests.  
+- **Why VoiceTutor**: Provides structured insights into verbal explanations, making it easier to identify weak areas and adapt teaching strategies.
+
+### Educational Institutions (Secondary)
+- **Who they are**: Academies, schools, or edu-tech providers seeking to improve learning outcomes with innovative tools.  
+- **Current pain**: Lack standardized methods to evaluate comprehension and communication skills across students.  
+- **Why VoiceTutor**: Delivers AI-enhanced comprehension and evaluation tools that integrate with existing programs for scalable, consistent measurement.  
 
 ---
 
