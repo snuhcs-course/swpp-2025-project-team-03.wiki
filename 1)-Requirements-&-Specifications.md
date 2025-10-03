@@ -16,7 +16,7 @@ Users (students and teachers) can register with role-based accounts, manage cour
 
 ## 3. Customer
 ### Students (Primary)
-- **Who they are**: Middle and high school students in after-school academies or private tutoring programs.  
+- **Who they are**: Elementary and middle school students in after-school academies or private tutoring programs.  
 - **Current pain**: Lessons are often one-directional; students memorize procedures but struggle to explain concepts, making it unclear if they truly understand.  
 - **Why VoiceTutor**: Encourages verbal explanation with AI feedback, helping students strengthen comprehension, build confidence, and close knowledge gaps.  
 
