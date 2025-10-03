@@ -22,8 +22,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: explore more korean speech dataset
+- 🔧 Today: sample train code, code feature extraction on dataset
 - ⚠ Blockers: None  
 
 </details>
