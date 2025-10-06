@@ -10,8 +10,6 @@
 - Establish strategy for **AI-driven quiz generation and evaluation**, and design AI-powered architecture
 - Plan deployment strategy
 
----
-
 ## Key Discussion Points & Action Items
 
 ### 1. Backend Development
@@ -27,8 +25,6 @@
 - Configure URL settings & initial backend endpoints – `Junha` (0.5hr)
 - Collect learning objective dataset - `Junha` (2.5hr)
 
----
-
 ### 2. Frontend Development
 
 - Android Kotlin code implementation (basic interaction flow) – `Jiho` (5hr)
@@ -36,22 +32,16 @@
 - Frontend class diagram drafting – `Junha` (2hr)
 - UI/UX design refinement (early-stage screens) – `Junha` (3hr)
 
----
-
 ### 3. Deployment
 
 - Initial EC2 backend setup & deployment pipeline design – `Suhan` (2hr)
 - Draft roadmap for iteration-based deployment – Team discussion
-
----
 
 ### 4. Documentation & Deliverables
 
 - Improvement Requirements & Specifications – `Junyoung`
 - Improvement Design Documentation – `Junyoung`
 - Meeting Logs & Iteration Records – `Junyoung`
-
----
 
 ## Decisions & Next Steps
 
