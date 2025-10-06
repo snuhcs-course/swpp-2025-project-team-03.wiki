@@ -1,6 +1,66 @@
 # [Meeting Log]
 
 ---
+<details>
+<summary> Date: 2025-10-06 [Iteration 2 Kickoff]</summary>
+
+## Meeting Goal
+
+- Define goals and responsibilities for **Iteration 2**
+- Establish strategy for **AI-driven quiz generation and evaluation**, and design AI-powered architecture
+- Plan deployment strategy
+
+---
+
+## Key Discussion Points & Action Items
+
+### 1. Backend Development
+
+- Implement basic feature extraction logic – `Doyeon` (0.5hr)
+- Prototype training pipeline setup & performance upgrade – `Doyeon` (3hr)
+- Integrate ASR with acoustic & semantic features – `Suhan` (1.5hr)
+- Design AI prompt templates for quiz generation – `Junyoung` (1hr)
+- Implement quiz generation feature (LangChain + React Agent prototype) – `Suhan`, `Doyeon` (3hr)
+- Design prompt for answer evaluation & feedback questions – `Junyoung` (1hr)
+- Implement evaluation & feedback generation feature (React Agent) – `Suhan`, `Doyeon` (3hr)
+- Create ERD-based django model – `Junha` (1hr)
+- Configure URL settings & initial backend endpoints – `Junha` (0.5hr)
+- Collect learning objective dataset - `Junha` (2.5hr)
+
+---
+
+### 2. Frontend Development
+
+- Android Kotlin code implementation (basic interaction flow) – `Jiho` (5hr)
+- API specification draft & integration test code – `Jiho` (3hr)
+- Frontend class diagram drafting – `Junha` (2hr)
+- UI/UX design refinement (early-stage screens) – `Junha` (3hr)
+
+---
+
+### 3. Deployment
+
+- Initial EC2 backend setup & deployment pipeline design – `Suhan` (2hr)
+- Draft roadmap for iteration-based deployment – Team discussion
+
+---
+
+### 4. Documentation & Deliverables
+
+- Improvement Requirements & Specifications – `Junyoung`
+- Improvement Design Documentation – `Junyoung`
+- Meeting Logs & Iteration Records – `Junyoung`
+
+---
+
+## Decisions & Next Steps
+
+- 📍 **Iteration 2 Core Goal:** Build the first integrated pipeline for AI-based quiz generation & evaluation.
+- 📍 **Architecture:** Align LangChain-based prompt system with backend (Django + React Agent).
+- 📍 **Deployment Plan:** Establish EC2 environment
+- 📍 **Deliverables:** Working backend prototype, Android integration demo, and updated documentation.
+
+</details>
 
 <details>
 <summary> Date: 2025-09-28 [ASR & Speech Evaluation Discussion]</summary>
