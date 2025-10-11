@@ -289,7 +289,7 @@ ex) feat/user-auth-error
 
 
 ### Commit Message Convention
-ex) feat; create login page
+ex) feat: create login page
 |Type|feature|
 |------|---|
 |feat|Add a new feature|
