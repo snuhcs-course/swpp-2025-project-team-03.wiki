@@ -1,5 +1,5 @@
 <details>
-<summary> Date: 2025-10-12</summary>
+<summary> Date: 2025-10-14</summary>
 
 ### 👤 Doyeon Kim
 - ✅ Yesterday: 
@@ -19,6 +19,70 @@
 ### 👤 Junyoung An
 - ✅ Yesterday: 
 - 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None  
+
+</details>
+
+---
+
+<details>
+<summary> Date: 2025-10-13</summary>
+
+### 👤 Doyeon Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None  
+
+</details>
+
+---
+
+<details>
+<summary> Date: 2025-10-12</summary>
+
+### 👤 Doyeon Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+- ✅ Yesterday: Review Junha's PR & merged PR into develop branch
+- 🔧 Today: Review Doyeon, Junha, Suhan's PR & merged it into develop branch & add github PR template into develop branch
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
