@@ -6,12 +6,13 @@
 | 0.3    | 2025-10-01 | Revised user stories, added user acceptance criteria |
 | 0.4    | 2025-10-03 | Updated customer (persona) |
 | 0.5    | 2025-10-04 | Updated competitive landscape |
+| 1.1    | 2025-10-14 | Revised project abstract |
 
 ---
 
 ## 2. Project Abstract
 This platform is an **AI-powered learning and assignment management system**.  
-Users (students and teachers) can register with role-based accounts, manage courses and assignments, and interact with AI-driven personalized assessments. The system integrates a Jetpack Compose frontend, Django backend. Key features include AI-generated continuous question-answer quizzes, STT (Speech-to-Text) based student responses, and detailed performance reports.
+Users (students and teachers) can register with role-based accounts, manage courses and assignments, and interact with AI-driven personalized assessments. The AI-driven personalized assessments are conducted in a conversational format. The AI generates open-ended questions, analyzes students’ verbal responses, and then creates adaptive follow-up quizzes as part of the review process. The system integrates a Jetpack Compose frontend, Django backend. Key features include AI-generated continuous question-answer quizzes, STT (Speech-to-Text) based student responses, and detailed performance reports.
 
 ---
 
