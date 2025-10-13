@@ -1,4 +1,100 @@
 <details>
+<summary> Date: 2025-10-17</summary>
+
+### 👤 Doyeon Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None  
+
+</details>
+
+---
+
+<details>
+<summary> Date: 2025-10-16</summary>
+
+### 👤 Doyeon Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None  
+
+</details>
+
+---
+
+<details>
+<summary> Date: 2025-10-15</summary>
+
+### 👤 Doyeon Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None  
+
+</details>
+
+---
+
+<details>
 <summary> Date: 2025-10-14</summary>
 
 ### 👤 Doyeon Kim
@@ -49,8 +145,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Review Doyeon, Junha, Suhan's PR & merged it into develop branch & add github PR template into develop branch
+- 🔧 Today: Prepare iteration 2 check-up meeting
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
