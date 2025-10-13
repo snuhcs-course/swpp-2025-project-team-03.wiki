@@ -146,7 +146,7 @@
 
 ### 👤 Junyoung An
 - ✅ Yesterday: Review Doyeon, Junha, Suhan's PR & merged it into develop branch & add github PR template into develop branch
-- 🔧 Today: Prepare iteration 2 check-up meeting
+- 🔧 Today: Prepare iteration 2 check-up meeting & Review Junha's PR & Revise Requirements & Specifications wiki
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
