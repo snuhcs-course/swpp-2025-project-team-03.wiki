@@ -28,6 +28,7 @@
 |---------|------------|----------------------|
 | 0.1     | 2025-10-02 | Initial draft created |
 | 1.1     | 2025-10-14 | Update api specification |
+| 1.2     | 2025-10-14 | Add Table of Contents |
 
 ---
 
