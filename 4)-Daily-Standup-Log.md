@@ -113,8 +113,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Prepare iteration 2 check-up meeting & Review Junha's PR & Revise Requirements & Specifications wiki
+- 🔧 Today: Write iter2 Check up meeting log & Complement Requirements & Specifications, Design Documents
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
