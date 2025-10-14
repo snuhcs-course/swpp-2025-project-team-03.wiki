@@ -76,7 +76,7 @@
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
-- ✅ Yesterday: 
+- ✅ Yesterday: Implemented login/signup views
 - 🔧 Today: 
 - ⚠ Blockers: None
 
@@ -108,8 +108,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Configured django Views settings, Configured django URL settings
+- 🔧 Today: Implemented login/signup views
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -140,8 +140,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Created ERD-based django model
+- 🔧 Today: Configured django Views settings, Configured django URL settings
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -172,8 +172,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: None
+- 🔧 Today: Created ERD-based django model
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -204,8 +204,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Collected learning objective dataset (during holidays)
+- 🔧 Today: None
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
