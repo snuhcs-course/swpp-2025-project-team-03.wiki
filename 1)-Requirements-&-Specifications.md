@@ -1,3 +1,19 @@
+## 0. Table of Contents
+
+- [1. Document Revision History](#1-document-revision-history)
+- [2. Project Abstract](#2-Project-Abstract)
+- [3. Customer](#3-Customer)
+- [4. Competitive Landscape](#4-Competitive-Landscape)
+- [5. Functional Requirements](#5-Functional-Requirements)
+  - [User Stories](#User-Stories)
+  - [User Acceptance Criteria](#User-Acceptance-Criteria)
+- [6. Non-Functional Requirements](#6-Non-Functional-Requirements)
+- [7. User Interface Requirements](#7-User-Interface-Requirements)
+ - [Wireframes](#Wireframes)
+ - [Key Screens Overview](#Key-Screens-Overview)
+
+---
+
 ## 1. Document Revision History
 | Version | Date       | Message              |
 |---------|------------|----------------------|
@@ -7,6 +23,7 @@
 | 0.4    | 2025-10-03 | Updated customer (persona) |
 | 0.5    | 2025-10-04 | Updated competitive landscape |
 | 1.1    | 2025-10-14 | Revised project abstract |
+| 1.2    | 2025-10-14 | Add table of contents |
 
 ---
 
