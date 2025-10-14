@@ -2,6 +2,72 @@
 
 ---
 <details>
+<summary> Date: 2025-10-14 [Iteration 2 Check up meeting]</summary>
+
+## Meeting Goal
+
+- Refine development scope and finalize updated responsibilities for Iteration 2
+- Prepare demo deliverables for Iteration 2 presentation
+- Resolve Django ERD structure and dependency issues
+
+## Key Discussion Points & Action Items
+
+### 1. Development Scope Refinement
+
+- Exclude objective + descriptive question generation logic from project
+- Identify need for additional analysis logic to support individualized student report generation
+→ Full implementation postponed to Iteration 3
+
+### 2. Task Assignment
+
+**Documentation Improvements** – Junyoung
+
+- Revise documents based on Iteration 1 feedback
+- Update User Interface Requirements to handle failure cases
+- Add table of contents hyperlinks
+- Expand Design Documentation with API specification and Testing Plan outline
+
+**Iteration 2 Demo Preparation**
+
+- Write README.md (ver.2) – Junha, Junyoung
+- Write development.md (ver.2) (Frontend) – Jiho
+- Build working demo prototype – Suhan, Doyeon
+- Record demo video – Jiho
+- Implement backend API for “follow-up quiz generation based on answers” – Suhan, Doyeon
+- Draft dummy question list (scenario-based) – Suhan
+
+### 3. Django ERD Structure Improvement & Dependency Issue Resolution
+
+**Identified Issues:**
+
+1. The Question model currently resides under the submissions app, which is semantically inconsistent.
+    - Questions should exist when an assignment is created, not only when submissions occur.
+2. Restricting each assignment to a single Topic wastes backend resources and limits flexibility.
+
+**Decisions:**
+
+- Introduce a new standalone questions app to handle question entities.
+    - This avoids ambiguous dependencies between assignment and submission apps.
+
+- Modify Assignment–Topic relationship to many-to-many (M:N).
+    - Use Django’s built-in ManyToManyField API (no intermediate table fields needed).
+
+**Question Creation Flow (Revised):**
+
+- When an assignment and its PDF material are created, the initial questions for each student are generated and stored.
+- Follow-up questions based on student responses will be generated dynamically via AI.
+
+## Decisions & Next Steps
+
+- 📍 **Scope Update**: Excluded objective/descriptive quiz logic; added analysis logic planning for student reports (Iteration 3)
+- 📍 **Architecture Update**: Added independent questions app and redefined assignment–topic M:N schema
+- 📍 **Deliverables**: Demo-ready backend + frontend integration, revised documentation, and ERD improvements
+
+</details>
+
+---
+
+<details>
 <summary> Date: 2025-10-06 [Iteration 2 Kickoff]</summary>
 
 ## Meeting Goal
