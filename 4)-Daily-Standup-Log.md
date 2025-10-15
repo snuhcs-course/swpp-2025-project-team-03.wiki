@@ -66,8 +66,8 @@
 <summary> Date: 2025-10-15</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Finalized XGBoost training with class-weight balancing and best hyperparameters & implemented inference code
+- 🔧 Today: Replaced the ReAct-based approach with a few-shot prompting method
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -98,8 +98,8 @@
 <summary> Date: 2025-10-14</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Implemented evaluation & feedback generation feature using React agent
+- 🔧 Today: Finalized XGBoost training with class-weight balancing and best hyperparameters & implemented inference code
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -130,8 +130,8 @@
 <summary> Date: 2025-10-13</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: None
+- 🔧 Today: Implemented evaluation & feedback generation feature using React agent
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -162,8 +162,8 @@
 <summary> Date: 2025-10-12</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Replaced regression model with XGBoost and started improving its performance
+- 🔧 Today: None
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -194,8 +194,8 @@
 <summary> Date: 2025-10-11</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: None
+- 🔧 Today: Replaced regression model with XGBoost and started improving its performance
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -226,8 +226,8 @@
 <summary> Date: 2025-10-10</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Implement feature extraction only from script & WAV files(during holidays)
+- 🔧 Today: None
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
