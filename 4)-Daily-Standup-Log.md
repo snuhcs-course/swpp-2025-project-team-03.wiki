@@ -98,7 +98,7 @@
 <summary> Date: 2025-10-14</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: Implemented evaluation & feedback generation feature using React agent
+- ✅ Yesterday: Started implementing evaluation and tail quiz generation feature using a ReAct agent.
 - 🔧 Today: Finalized XGBoost training with class-weight balancing and best hyperparameters & implemented inference code
 - ⚠ Blockers: None
 
@@ -131,7 +131,7 @@
 
 ### 👤 Doyeon Kim
 - ✅ Yesterday: None
-- 🔧 Today: Implemented evaluation & feedback generation feature using React agent
+- 🔧 Today: Started implementing evaluation and tail quiz generation feature using a ReAct agent.
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
