@@ -81,8 +81,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Write iter2 Check up meeting log & Complement Requirements & Specifications, Design Documents
+- 🔧 Today: Review Junha's PR and merge it
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
