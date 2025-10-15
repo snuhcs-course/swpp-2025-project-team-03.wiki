@@ -44,7 +44,7 @@
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
-- ✅ Yesterday: 
+- ✅ Yesterday: Refactored model structures (Separated [questions] app, added many-to-many field between assignments-topics)
 - 🔧 Today: 
 - ⚠ Blockers: None
 
@@ -77,7 +77,7 @@
 
 ### 👤 Junha Kim
 - ✅ Yesterday: Implemented login/signup views
-- 🔧 Today: 
+- 🔧 Today: Refactored model structures (Separated [questions] app, added many-to-many field between assignments-topics)
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
