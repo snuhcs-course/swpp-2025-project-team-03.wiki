@@ -66,7 +66,7 @@
 <summary> Date: 2025-10-15</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: Finalized XGBoost training with class-weight balancing and best hyperparameters & implemented inference code
+- ✅ Yesterday: Finalized XGBoost training & implemented inference code
 - 🔧 Today: Replaced the ReAct-based approach with a few-shot prompting method
 - ⚠ Blockers: None
 
