@@ -99,7 +99,7 @@
 
 ### 👤 Doyeon Kim
 - ✅ Yesterday: Started implementing evaluation and tail quiz generation feature using a ReAct agent.
-- 🔧 Today: Finalized XGBoost training with class-weight balancing and best hyperparameters & implemented inference code
+- 🔧 Today: Finalized XGBoost training & implemented inference code
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
