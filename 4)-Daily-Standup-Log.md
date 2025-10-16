@@ -113,8 +113,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Review Junha's PR and merge it
+- 🔧 Today: Update design documents & Prepare TA meeting & iter2 working demo
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
