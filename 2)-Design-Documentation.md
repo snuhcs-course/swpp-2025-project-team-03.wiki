@@ -29,6 +29,7 @@
 | 0.1     | 2025-10-02 | Initial draft created |
 | 1.1     | 2025-10-14 | Update api specification |
 | 1.2     | 2025-10-14 | Add Table of Contents |
+| 1.3     | 2025-10-16 | Update Testing Plan & ERD|
 
 ---
 
@@ -49,7 +50,7 @@
 - **Backend**: Show service/entity structure.
 ![Class Diagram Back](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/class%20diagram_backend.png)
 - **Database**
-![ERD_prototype](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/ERD_prototype.png)
+![ERD_prototype](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/ERD_iter2.png)
 The following diagram illustrates an Entity Relationship Diagram (ERD) outlining the Django models for our tutoring and AI quiz service. Each entity corresponds to a key feature in the platform, and the relationships define how classes, assignments, and personalized learning are connected. Accounts are distinguished by role (student or teacher), and students register for classes through enrollments. Each class contains a foreign key to the subject, and the subject holds a foreign key to the topic. And assignments are created under these classes with structured deadlines and question sets. Materials such as PDFs can be attached to assignments for learning support. Students receive personalized assignments that track progress and completion, while individual questions include hints, explanations, and model answers. Answers are stored with correctness and grading information, enabling both automatic evaluation and tail questions. Overall, schema enhances personalized learning by supporting classroom management, customized tasks, AI-based scoring, and continuous feedback.
 
 ---
@@ -1387,8 +1388,38 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 - **Frameworks**: Pytest (backend), JUnit (frontend).  
 - **Coverage goal**: >80% coverage per component.  
 
+**Schedule & Frequency**
+- **When**: 
+    - Conducted continuously during feature development.
+    - Each developer must run unit tests before creating a PR to develop.
+    - Integration tests are executed after merging feature branches.
+- **Frequency**:
+    - Unit Tests → Daily (local development)
+    - Integration Tests → On every PR merge and weekly via CI/CD pipeline
+
+**Responsibilities**
+- **Developers**:
+    - Write and maintain unit tests for their assigned modules.
+    - Ensure tests pass before committing or opening PRs.
+- **PM**:
+    - Reviews PRs and enforces testing compliance.
+
 ### 4.2 Acceptance Testing
 - Select 5 user stories from Requirements document (cannot be changed after Iteration 3).  
+
+**Schedule & Frequency**
+- **When**: 
+    - Conducted at the end of iteration and before major release milestones.
+- **Frequency**:
+    - Once per iteration.
+    - Additional ad-hoc testing after significant feature updates.
+
+**Responsibilities**
+- **PM**:
+    - Plan and coordinate acceptance testing sessions.
+    - Verify that each selected user story meets acceptance criteria.
+- **Developers**:
+    - Support setup, fix identified bugs, and assist in validation.
 
 ---
 
