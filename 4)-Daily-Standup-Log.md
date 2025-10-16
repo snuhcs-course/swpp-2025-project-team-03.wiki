@@ -7,8 +7,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Integrated frontend with new backend features and tested all major API routes.
+- 🔧 Today: Fixed minor UI bugs, refined quiz generation logic, and completed full feature connection between front and back ends.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -39,8 +39,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Improved overall screen layout and navigation structure for smoother user flow.
+- 🔧 Today: Integrated frontend with new backend features and tested all major API routes.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -71,8 +71,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Added quiz-list and quiz-detail views, including data fetching and error handling.
+- 🔧 Today: Improved overall screen layout and navigation structure for smoother user flow.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -103,8 +103,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Designed and implemented quiz creation page with dynamic question components.
+- 🔧 Today: Added quiz-list and quiz-detail views, including data fetching and error handling.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -135,8 +135,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Built task creation UI and connected it to backend endpoints for CRUD operations
+- 🔧 Today: Designed and implemented quiz creation page with dynamic question components.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -167,8 +167,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Implemented user login and session persistence with token-based authentication
+- 🔧 Today: Built task creation UI and connected it to backend endpoints for CRUD operations.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -199,8 +199,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Set up frontend-backend integration and configured API communication for authentication and task management.
+- 🔧 Today: Implemented user login and session persistence with token-based authentication.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -231,8 +231,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: None
+- 🔧 Today: Set up frontend-backend integration and configured API communication for authentication and task management.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
