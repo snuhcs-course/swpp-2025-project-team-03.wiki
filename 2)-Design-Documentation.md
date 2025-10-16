@@ -30,6 +30,7 @@
 | 1.1     | 2025-10-14 | Update api specification |
 | 1.2     | 2025-10-14 | Add Table of Contents |
 | 1.3     | 2025-10-16 | Update Testing Plan & ERD|
+| 1.4     | 2025-10-16 | Update Frontend class diagram|
 
 ---
 
