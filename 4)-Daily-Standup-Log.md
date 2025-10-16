@@ -1,4 +1,68 @@
 <details>
+<summary> Date: 2025-10-19</summary>
+
+### 👤 Doyeon Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None  
+
+</details>
+
+---
+
+<details>
+<summary> Date: 2025-10-18</summary>
+
+### 👤 Doyeon Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+- ✅ Yesterday: 
+- 🔧 Today: 
+- ⚠ Blockers: None  
+
+</details>
+
+---
+
+<details>
 <summary> Date: 2025-10-17</summary>
 
 ### 👤 Doyeon Kim
@@ -7,8 +71,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: Integrated frontend with new backend features and tested all major API routes.
-- 🔧 Today: Fixed minor UI bugs, refined quiz generation logic, and completed full feature connection between front and back ends.
+- ✅ Yesterday: 
+- 🔧 Today: 
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -22,8 +86,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: Fix SignUp Logic, url configuration
-- 🔧 Today: refine django models
+- ✅ Yesterday: 
+- 🔧 Today: 
 - ⚠ Blockers: None  
 
 </details>
