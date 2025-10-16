@@ -12,7 +12,7 @@
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
-- ✅ Yesterday: 
+- ✅ Yesterday: Revised frontend class diagram (up-to-date)
 - 🔧 Today: 
 - ⚠ Blockers: None
 
@@ -45,7 +45,7 @@
 
 ### 👤 Junha Kim
 - ✅ Yesterday: Refactored model structures (Separated [questions] app, added many-to-many field between assignments-topics)
-- 🔧 Today: 
+- 🔧 Today: Revised frontend class diagram (up-to-date)
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
