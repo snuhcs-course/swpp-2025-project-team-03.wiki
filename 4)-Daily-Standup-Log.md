@@ -22,8 +22,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Fix SignUp Logic, url configuration
+- 🔧 Today: refine django models
 - ⚠ Blockers: None  
 
 </details>
@@ -54,8 +54,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: PR review (front/back implementation)
+- 🔧 Today: Fix SignUp Logic, url configuration
 - ⚠ Blockers: None  
 
 </details>
@@ -86,8 +86,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: None
+- 🔧 Today: PR comment (frontend/backend)
 - ⚠ Blockers: None  
 
 </details>
@@ -118,8 +118,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: fix few shot prompts
+- 🔧 Today: None
 - ⚠ Blockers: None  
 
 </details>
@@ -150,8 +150,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: fix on api prompt
+- 🔧 Today: experiments on comparison: ReAct baesd vs simple few shot based langchain
 - ⚠ Blockers: None  
 
 </details>
@@ -182,8 +182,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: gpt-5 api ReAct based question generation
+- 🔧 Today: Trying to boost the speed of question generation...
 - ⚠ Blockers: None  
 
 </details>
@@ -214,8 +214,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: refactor on dataset handling
+- 🔧 Today: OpenAI api test on question generation
 - ⚠ Blockers: None  
 
 </details>
@@ -246,8 +246,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: None
+- 🔧 Today: Refactor dataset handling code (fix folder structure, minor refactor)
 - ⚠ Blockers: None  
 
 </details>
