@@ -1,6 +1,72 @@
 # [Meeting Log]
 
+<details>
+<summary> Date: 2025-10-17 [Iteration 2 Final meeting]</summary>
+
+## Meeting Goal
+
+- Adjust implementation details for **main logic (quiz generation & PDF handling)**  
+- Finalize assignments for **Iteration 2 working demo preparation**  
+- Review postponed and cancelled tasks for Iteration 2  
+
 ---
+
+## Key Discussion Points & Action Items
+
+### Main Logic Implementation Details
+
+1. **Assignment Creation Update**  
+   - When creating an assignment, the **grade level** and **subject** must be entered from the **frontend** and transmitted to the **backend** for storage.  
+   - These fields are required for **extracting curriculum achievement standards** from PDF educational materials.  
+
+2. **PDF Handling & Storage Logic**  
+   - Define the **S3-based upload and storage flow** for PDF materials in detail.  
+
+3. **Question Model Behavior**  
+   - Ensure that **initial questions** are generated when an **assignment** is first created.  
+
+---
+
+### Task Assignment (Iteration 2 Working Demo Preparation)
+
+| Task | Description | Assignee |
+|------|--------------|-----------|
+| Tail Question API | Improve logic and stability | **Doyeon** |
+| PDF API & Main Logic API | Add PDF upload API and revise main logic API; finalize frontend–backend integration | **Jiho** |
+| Main Logic API | Implement main logic backend endpoint | **Suhan** |
+| DB Pre-setting Script | Prepare initial database script for Iteration 2 demo | **Suhan** |
+
+---
+
+### Iteration 2 Document Preparation
+
+| Task | Description | Assignee |
+|------|--------------|-----------|
+| Design Documentation Update | Reflect revised API specifications | **Junyoung** |
+| Testing Plan Outline | Add detailed testing plan (when / how often / who) | **Junyoung** |
+
+---
+
+### Cancelled & Deferred Tasks
+
+| Task | Status | Reason |
+|------|---------|---------|
+| Visualize Total React Agent Structure | **Cancelled** | Latency issues → React Agent visualization removed |
+| Set up Backend Program on EC2 | **Postponed to Iteration 3** | Deployment after backend program completion |
+| UI/UX Design Improvement | **Postponed to Iteration 3** | Potential merge conflicts during backend/frontend integration |
+
+---
+
+## Decisions & Next Steps
+📍 **Main Logic Update:** Added grade & subject fields in assignment creation, clarified PDF S3 storage process, and defined question generation timing.  
+📍 **Working Demo Goal:** Complete full backend logic integration and front–back sync by Iteration 2 demo.  
+📍 **Documentation:** Update Design Doc to reflect new implementation details.  
+📍 **Deferred Items:** EC2 deployment and UI/UX design to be addressed in Iteration 3.  
+
+</details>
+
+---
+
 <details>
 <summary> Date: 2025-10-14 [Iteration 2 Check up meeting]</summary>
 
