@@ -34,8 +34,8 @@
 <summary> Date: 2025-10-18</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Tested a rule-based method to prevent tail question generation under certain conditions
+- 🔧 Today: Align tail question generation with API & speed up audio→tail question pipeline
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -66,8 +66,8 @@
 <summary> Date: 2025-10-17</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Tried to speed up the pipeline
+- 🔧 Today: Tested a rule-based method to prevent tail question generation under certain conditions
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -98,8 +98,8 @@
 <summary> Date: 2025-10-16</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Replaced the ReAct-based approach with a few-shot prompting method
+- 🔧 Today: Tried to speed up the pipeline
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
