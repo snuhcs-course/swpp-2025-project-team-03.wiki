@@ -22,8 +22,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Final check if demo2-b readme is ok
+- 🔧 Today: None
 - ⚠ Blockers: None  
 
 </details>
@@ -54,8 +54,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Add serializer for backend, add contents to demo2-b readme
+- 🔧 Today: Check if demo2-b readme is ok
 - ⚠ Blockers: None  
 
 </details>
@@ -86,8 +86,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Fix SignUp Logic, url configuration
+- 🔧 Today: Add response serializer for question generating api, change OpenAI model
 - ⚠ Blockers: None  
 
 </details>
