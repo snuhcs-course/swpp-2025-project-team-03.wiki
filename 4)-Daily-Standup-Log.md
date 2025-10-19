@@ -2,8 +2,8 @@
 <summary> Date: 2025-10-19</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Align tail question generation with API & speed up audio→tail question pipeline
+- 🔧 Today: None
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
