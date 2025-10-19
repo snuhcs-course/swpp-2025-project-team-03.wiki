@@ -17,8 +17,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Review Doyeon's PR & merge it & submit iter2 documentations to ETL
+- 🔧 Today: None
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -49,8 +49,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Write final meeting log & Review Suhan's PR and merge it
+- 🔧 Today: Review Doyeon's PR & merge it & submit iter2 documentations to ETL
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
