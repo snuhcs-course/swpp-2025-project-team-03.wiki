@@ -7,8 +7,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Updated components to match new API schema and handled edge cases in request responses.
+- 🔧 Today: Completed remaining API connections, tested end-to-end flows, and ensured stable communication between systems.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -39,8 +39,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Continued refining API integrations and verified data consistency across frontend and backend.
+- 🔧 Today: Updated components to match new API schema and handled edge cases in request responses.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -71,8 +71,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Integrated frontend with new backend features and tested all major API routes.
+- 🔧 Today: Continued refining API integrations and verified data consistency across frontend and backend.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
