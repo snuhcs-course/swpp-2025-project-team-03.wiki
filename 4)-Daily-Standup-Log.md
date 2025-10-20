@@ -12,8 +12,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: Checked and reviewed overall iter2 docs.
+- 🔧 Today: None
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -44,8 +44,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
-- ✅ Yesterday: 
-- 🔧 Today: 
+- ✅ Yesterday: None
+- 🔧 Today: Checked and reviewed overall iter2 docs.
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -77,7 +77,7 @@
 
 ### 👤 Junha Kim
 - ✅ Yesterday: Revised frontend class diagram (up-to-date)
-- 🔧 Today: 
+- 🔧 Today: None
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
