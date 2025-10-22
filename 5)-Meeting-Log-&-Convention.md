@@ -1,6 +1,95 @@
 # [Meeting Log]
 
 <details>
+<summary> Date: 2025-10-20 [Iteration 3 Kickoff]</summary>
+
+## Meeting Goal
+
+- Define goals and responsibilities for **Iteration 3**
+- Prepare for **testing phase** and **midterm presentation**
+- Finalize API revisions and ensure readiness for Heuristic Evaluation
+
+## Key Discussion Points & Action Items
+
+### 1. Testing & Evaluation
+
+- **Unit Testing**  
+  - Each member tests their own implemented features (`Add feature: A → Test A`)  
+  - Log coverage results and fix bugs  
+  - Consider swapping test ownership for better coverage
+- **Integration Testing (PM)**  
+  - Track tested user stories  
+  - Ensure end-to-end flow (Frontend ↔ Backend) works as expected
+- **Heuristic Evaluation (11/6, Iteration 4 Week 1)**  
+  - PM (+1 member) presents testing method to other teams  
+  - Other teams evaluate the app for usability issues  
+  - Collect and document feedback to propose improvement solutions
+
+### 2. Midterm Presentation (10/28 or 10/30)
+
+- **PPT Preparation:** `Doyeon`  
+  - Focus on **Innovation/Usefulness**, **Technical Strength**, and **Research overview**  
+  - Include progress and core demo features  
+- Team to finalize slides and rehearsal before deadline
+
+### 3. Backend & Frontend Development
+
+- **Core Features for Iteration 3 / Heuristic Evaluation**
+  - CRUD for Dashboard, Questions, Students, Classes  
+    - Backend: `Junyoung` 
+    - Frontend: `Jiho`, `Junha` \
+    - Testing: Backend, Frontend each  
+  - Submit Assignment (ASR → Feature Extraction → Inference → Tail Question)  
+    - Backend: `Junyoung` 
+  - Push Notifications: `Junha` 
+  - Achievement Evaluation (Using GPT): `Suhan`
+  - Report Generation: `Suhan` 
+  - API Revision & Integration: `Jiho` 
+  - EC2 Backend Deployment Setup: `Suhan` 
+
+### 4. Documentation & Deliverables
+
+- **Requirements & Specifications**
+  - Add `user stories`, `UAT`, and `failure cases` → `Doyeon`
+- **Design Document**
+  - Add `testing plan` section → `Doyeon`
+- **Meeting Logs**
+  - Kickoff / Checkup / Final meetings → `Doyeon`
+- **Other Deliverables**
+  - Wireframe, Class Diagram, ERD, and API updates before submission
+  - Iteration 3 final submission: **11/2**
+
+### 5. Deployment & Coordination
+
+- Prepare EC2 environment and finalize backend setup (`Suhan`)
+- All members prepare **demo** for midterm presentation
+- Run `pre-commit` for all files → merge PRs before new branch creation to avoid conflicts
+
+### 6. Additional Discussions
+
+- **Assignment Creation Enhancement:**  
+  - Add **grade** and **subject** input fields (Frontend + Backend)
+  - Used for extracting curriculum-based learning objectives  
+- **Frontend Simplification:**  
+  - Merge all assignment creation options into one (`PDF + Grade + Subject`)
+- **API Documentation:**  
+  - Keep API specs only in **Notion**, remove from `frontend/` to avoid confusion
+- **Database Design:**  
+  - Use `self-FK` within `questions` table to represent tail/sub-question relations  
+  - `assignment_id` added to questions; `personal_assignment_id` can be `NULL` for base questions  
+  - Finalize naming convention: **“tail question”** (decision pending)
+
+## Decisions & Next Steps
+
+- 📍 **Iteration 3 Core Goal:** Complete testing, finalize features, and prepare for midterm & heuristic evaluation.  
+- 📍 **Architecture Focus:** Backend-Frontend integration with EC2 deployment.  
+- 📍 **Deliverables:** Working app with CRUD, quiz submission, and GPT-based evaluation ready for demonstration.
+
+
+</details>
+
+---
+<details>
 <summary> Date: 2025-10-17 [Iteration 2 Final meeting]</summary>
 
 ## Meeting Goal
