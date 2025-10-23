@@ -17,8 +17,40 @@
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
+- ✅ Yesterday: Rescoping apis & Fix frontend data class & Feat assignment CRUD api & feedback CRUD api
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
 - ✅ Yesterday: None
 - 🔧 Today: None
+- ⚠ Blockers: None  
+
+</details>
+
+---
+
+<details>
+<summary> Date: 2025-10-22</summary>
+
+### 👤 Doyeon Kim
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+- ✅ Yesterday: Feat courseclass CRUD api & student CRUD api & test codes
+- 🔧 Today: Rescoping apis & Fix frontend data class & Feat assignment CRUD api & feedback CRUD api
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -50,7 +82,7 @@
 
 ### 👤 Junyoung An
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Feat courseclass CRUD api & student CRUD api & test codes
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
