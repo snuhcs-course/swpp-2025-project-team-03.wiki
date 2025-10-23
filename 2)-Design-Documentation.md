@@ -31,6 +31,7 @@
 | 1.2     | 2025-10-14 | Add Table of Contents |
 | 1.3     | 2025-10-16 | Update Testing Plan & ERD|
 | 1.4     | 2025-10-16 | Update Frontend class diagram|
+| 2.1     | 2025-10-23 | Update Testing Plan|
 
 ---
 
@@ -1393,10 +1394,10 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 - **When**: 
     - Conducted continuously during feature development.
     - Each developer must run unit tests before creating a PR to develop.
-    - Integration tests are executed after merging feature branches.
+    - Integration tests are executed every weekend.
 - **Frequency**:
     - Unit Tests → Daily (local development)
-    - Integration Tests → On every PR merge and weekly via CI/CD pipeline
+    - Integration Tests → Weekly (managed by PM)
 
 **Responsibilities**
 - **Developers**:
@@ -1404,6 +1405,7 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
     - Ensure tests pass before committing or opening PRs.
 - **PM**:
     - Reviews PRs and enforces testing compliance.
+    - Execute weekly integration tests.
 
 ### 4.2 Acceptance Testing
 - Select 5 user stories from Requirements document (cannot be changed after Iteration 3).  
