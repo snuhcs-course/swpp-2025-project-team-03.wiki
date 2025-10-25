@@ -2,8 +2,8 @@
 <summary> Date: 2025-10-25</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Review PRs & start making midterm presentation PPT
+- 🔧 Today: Review PRs & make PPT & rewrite API specification 
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -34,8 +34,8 @@
 <summary> Date: 2025-10-24</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Prepare TA meeting & fix testing plans & review PRs
+- 🔧 Today: Review PRs & start making midterm presentation PPT
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -66,8 +66,8 @@
 <summary> Date: 2025-10-23</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Write Iter#3 kickoff meeting log & review Junyoung's PR
+- 🔧 Today: Prepare TA meeting & fix testing plans & review PRs
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -99,7 +99,7 @@
 
 ### 👤 Doyeon Kim
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Write Iter#3 kickoff meeting log & review Junyoung's PR
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -130,7 +130,7 @@
 <summary> Date: 2025-10-21</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: None
+- ✅ Yesterday: Prepare Iter#3 kickoff meeting
 - 🔧 Today: None
 - ⚠ Blockers: None
 
@@ -163,7 +163,7 @@
 
 ### 👤 Doyeon Kim
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Prepare Iter#3 kickoff meeting
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
