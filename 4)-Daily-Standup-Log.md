@@ -1,4 +1,35 @@
 <details>
+<summary> Date: 2025-10-26</summary>
+
+### 👤 Doyeon Kim
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+- ✅ Yesterday: Integrated CRUD APIs with frontend screens ('teacher' side)
+- 🔧 Today: Completed pdf upload function - S3 Integration
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+- ✅ Yesterday: None
+- 🔧 Today: 
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None  
+
+</details>
+
+---
+<details>
 <summary> Date: 2025-10-25</summary>
 
 ### 👤 Doyeon Kim
@@ -12,8 +43,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed backend [courses] model
+- 🔧 Today: Integrated CRUD APIs with frontend screens ('teacher' side) & Started pdf upload function - S3 Integration
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -44,8 +75,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Updated & Finalized unit testing for login/signup feature(Backend)
+- 🔧 Today: Fixed backend [courses] model
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -76,8 +107,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Set unit testing for login/signup feature(Backend)
+- 🔧 Today: Updated & Finalized unit testing for login/signup feature(Backend)
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -108,8 +139,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Participated in Iter #3 Meeting
+- 🔧 Today: Set unit testing for login/signup feature(Backend)
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -141,7 +172,7 @@
 
 ### 👤 Junha Kim
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Participated in Iter #3 Meeting
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
