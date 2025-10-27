@@ -17,8 +17,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
-- ✅ Yesterday: None
-- 🔧 Today: 
+- ✅ Yesterday: Fix tail question generation logic & tail question serializer
+- 🔧 Today: Feat provide next question api & question model structure
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -48,8 +48,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
-- ✅ Yesterday: None
-- 🔧 Today: 
+- ✅ Yesterday: Feat tail question generation api & statistics api & student enrollments api
+- 🔧 Today: Fix tail question generation logic & tail question serializer
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -80,8 +80,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
-- ✅ Yesterday: None
-- 🔧 Today: 
+- ✅ Yesterday: Fix assignment CRUD api & model sturcture
+- 🔧 Today: Feat tail question generation api & statistics api & student enrollments api
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -113,7 +113,7 @@
 
 ### 👤 Junyoung An
 - ✅ Yesterday: Rescoping apis & Fix frontend data class & Feat assignment CRUD api & feedback CRUD api
-- 🔧 Today: 
+- 🔧 Today: Fix assignment CRUD api & model sturcture
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
