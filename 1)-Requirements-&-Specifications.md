@@ -24,7 +24,7 @@
 | 0.5    | 2025-10-04 | Updated competitive landscape |
 | 1.1    | 2025-10-14 | Revised project abstract |
 | 1.2    | 2025-10-14 | Add table of contents |
-
+| 2.1    | 2025-10-30 | Minor revisions |
 ---
 
 ## 2. Project Abstract
@@ -90,7 +90,7 @@ Users (students and teachers) can register with role-based accounts, manage cour
 2. **Teacher Role**  
    - As a teacher, I can access my dashboard and see all created assignments.  
    - As a teacher, I can create/edit assignments with title, description, due date, class selection, type (PDF-based, curriculum-based).
-   - As a teacher,  I can upload pdf files, so that students can participate in conversational review sessions based on the pdf files.
+   - As a teacher, I can upload pdf files, so that students can participate in conversational review sessions based on the pdf files.
    - As a teacher, I can set the curriculum of a class, so that I can notice curriculum of a class to students.
    - As a teacher, I can register classes, so that I can manage contents of classes and students who participate in my classes.
    - As a teacher, I can view student submissions, correctness, and certainty levels.
@@ -179,8 +179,7 @@ And I have a PDF file prepared for class,
 ---
 
 ## 6. Non-Functional Requirements
-- **Latency**: AI feedback (quiz or evaluation) in < 5 seconds.  
-- **Scalability**: Support at least 500 concurrent users, storage of audio and text. 
+- **Latency**: AI feedback (quiz or evaluation) in < 15 seconds.  
 - **Reliability**: Ensure submission integrity (voice files, STT transcription, evaluation logs).  
 - **Usability**: Simple onboarding for both students and teachers.  
 
