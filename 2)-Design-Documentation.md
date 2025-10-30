@@ -9,6 +9,7 @@
   - [3.2 Backend API (ver.2)](#32-backend-api-ver2)
     - [Auth API](#auth-api)
     - [Student API](#student-api)
+    - [Quiz API](#quiz-api)
     - [Class API](#class-api)
     - [Message API](#message-api)
     - [Dashboard API](#dashboard-api)
@@ -392,17 +393,51 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 **Response:**
 ```json
 {
-	"success": True,
-	"data": {
-	    "total_assignments": 3,
-	    "total_students": 3,
-	    "total_classes": 2,
+  "success": True,
+  "data": {
+      "total_assignments": 3,
+      "total_students": 3,
+      "total_classes": 2,
 	},
-	"message": "대시보드 통계 조회 성공",
-	"error": None,
+   "message": "대시보드 통계 조회 성공",
+   "error": None,
 }
 ```
 
+---
+
+### Quiz API
+
+**1. PDF Summary & Base question Generation**
+**POST** `/questions/create/`
+
+**Request Body:**
+```json
+{
+  "assignment_id": 0,
+  "material_id": 0,
+  "total_number": 0
+}
+```
+
+**Response:**
+```json
+{
+  "assignment_id": 0,
+  "material_summary_id": 0,
+  "summary_preview": "string",
+  "questions": [
+    {
+      "id": 0,
+      "number": 0,
+      "question": "string",
+      "answer": "string",
+      "explanation": "string",
+      "difficulty": "easy"
+    }
+  ]
+}
+```
 ---
 
 ### Student API
