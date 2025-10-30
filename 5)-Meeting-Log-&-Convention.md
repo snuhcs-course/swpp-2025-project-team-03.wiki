@@ -1,6 +1,94 @@
 # [Meeting Log]
 
 <details>
+<summary> Date: 2025-10-30 — Iteration 3 Checkup </summary>
+
+## Meeting Goal
+
+- Ensure core implementation is ready for Heuristic Evaluation
+- Finalize demo development scope and remaining documentation/testing tasks
+
+---
+
+## Key Discussion Points & Action Items
+
+### 1. Development Scope (Demo)
+
+#### To be included in Iteration 3
+- Teacher View
+  - PDF upload + quiz generation
+  - Page to view generated quizzes (if possible)
+- Student View
+  - Quiz solving screen (implemented)
+  - Quiz result screen (target for Iter 3 completion)
+
+#### To be deferred to Iteration 4
+- Class creation/modification, student registration
+- Achievement evaluation report page
+
+---
+
+### 2. Current Development Status
+
+- Backend
+  - API implementation nearly complete
+  - Test coverage 85% (meets requirement)
+- Frontend
+  - Requires backend integration and additional screens
+  - Tests not written yet (prioritize demo usability)
+- Research
+  - Adjust threshold / retraining scheduled
+  - Improving tail question quality for A-bucket
+    - Prompt and example updates
+    - Option: two consecutive A → show guidance and move to next base question
+    - Future option: include material data
+
+---
+
+### 3. Testing Status
+
+| Testing Type | Status |
+|-------------|--------|
+| Backend Unit Test | Done(85%) |
+| Frontend Unit Test | In progress |
+| Integration Test | In progress |
+
+---
+
+### 4. API Discussion
+
+#### Prioritized for Iteration 3
+- GET `/feedbacks/dashboard/recent-activities/`
+
+#### Planned for Iteration 4
+- PUT `/courses/classes/{id}/students/`
+  - CSV vs single registration → whichever is easier for frontend
+- `/feedbacks/messages/`
+  - Backend already implemented; usage decision pending
+
+#### Under Review
+- GET `/assignments/{id}/results/`
+- GET `/assignments/{id}/questions/`
+- GET `/courses/students/{id}/assignments/`
+
+(All API-related issues are registered on GitHub)
+
+---
+
+## 5. Decisions & Next Steps
+
+- Complete core teacher-student quiz flow for HE
+- Keep research updates minimal for stability
+- Documentation and integration test updates required
+- Deployment and connection validation required
+
+---
+
+</details>
+
+---
+
+<details>
 <summary> Date: 2025-10-20 [Iteration 3 Kickoff]</summary>
 
 ## Meeting Goal
