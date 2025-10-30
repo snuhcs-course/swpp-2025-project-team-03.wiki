@@ -8,14 +8,13 @@
   - [3.1 Application Design](#31-application-design)
   - [3.2 Backend API (ver.2)](#32-backend-api-ver2)
     - [Auth API](#auth-api)
-    - [Student API](#student-api)
+    - [Assignment API](#assignment-api)
     - [Quiz API](#quiz-api)
+    - [Student API](#student-api)
     - [Class API](#class-api)
     - [Message API](#message-api)
     - [Dashboard API](#dashboard-api)
-    - [Quiz API](#quiz-api)
     - [Analysis API](#analysis-api)
-    - [Attendance API](#attendance-api)
     - [Progress Report API](#progress-report-api)
     - [Error Codes](#error-codes)
     - [Data Type Definitions](#data-type-definitions)
@@ -443,7 +442,7 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 ### Student API
 
 **1. Get All Students**
-**GET** `/students`
+**GET** `/courses/students/`
 
 **Query Parameters:**
 - `teacherId` (optional): Teacher ID
@@ -455,116 +454,81 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
   "success": true,
   "data": [
     {
-      "id": 1,
-      "name": "김학생",
-      "email": "kim@example.com",
-      "className": "1학년 A반",
-      "classId": 1,
-      "completedAssignments": 15,
-      "totalAssignments": 20,
-      "averageScore": 85,
-      "lastActive": "2024-01-15T14:30:00Z"
-    }
+      "id": 2,
+      "email": "student@voicetutor.com",
+      "display_name": "이학생",
+      "is_student": true,
+      "role": "STUDENT",
+      "created_at": "2025-10-25T08:35:31.972121Z"
+    },
   ],
-  "message": null,
+  "message": "학생 목록 조회 성공",
   "error": null
 }
 ```
 
 **2. Get Specific Student**
-**GET** `/students/{id}`
+**GET** `/courses/students/{id}/`
 
 **Response:**
 ```json
 {
   "success": true,
   "data": {
-    "id": 1,
-    "name": "김학생",
-    "email": "kim@example.com",
-    "className": "1학년 A반",
-    "classId": 1,
-    "completedAssignments": 15,
-    "totalAssignments": 20,
-    "averageScore": 85,
-    "lastActive": "2024-01-15T14:30:00Z"
-  },
-  "message": null,
-  "error": null
-}
-```
-
-**3. Get Student's Assignments**
-**GET** `/students/{id}/assignments`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "id": 1,
-      "title": "영어 발음 연습",
-      "subject": "영어",
-      "className": "1학년 A반",
-      "classId": 1,
-      "dueDate": "2024-01-20T23:59:00Z",
-      "submittedCount": 15,
-      "totalCount": 20,
-      "status": "COMPLETED",
-      "type": "Continuous",
-      "description": "영어 단어 발음 연습 과제",
-      "createdAt": "2024-01-15T09:00:00Z",
-      "updatedAt": "2024-01-15T09:00:00Z"
-    }
-  ],
-  "message": null,
-  "error": null
-}
-```
-
-**4. Get Student's Progress**
-**GET** `/students/{id}/progress`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "studentId": 1,
-    "totalAssignments": 20,
-    "completedAssignments": 15,
-    "averageScore": 85,
-    "strengths": ["발음", "어휘"],
-    "weaknesses": ["문법", "듣기"],
-    "recentActivities": [
+    "id": 2,
+    "email": "student@voicetutor.com",
+    "display_name": "이학생",
+    "is_student": true,
+    "role": "STUDENT",
+    "created_at": "2025-10-25T08:35:31.972121Z",
+    "enrollments": [
       {
-        "assignmentTitle": "영어 발음 연습",
-        "score": 90,
-        "completedAt": "2024-01-15T14:30:00Z"
+        "id": 1,
+        "name": "과학 기초반",
+        "description": "중등 과학을 예습하는 반입니다.",
+        "subject": {
+          "id": 4,
+          "name": "과학"
+        },
+        "teacher_name": "김선생",
+        "start_date": "2025-10-25T08:35:32.333397Z",
+        "end_date": "2026-01-23T08:35:32.333400Z",
+        "student_count": 2,
+        "created_at": "2025-10-25T08:35:32.334289Z"
       }
     ]
   },
-  "message": null,
+  "message": "학생 상세 조회 성공",
   "error": null
 }
 ```
 
-**5. Update Student Information**
-**PUT** `/students/{studentId}`
+**3. Get Student's Statistics**
+**GET** `/courses/students/{id}/statistics/`
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "total_assignments": 1,
+    "submitted_assignments": 0,
+    "in_progress_assignments": 0,
+    "not_started_assignments": 0
+  },
+  "message": "학생 진도 통계량 조회 성공",
+  "error": null
+}
+```
+
+**4. Update Student Information**
+**PUT** `/courses/students/{id}`
 
 **Request Body:**
 ```json
 {
-  "name": "string",
-  "email": "string",
-  "phoneNumber": "string",
-  "parentName": "string",
-  "parentPhone": "string",
-  "address": "string",
-  "birthDate": "string",
-  "notes": "string",
-  "isActive": true
+  "display_name": "string",
+  "email": "user@example.com"
 }
 ```
 
@@ -573,17 +537,19 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 {
   "success": true,
   "data": {
-    "studentId": 1,
-    "updatedFields": ["name", "email"],
-    "message": "학생 정보가 수정되었습니다"
+    "id": 2,
+    "email": "new@example.com",
+    "display_name": "홍길동",
+    "is_student": true,
+    "role": "STUDENT"
   },
-  "message": "학생 정보가 수정되었습니다",
+  "message": "학생 정보 수정 성공",
   "error": null
 }
 ```
 
-**6. Delete Student**
-**DELETE** `/students/{studentId}`
+**5. Delete Student**
+**DELETE** `/courses/students/{id}`
 
 **Request Body:**
 ```json
@@ -597,84 +563,10 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 {
   "success": true,
   "data": {
-    "studentId": 1,
-    "deletedAt": "2024-01-15T14:30:00Z",
-    "message": "학생이 삭제되었습니다"
+    "success": true,
+    "message": "학생이 성공적으로 삭제되었습니다."
   },
-  "message": "학생이 삭제되었습니다",
-  "error": null
-}
-```
-
-**7. Change Student Status**
-**PUT** `/students/{studentId}/status`
-
-**Request Body:**
-```json
-{
-  "isActive": true
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "studentId": 1,
-    "isActive": true,
-    "message": "학생 상태가 변경되었습니다"
-  },
-  "message": "학생 상태가 변경되었습니다",
-  "error": null
-}
-```
-
-**8. Reset Student Password**
-**PUT** `/students/{studentId}/password`
-
-**Request Body:**
-```json
-{
-  "newPassword": "string"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "studentId": 1,
-    "temporaryPassword": "temp123456",
-    "message": "비밀번호가 재설정되었습니다"
-  },
-  "message": "비밀번호가 재설정되었습니다",
-  "error": null
-}
-```
-
-**9. Change Student's Class**
-**PUT** `/students/{studentId}/class`
-
-**Request Body:**
-```json
-{
-  "newClassId": 2
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "studentId": 1,
-    "oldClassId": 1,
-    "newClassId": 2,
-    "message": "학생의 반이 변경되었습니다"
-  },
-  "message": "학생의 반이 변경되었습니다",
+  "message": "학생 삭제 성공",
   "error": null
 }
 ```
@@ -684,10 +576,10 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 ### Class API
 
 **1. Get Class List**
-**GET** `/classes`
+**GET** `/courses/classes/`
 
 **Query Parameters:**
-- `teacherId`: Teacher ID
+- `teacherId` (optional): Teacher ID
 
 **Response:**
 ```json
@@ -696,21 +588,26 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
   "data": [
     {
       "id": 1,
-      "name": "1학년 A반",
-      "subject": "영어",
-      "description": "기초 영어 수업",
-      "studentCount": 20,
-      "teacherId": 1,
-      "createdAt": "2024-01-01T09:00:00Z"
-    }
+      "name": "과학 기초반",
+      "description": "중등 과학을 예습하는 반입니다.",
+      "subject": {
+        "id": 4,
+        "name": "과학"
+      },
+      "teacher_name": "김선생",
+      "start_date": "2025-10-25T08:35:32.333397Z",
+      "end_date": "2026-01-23T08:35:32.333400Z",
+      "student_count": 1,
+      "created_at": "2025-10-25T08:35:32.334289Z"
+    },
   ],
-  "message": null,
+  "message": "클래스 목록 조회 성공",
   "error": null
 }
 ```
 
 **2. Get Specific Class**
-**GET** `/classes/{id}`
+**GET** `/courses/classes/{id}/`
 
 **Response:**
 ```json
@@ -718,20 +615,25 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
   "success": true,
   "data": {
     "id": 1,
-    "name": "1학년 A반",
-    "subject": "영어",
-    "description": "기초 영어 수업",
-    "studentCount": 20,
-    "teacherId": 1,
-    "createdAt": "2024-01-01T09:00:00Z"
+    "name": "과학 기초반",
+    "description": "중등 과학을 예습하는 반입니다.",
+    "subject": {
+      "id": 4,
+      "name": "과학"
+    },
+    "teacher_name": "김선생",
+    "start_date": "2025-10-25T08:35:32.333397Z",
+    "end_date": "2026-01-23T08:35:32.333400Z",
+    "student_count": 1,
+    "created_at": "2025-10-25T08:35:32.334289Z"
   },
-  "message": null,
+  "message": "클래스 상세 조회 성공",
   "error": null
 }
 ```
 
 **3. Get Class Student List**
-**GET** `/classes/{id}/students`
+**GET** `/courses/classes/{id}/students/`
 
 **Response:**
 ```json
@@ -739,18 +641,131 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
   "success": true,
   "data": [
     {
-      "id": 1,
-      "name": "김학생",
-      "email": "kim@example.com",
-      "className": "1학년 A반",
-      "classId": 1,
-      "completedAssignments": 15,
-      "totalAssignments": 20,
-      "averageScore": 85,
-      "lastActive": "2024-01-15T14:30:00Z"
+      "id": 3,
+      "email": "mma@narasarang.or.kr",
+      "display_name": "나굳건",
+      "is_student": true,
+      "role": "STUDENT",
+      "created_at": "2025-10-25T08:35:32.310867Z"
     }
   ],
-  "message": null,
+  "message": "클래스 학생 목록 조회 성공",
+  "error": null
+}
+```
+
+**4. Create Class**
+**POST** `/courses/classes/`
+
+**Request Body**
+```json
+{
+  "name": "string",
+  "description": "string",
+  "subject_name": "string",
+  "teacher_id": 0,
+  "start_date": "2025-10-25T10:34:08.640Z",
+  "end_date": "2025-10-25T10:34:08.640Z"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": 4,
+    "name": "과학 심화반",
+    "description": "과학을 깊게 공부하는 반입니다",
+    "subject": {
+      "id": 6,
+      "name": "과학 심화"
+    },
+    "teacher_name": "김선생",
+    "start_date": "2025-10-25T10:34:08.640000Z",
+    "end_date": "2025-10-25T10:34:08.640000Z",
+    "student_count": 0,
+    "created_at": "2025-10-25T10:35:39.576676Z"
+  },
+  "message": "클래스 생성 성공",
+  "error": null
+}
+```
+
+**5. Modify Class**
+**PUT** `/courses/classes/{id}/`
+
+**Request Body**
+```json
+{
+  "name": "string",
+  "description": "string",
+  "subject": {
+    "name": "string"
+  },
+  "start_date": "2025-10-25T10:37:46.211Z",
+  "end_date": "2025-10-25T10:37:46.211Z"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": 1,
+    "name": "과학 기초반",
+    "description": "과학의 기초를 배웁니",
+    "subject": {
+      "id": 4,
+      "name": "과학"
+    },
+    "teacher_name": "김선생",
+    "start_date": "2025-10-25T10:37:46.211000Z",
+    "end_date": "2025-10-25T10:37:46.211000Z",
+    "student_count": 1,
+    "created_at": "2025-10-25T08:35:32.334289Z"
+  },
+  "message": "클래스 정보 수정 성공",
+  "error": null
+}
+```
+
+**6. Delete Class**
+**DELETE** `/courses/classes/{id}/`
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": 1,
+    "name": "과학 기초반",
+  },
+  "message": "클래스가 성공적으로 삭제되었습니다.",
+  "error": null
+}
+```
+
+**7. Enroll students to class**
+**PUT** `/courses/classes/{id}/students/`
+
+**Query Parameters:**
+- `studentId` (optional): Teacher ID
+- `name` (optional): Student name
+- `email` (optional): Student email
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": 2,
+    "student_name": "나굳건",
+    "class_name": "과학 기초반",
+    "status": "ENROLLED"
+  },
+  "message": "학생이 클래스에 성공적으로 등록되었습니다.",
   "error": null
 }
 ```
@@ -760,15 +775,15 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 ### Message API
 
 **1. Send Message**
-**POST** `/messages/send`
+**POST** `/feedbacks/messages/send/`
 
 **Request Body:**
 ```json
 {
-  "teacherId": 1,
-  "studentIds": [1, 2, 3],
-  "message": "string",
-  "messageType": "TEXT" | "ASSIGNMENT" | "ANNOUNCEMENT"
+  "teacher_id": 0,
+  "class_id": 0,
+  "student_id": 0,
+  "content": "string"
 }
 ```
 
@@ -777,18 +792,31 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 {
   "success": true,
   "data": {
-    "messageId": 1,
-    "sentCount": 3,
-    "failedCount": 0,
-    "sentAt": "2024-01-15T14:30:00Z"
+    "id": 1,
+    "course_class": {
+      "id": 2,
+      "name": "초등 수학 심화반"
+    },
+    "student": {
+      "id": 3,
+      "display_name": "나굳건",
+      "email": "mma@narasarang.or.kr"
+    },
+    "teacher": {
+      "id": 1,
+      "display_name": "김선생",
+      "email": "teacher@voicetutor.com"
+    },
+    "content": "메세지 내",
+    "created_at": "2025-10-25T11:15:33.875364Z"
   },
-  "message": "메시지가 전송되었습니다",
+  "message": "메시지 전송 성공",
   "error": null
 }
 ```
 
 **2. Get Class Messages**
-**GET** `/messages/{classId}`
+**GET** `/feedbacks/messages/{classId}/`
 
 **Response:**
 ```json
@@ -797,48 +825,62 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
   "data": [
     {
       "id": 1,
-      "senderId": 1,
-      "senderName": "홍선생님",
-      "message": "내일 시험 준비하세요",
-      "messageType": "ANNOUNCEMENT",
-      "sentAt": "2024-01-15T14:30:00Z",
-      "readBy": [1, 2, 3]
+      "course_class": {
+        "id": 2,
+        "name": "초등 수학 심화반"
+      },
+      "student": {
+        "id": 3,
+        "display_name": "나굳건",
+        "email": "mma@narasarang.or.kr"
+      },
+      "teacher": {
+        "id": 1,
+        "display_name": "김선생",
+        "email": "teacher@voicetutor.com"
+      },
+      "content": "메세지 내용",
+      "created_at": "2025-10-25T11:15:33.875364Z"
     }
   ],
-  "message": null,
+  "message": "클래스 메시지 조회 성공",
   "error": null
 }
 ```
 
 **3. Get User Messages**
-**GET** `/messages`
+**GET** `/feedbacks/messages/`
 
 **Query Parameters:**
 - `userId`: User ID
-- `messageType` (optional): Message type
 - `limit` (optional): Number of items to retrieve (default: 50)
-- `offset` (optional): Offset (default: 0)
 
 **Response:**
 ```json
 {
   "success": true,
-  "data": {
-    "messages": [
-      {
+  "data": [
+    {
+      "id": 1,
+      "course_class": {
+        "id": 2,
+        "name": "초등 수학 심화반"
+      },
+      "student": {
+        "id": 3,
+        "display_name": "나굳건",
+        "email": "mma@narasarang.or.kr"
+      },
+      "teacher": {
         "id": 1,
-        "senderId": 1,
-        "senderName": "홍선생님",
-        "message": "내일 시험 준비하세요",
-        "messageType": "ANNOUNCEMENT",
-        "sentAt": "2024-01-15T14:30:00Z",
-        "isRead": true
-      }
-    ],
-    "totalCount": 10,
-    "hasMore": false
-  },
-  "message": null,
+        "display_name": "김선생",
+        "email": "teacher@voicetutor.com"
+      },
+      "content": "string",
+      "created_at": "2025-10-25T11:15:33.875364Z"
+    }
+  ],
+  "message": "사용자 메시지 조회 성공",
   "error": null
 }
 ```
@@ -1109,144 +1151,6 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
       }
     ],
     "improvementSuggestions": ["발음 연습 강화"]
-  },
-  "message": null,
-  "error": null
-}
-```
-
----
-
-### Attendance API
-
-**1. Record Attendance**
-**POST** `/attendance/record`
-
-**Request Body:**
-```json
-{
-  "classId": 1,
-  "date": "2024-01-15",
-  "attendanceRecords": [
-    {
-      "studentId": 1,
-      "status": "PRESENT" | "ABSENT" | "LATE" | "EXCUSED",
-      "notes": "string"
-    }
-  ]
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "classId": 1,
-    "date": "2024-01-15",
-    "totalStudents": 20,
-    "presentCount": 18,
-    "absentCount": 2,
-    "recordedAt": "2024-01-15T09:00:00Z"
-  },
-  "message": "출석이 기록되었습니다",
-  "error": null
-}
-```
-
-**2. Query Attendance**
-**POST** `/attendance/query`
-
-**Request Body:**
-```json
-{
-  "classId": 1,
-  "startDate": "2024-01-01",
-  "endDate": "2024-01-31",
-  "studentId": 1
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "classId": 1,
-    "period": {
-      "startDate": "2024-01-01",
-      "endDate": "2024-01-31"
-    },
-    "attendanceRecords": [
-      {
-        "date": "2024-01-15",
-        "status": "PRESENT",
-        "notes": "정상 출석"
-      }
-    ],
-    "summary": {
-      "totalDays": 20,
-      "presentDays": 18,
-      "absentDays": 2,
-      "attendanceRate": 90.0
-    }
-  },
-  "message": null,
-  "error": null
-}
-```
-
-**3. Student Attendance Summary**
-**GET** `/attendance/summary/{studentId}`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "studentId": 1,
-    "totalDays": 20,
-    "presentDays": 18,
-    "absentDays": 2,
-    "lateDays": 0,
-    "attendanceRate": 90.0,
-    "recentAttendance": [
-      {
-        "date": "2024-01-15",
-        "status": "PRESENT"
-      }
-    ]
-  },
-  "message": null,
-  "error": null
-}
-```
-
-**4. Get Class Attendance**
-**GET** `/attendance/class/{classId}`
-
-**Query Parameters:**
-- `date`: Date to query (YYYY-MM-DD)
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "classId": 1,
-    "date": "2024-01-15",
-    "totalStudents": 20,
-    "presentCount": 18,
-    "absentCount": 2,
-    "lateCount": 0,
-    "attendanceList": [
-      {
-        "studentId": 1,
-        "studentName": "김학생",
-        "status": "PRESENT",
-        "notes": "정상 출석"
-      }
-    ]
   },
   "message": null,
   "error": null
