@@ -111,7 +111,7 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
+- ✅ Yesterday: Made midterm presentation PPT & reviewd PRs
 - 🔧 Today: None
 - ⚠ Blockers: None
 
@@ -146,8 +146,8 @@
 <summary> Date: 2025-10-26</summary>
 
 ### 👤 Doyeon Kim
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Review PRs & make PPT & rewrite API specification 
+- 🔧 Today: Made midterm presentation PPT & reviewd PRs
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
