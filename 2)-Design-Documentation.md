@@ -1098,35 +1098,10 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 
 ---
 
-### Data Type Definitions
-
-**UserRole**
-```json
-"TEACHER" | "STUDENT"
-```
-
-**AssignmentStatus**
-```json
-"IN_PROGRESS" | "COMPLETED" | "DRAFT"
-```
-
-
-**MessageType**
-```json
-"TEXT" | "ASSIGNMENT" | "ANNOUNCEMENT"
-```
-
-**AttendanceStatus**
-```json
-"PRESENT" | "ABSENT" | "LATE" | "EXCUSED"
-```
-
----
-
 ## 4. Testing Plan (Iteration 3+)
 ### 4.1 Unit Testing & Integration Testing
 - **Frameworks**: Pytest (backend), JUnit (frontend).  
-- **Coverage goal**: >80% coverage per component.  
+- **Coverage goal**: > 90% coverage per component.  
 
 **Schedule & Frequency**
 - **When**: 
@@ -1167,4 +1142,4 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 ## 5. External Libraries
 - **Frontend**: Jetpack Compose, Retrofit, Room, Hilt  
 - **Backend**: Django
-- **AI**: OpenAI
+- **AI**: OpenAI, Google Cloud STT
