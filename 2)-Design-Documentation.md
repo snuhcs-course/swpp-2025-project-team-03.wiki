@@ -32,8 +32,9 @@
 | 1.3     | 2025-10-16 | Update Testing Plan & ERD|
 | 1.4     | 2025-10-16 | Update Frontend class diagram|
 | 2.1     | 2025-10-23 | Update Testing Plan|
-| 2.2     | 2025-10-30 | Update API specification | 
+| 2.2     | 2025-10-30 | Update API specification(ver.2) | 
 | 2.3     | 2025-10-30 | Update ERD & Data models|
+| 2.4     | 2025-10-30 | Update architecture diagram |
 
 ---
 
@@ -41,10 +42,10 @@
 ### 2.1 System Architecture
 - **Frontend**: Jetpack Compose + Retrofit
 - **Backend**: Django + MySQL  
-- **AI Server**: Gemini Flash API  
+- **AI API**: ChatGPT API & Google Cloud STT API
 - **Pattern**: Client–Server with API integration  
 
-<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/refs/heads/main/docs/images/architecture_diagram.png" width="800">
+<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/refs/heads/main/docs/images/architecture_diagram_iter3.png" width="800">
 
 ---
 
