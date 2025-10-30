@@ -10,10 +10,10 @@
     - [Auth API](#auth-api)
     - [Assignment API](#assignment-api)
     - [Quiz API](#quiz-api)
+    - [Personal Assignment API](#personal-assignment-api)
     - [Student API](#student-api)
     - [Class API](#class-api)
     - [Message API](#message-api)
-    - [Dashboard API](#dashboard-api)
     - [Analysis API](#analysis-api)
     - [Progress Report API](#progress-report-api)
     - [Error Codes](#error-codes)
@@ -435,6 +435,148 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
       "difficulty": "easy"
     }
   ]
+}
+```
+---
+
+### Personal Assignment API
+
+**1. Get All Personal Assignments**
+**GET** `/personal-assignments/`
+
+**Query Parameters:**
+- `assignment_id` (optional): Assignment ID
+- `student_id` (optional): Student ID
+- At least 1 parameter is required.
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": [
+    {
+    "student": {
+      "id": 0,
+      "display_name": "string",
+      "email": "user@example.com"
+    },
+    "assignment": {
+      "id": 0,
+      "title": "string",
+      "description": "string",
+      "total_questions": 90,
+      "visible_from": "2025-10-25T11:50:48.066Z",
+      "due_at": "2025-10-25T11:50:48.066Z",
+      "grade": "string"
+    },
+    "status": "NOT_STARTED",
+    "solved_num": 0,
+    "started_at": "2025-10-25T11:50:48.066Z",
+    "submitted_at": "2025-10-25T11:50:48.066Z"
+  }
+  ],
+  "message": "학생 목록 조회 성공",
+  "error": null
+}
+```
+
+**2. Get Specific Personal Assignment**
+**GET** `/personal_assignments/{id}/`
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 4,
+      "number": 1,
+      "question": "호흡 운동에서 가슴이 부풀어 오르는 이유는 무엇인가요?",
+      "answer": "횡격막과 늑간근이 수축하여 흉강의 부피가 증가하기 때문입니다.",
+      "explanation": "호흡 운동 시 횡격막과 늑간근의 수축으로 인해 증가합니다.",
+      "difficulty": "medium"
+    }
+  ],
+  "message": "개인 과제 문제 목록 조회 성공",
+  "error": null
+}
+```
+
+**3. Get Personal Assignment statistics**
+**GET** `/personal_assignments/{id}/statistics/`
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "total_questions": 3,
+    "answered_questions": 2,
+    "correct_answers": 0,
+    "accuracy": 0,
+    "total_problem": 0,
+    "solved_problem": 0,
+    "progress": 0
+  },
+  "message": "개인 과제 통계 조회 성공",
+  "error": null
+}
+```
+
+**4. Submit Answer**
+**POST** `/personal_assignments/answer/`
+
+**Content-type: multipart/form-data**
+
+**Request Body(form data)**
+| Field | Type       | Description              |
+|---------|------------|----------------------|
+| studentId     | Int  | Student's ID |
+| questionId     | Int | Question's Id |
+| audioFile     | file(.wav) | Submitted audio file |
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "is_correct": true,
+    "tail_question": [
+      {
+	      "id": 1,
+	      "number" : "question_number",
+		    "question": "<the follow-up question>",
+		    "answer": "<ideal answer>",
+		    "explanation": "<why this question matters and what concept it tests>",
+		    "difficulty" : "EASY" || "medium" || "hard"
+      }
+    ]
+  },
+  "message": "과제가 제출되었습니다",
+  "error": null
+}
+```
+
+**5. Get Next Question To Show**
+**GET** `/personal_assignments/answer/`
+
+**Query Parameters**
+- `personal_assignment_id` (required): Personal Assignment ID
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": 12,
+    "number": "1-1",
+    "question": "호흡할 때 가슴이 올라가는 이유는 무엇일까요? 근육이 어떻게 작용하나요?",
+    "answer": "횡격막과 늑간근이 수축하면 흉강이 커져 가슴이 올라갑니다.",
+    "explanation": "학생이 호흡 과정의 기본 원리를 이해하는 데 도움을 주기 위한 질문입니다.",
+    "difficulty": "easy"
+  },
+  "message": "다음 문제 조회 성공",
+  "error": null
 }
 ```
 ---
@@ -887,317 +1029,35 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 
 ---
 
-### Dashboard API
-
-**1. Dashboard Stats**
-**GET** `/dashboard/stats`
-
-**Query Parameters:**
-- `teacherId`: Teacher ID
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "totalAssignments": 25,
-    "totalStudents": 60,
-    "completedAssignments": 18,
-    "inProgressAssignments": 7
-  },
-  "message": null,
-  "error": null
-}
-```
-
-**2. Get Recent Activities**
-**GET** `/dashboard/recent-activities`
-
-**Query Parameters:**
-- `teacherId`: Teacher ID
-- `limit` (optional): Number of items to retrieve (default: 5)
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "id": "1",
-      "studentName": "김학생",
-      "action": "과제 완료",
-      "time": "5분 전",
-      "iconType": "assignment",
-      "assignmentTitle": "영어 발음 연습"
-    }
-  ],
-  "message": null,
-  "error": null
-}
-```
-
----
-
-### AI API
-
-**1. AI Conversation**
-**POST** `/ai/conversation`
-
-**Request Body:**
-```json
-{
-  "message": "string",
-  "context": "string",
-  "studentId": 1
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "response": "string",
-    "suggestions": ["string"],
-    "confidence": 0.85
-  },
-  "message": null,
-  "error": null
-}
-```
-
-**2. Voice Recognition**
-**POST** `/ai/voice-recognition`
-
-**Request Body:**
-```json
-{
-  "audioData": "base64_encoded_audio",
-  "language": "ko-KR",
-  "context": "string"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "transcript": "string",
-    "confidence": 0.85,
-    "pronunciationScore": 0.78,
-    "suggestions": ["string"]
-  },
-  "message": null,
-  "error": null
-}
-```
-
----
-
-### Quiz API
-
-**1. Submit Quiz**
-**POST** `/quiz/submit`
-
-**Request Body:**
-```json
-{
-  "quizId": 1,
-  "studentId": 1,
-  "answers": [
-    {
-      "questionId": 1,
-      "answer": "string",
-      "audioFile": "base64_encoded_audio",
-      "confidence": 0.85
-    }
-  ]
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "submissionId": 1,
-    "score": 85,
-    "totalQuestions": 10,
-    "correctAnswers": 8,
-    "feedback": [
-      {
-        "questionId": 1,
-        "isCorrect": true,
-        "studentAnswer": "A",
-        "correctAnswer": "A",
-        "explanation": "정답입니다!",
-        "confidence": 0.85,
-        "pronunciationScore": 0.78
-      }
-    ]
-  },
-  "message": "퀴즈가 제출되었습니다",
-  "error": null
-}
-```
-
----
-
-### Analysis API
-
-**1. Student Analysis**
-**POST** `/analysis/student`
-
-**Request Body:**
-```json
-{
-  "studentId": 1,
-  "period": "week" | "month" | "semester",
-  "subject": "string"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "studentId": 1,
-    "period": "week",
-    "totalAssignments": 5,
-    "completedAssignments": 4,
-    "averageScore": 85,
-    "accuracyRate": 78.5,
-    "pronunciationScore": 82.3,
-    "improvementAreas": ["문법", "듣기"],
-    "strengths": ["발음", "어휘"],
-    "recommendations": ["문법 연습 과제 추천"]
-  },
-  "message": null,
-  "error": null
-}
-```
-
-**2. Class Analysis**
-**POST** `/analysis/class`
-
-**Request Body:**
-```json
-{
-  "classId": 1,
-  "period": "week" | "month" | "semester",
-  "subject": "string"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "classId": 1,
-    "period": "week",
-    "totalStudents": 20,
-    "averageScore": 82.5,
-    "completionRate": 85.0,
-    "topPerformers": [
-      {
-        "studentId": 1,
-        "name": "김학생",
-        "score": 95
-      }
-    ],
-    "needsAttention": [
-      {
-        "studentId": 2,
-        "name": "이학생",
-        "score": 65
-      }
-    ]
-  },
-  "message": null,
-  "error": null
-}
-```
-
-**3. Subject Analysis**
-**POST** `/analysis/subject`
-
-**Request Body:**
-```json
-{
-  "subject": "영어",
-  "period": "week" | "month" | "semester",
-  "classId": 1
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "subject": "영어",
-    "period": "week",
-    "totalAssignments": 10,
-    "averageScore": 82.5,
-    "difficultyLevel": "medium",
-    "commonMistakes": [
-      {
-        "question": "발음 문제",
-        "frequency": 15,
-        "percentage": 75.0
-      }
-    ],
-    "improvementSuggestions": ["발음 연습 강화"]
-  },
-  "message": null,
-  "error": null
-}
-```
-
----
-
 ### Progress Report API
 
 **1. Get Progress Report**
-**GET** `/reports/progress`
-
-**Query Parameters:**
-- `teacherId`: Teacher ID
-- `classId` (optional): Class ID
-- `period` (optional): Time period (default: "week")
+**GET** `/reports/{class_id}/{student_id}`
 
 **Response:**
 ```json
 {
   "success": true,
   "data": {
-    "teacherId": 1,
-    "classId": 1,
-    "period": "week",
-    "totalStudents": 20,
-    "averageScore": 82.5,
-    "completionRate": 85.0,
-    "subjectBreakdown": [
-      {
-        "subject": "영어",
-        "averageScore": 85.0,
-        "completionRate": 90.0
-      }
-    ],
-    "studentProgress": [
-      {
-        "studentId": 1,
-        "studentName": "김학생",
-        "score": 95,
-        "completionRate": 100.0,
-        "improvement": 5.0
-      }
-    ]
+    "total_questions": 1,
+    "total_correct": 1,
+    "overall_accuracy": 100.0,
+    "achievement_statistics": {
+		    "9과12-04": {
+      "total_questions": 1,
+      "correct_questions": 1,
+      "accuracy": 100,
+      "content": "문장을 듣고 주요 내용을 파악할 수 있다."
+	    }, 
+		    "9과12-05": {
+      "total_questions": 3,
+      "correct_questions": 2,
+      "accuracy": 66.66666667,
+      "content": "문장을 요약하여 발표할 수 있다."
+	    }
+    }
   },
-  "message": null,
+  "message": "성취기준 분석이 완료되었습니다.",
   "error": null
 }
 ```
