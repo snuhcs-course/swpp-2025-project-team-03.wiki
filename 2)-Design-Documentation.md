@@ -6,7 +6,7 @@
   - [2.2 Class Diagrams & Data Models](#22-class-diagrams--data-models)
 - [3. Implementation Details](#3-implementation-details)
   - [3.1 Application Design](#31-application-design)
-  - [3.2 Backend API (ver.1)](#32-backend-api-ver1)
+  - [3.2 Backend API (ver.2)](#32-backend-api-ver2)
     - [Auth API](#auth-api)
     - [Student API](#student-api)
     - [Class API](#class-api)
@@ -32,6 +32,7 @@
 | 1.3     | 2025-10-16 | Update Testing Plan & ERD|
 | 1.4     | 2025-10-16 | Update Frontend class diagram|
 | 2.1     | 2025-10-23 | Update Testing Plan|
+| 2.2     | 2025-10-30 | Update API specification | 
 
 ---
 
@@ -60,7 +61,7 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 ## 3. Implementation Details
 ### 3.1 Application Design
 
-### 3.2 Backend API (ver.1)
+### 3.2 Backend API (ver.2)
 
 **Authentication**
 - JWT Token-based authentication
@@ -69,10 +70,10 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 **Response Format**
 ```json
 {
-  "success": boolean,
-  "data": object | array | null,
-  "message": string | null,
-  "error": string | null
+ "success": boolean,
+ "data": object | array | null,
+ "message": string | null,
+ "error": string | null
 }
 ```
 
@@ -81,7 +82,7 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 ### Auth API
 
 **1. Login**
-**POST** `/auth/login`
+**POST** `/auth/login/`
 
 **Request Body:**
 ```json
@@ -97,31 +98,27 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
   "success": true,
   "data": {
     "id": 1,
-    "name": "홍길동",
     "email": "hong@example.com",
-    "role": "TEACHER",
-    "avatar": "string",
-    "className": "1학년 A반",
-    "classId": 1,
-    "lastLoginAt": "2024-01-15T10:30:00Z"
+    "display_name": "홍길동",
+    "is_student": false,
+    "role": "TEACHER"
   },
   "token": "jwt_token_string",
-  "message": "로그인 성공",
+  "message": "성공",
   "error": null
 }
 ```
 
 **2. Signup**
-**POST** `/auth/signup`
+**POST** `/auth/signup/`
 
 **Request Body:**
 ```json
 {
-  "name": "string",
   "email": "string",
   "password": "string",
+  "name": "string",
   "role": "TEACHER" | "STUDENT",
-  "className": "string"
 }
 ```
 
@@ -131,28 +128,24 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
   "success": true,
   "data": {
     "id": 1,
-    "name": "홍길동",
     "email": "hong@example.com",
-    "role": "TEACHER",
-    "avatar": null,
-    "className": "1학년 A반",
-    "classId": 1,
-    "lastLoginAt": null
+    "display_name": "홍길동",
+    "is_student": true,
+    "role": "STUDENT",
   },
   "token": "jwt_token_string",
-  "message": "회원가입 성공",
+  "message": "성공",
   "error": null
 }
 ```
 
 **3. Logout**
-**POST** `/auth/logout`
+**POST** `/auth/logout/`
 
 **Response:**
 ```json
 {
   "success": true,
-  "data": null,
   "message": "로그아웃 성공",
   "error": null
 }
@@ -163,12 +156,12 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 ### Assignment API
 
 **1. Get All Assignments**
-**GET** `/assignments`
+**GET** `/assignments/`
 
 **Query Parameters:**
 - `teacherId` (optional): Teacher ID
 - `classId` (optional): Class ID
-- `status` (optional): Assignment status (IN_PROGRESS, COMPLETED, DRAFT)
+- `status` (optional): Assignment status
 
 **Response:**
 ```json
@@ -177,27 +170,41 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
   "data": [
     {
       "id": 1,
-      "title": "영어 발음 연습",
-      "subject": "영어",
-      "className": "1학년 A반",
-      "classId": 1,
-      "dueDate": "2024-01-20T23:59:00Z",
-      "submittedCount": 15,
-      "totalCount": 20,
-      "status": "IN_PROGRESS",
-      "type": "Continuous",
-      "description": "영어 단어 발음 연습 과제",
-      "createdAt": "2024-01-15T09:00:00Z",
-      "updatedAt": "2024-01-15T09:00:00Z"
-    }
+      "title": "호흡 단원 과제",
+      "description": "호흡 운동의 원리의 이해도를 평가하는 과제입니다.",
+      "total_questions": 0,
+      "created_at": "2025-10-25T08:35:32.359528Z",
+      "visible_from": "2025-10-25T08:35:32.358516Z",
+      "due_at": "2025-10-27T08:35:32.358519Z",
+      "course_class": {
+        "id": 1,
+        "name": "과학 기초반",
+        "description": "중등 과학을 예습하는 반입니다.",
+        "subject": {
+          "id": 4,
+          "name": "과학"
+        },
+        "teacher_name": "김선생",
+        "start_date": "2025-10-25T08:35:32.333397Z",
+        "end_date": "2026-01-23T08:35:32.333400Z",
+        "student_count": 2,
+        "created_at": "2025-10-25T08:35:32.334289Z"
+      },
+      "subject": {
+        "id": 4,
+        "name": "과학"
+      },
+      "grade": "중학교 2학년"
+    },
   ],
   "message": null,
   "error": null
 }
+
 ```
 
 **2. Get Specific Assignment**
-**GET** `/assignments/{id}`
+**GET** `/assignments/{id}/`
 
 **Response:**
 ```json
@@ -205,47 +212,59 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
   "success": true,
   "data": {
     "id": 1,
-    "title": "영어 발음 연습",
-    "subject": "영어",
-    "className": "1학년 A반",
-    "classId": 1,
-    "dueDate": "2024-01-20T23:59:00Z",
-    "submittedCount": 15,
-    "totalCount": 20,
-    "status": "IN_PROGRESS",
-    "type": "Continuous",
-    "description": "영어 단어 발음 연습 과제",
-    "createdAt": "2024-01-15T09:00:00Z",
-    "updatedAt": "2024-01-15T09:00:00Z"
+    "title": "호흡과 배설 단원 과제",
+    "description": "호흡 운동의 원리와 배설의 과정의 이해도를 평가하는 과제입니다.",
+    "total_questions": 0,
+    "created_at": "2025-10-25T08:35:32.359528Z",
+    "visible_from": "2025-10-25T08:35:32.358516Z",
+    "due_at": "2025-10-27T08:35:32.358519Z",
+    "course_class": {
+      "id": 1,
+      "name": "과학 기초반",
+      "description": "중등 과학을 예습하는 반입니다.",
+      "subject": {
+        "id": 4,
+        "name": "과학"
+      },
+      "teacher_name": "김선생",
+      "start_date": "2025-10-25T08:35:32.333397Z",
+      "end_date": "2026-01-23T08:35:32.333400Z",
+      "student_count": 2,
+      "created_at": "2025-10-25T08:35:32.334289Z"
+    },
+    "subject": {
+      "id": 4,
+      "name": "과학"
+    },
+    "materials": [
+      {
+        "id": 1,
+        "kind": "pdf",
+        "s3_key": "test_materials/assignment_1_respiration_excretion_combined.pdf",
+        "bytes": 5304,
+        "summary": "summary of pdf",
+        "created_at": "2025-10-25T08:35:32.375206Z"
+      }
+    ],
+    "grade": "중학교 2학년"
   },
-  "message": null,
+  "message":"과제 상세 조회 성공",
   "error": null
 }
 ```
 
 **3. Create Assignment**
-**POST** `/assignments`
+**POST** `/assignments/create/`
 
 **Request Body:**
 ```json
 {
   "title": "string",
+  "class_id": 0,
+  "grade": "string",
   "subject": "string",
-  "classId": 1,
-  "dueDate": "2024-01-20T23:59:00Z",
-  "type": "Quiz" | "Continuous" | "Discussion",
   "description": "string",
-  "questions": [
-    {
-      "id": 1,
-      "question": "string",
-      "type": "MULTIPLE_CHOICE" | "SHORT_ANSWER" | "VOICE_RESPONSE",
-      "options": ["string"],
-      "correctAnswer": "string",
-      "points": 1,
-      "explanation": "string"
-    }
-  ]
+  "due_at": "2024-01-15T09:00:00Z"
 }
 ```
 
@@ -253,49 +272,32 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 ```json
 {
   "success": true,
-  "data": {
-    "id": 1,
-    "title": "영어 발음 연습",
-    "subject": "영어",
-    "className": "1학년 A반",
-    "classId": 1,
-    "dueDate": "2024-01-20T23:59:00Z",
-    "submittedCount": 0,
-    "totalCount": 20,
-    "status": "DRAFT",
-    "type": "Continuous",
-    "description": "영어 단어 발음 연습 과제",
-    "createdAt": "2024-01-15T09:00:00Z",
-    "updatedAt": "2024-01-15T09:00:00Z"
-  },
-  "message": "과제가 생성되었습니다",
+	"data":{
+	  "assignment_id": 1,
+	  "material_id": 5,
+	  "s3_key": "pdf/2/1/7b92f88e-5cba-4b0d-9c83-7e1a12a9f22b.pdf",
+	  "upload_url": "https://s3.ap-northeast-2.amazonaws.com/voice-tutor/...&X-Amz-Expires=36000&X-Amz-SignedHeaders=..."
+	}
+  "message":"과제 상세 조회 성공",
   "error": null
 }
 ```
 
 **4. Update Assignment**
-**PUT** `/assignments/{id}`
+**PUT** `/assignments/{id}/`
 
 **Request Body:**
 ```json
 {
   "title": "string",
-  "subject": "string",
-  "classId": 1,
-  "dueDate": "2024-01-20T23:59:00Z",
-  "type": "Quiz" | "Continuous" | "Discussion",
   "description": "string",
-  "questions": [
-    {
-      "id": 1,
-      "question": "string",
-      "type": "MULTIPLE_CHOICE" | "SHORT_ANSWER" | "VOICE_RESPONSE",
-      "options": ["string"],
-      "correctAnswer": "string",
-      "points": 1,
-      "explanation": "string"
-    }
-  ]
+  "total_questions": 0,
+  "visible_from": "2025-10-25T09:57:48.143Z",
+  "due_at": "2025-10-25T09:57:48.143Z",
+  "grade": "string",
+  "subject": {
+    "name": "string"
+  }
 }
 ```
 
@@ -304,156 +306,100 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 {
   "success": true,
   "data": {
-    "id": 1,
-    "title": "수정된 과제 제목",
-    "subject": "영어",
-    "className": "1학년 A반",
-    "classId": 1,
-    "dueDate": "2024-01-20T23:59:00Z",
-    "submittedCount": 15,
-    "totalCount": 20,
-    "status": "IN_PROGRESS",
-    "type": "Continuous",
-    "description": "수정된 과제 설명",
-    "createdAt": "2024-01-15T09:00:00Z",
-    "updatedAt": "2024-01-15T10:30:00Z"
+    "id": 2,
+    "title": "수정된 이름",
+    "description": "수정된 설명",
+    "total_questions": 0,
+    "created_at": "2025-10-25T08:35:32.362958Z",
+    "visible_from": "2025-10-25T09:57:48.143000Z",
+    "due_at": "2025-10-25T09:57:48.143000Z",
+    "course_class": {
+      "id": 2,
+      "name": "초등 수학 심화반",
+      "description": "초등 수학을 심화 학습합니다.",
+      "subject": {
+        "id": 3,
+        "name": "수학"
+      },
+      "teacher_name": "김선생",
+      "start_date": "2025-10-30T08:35:32.333404Z",
+      "end_date": "2026-02-02T08:35:32.333405Z",
+      "student_count": 1,
+      "created_at": "2025-10-25T08:35:32.337103Z"
+    },
+    "subject": {
+      "id": 6,
+      "name": "string"
+    },
+    "materials": [
+      {
+        "id": 2,
+        "kind": "pdf",
+        "s3_key": "test_materials/assignment_2_math_functions.pdf",
+        "bytes": 755,
+        "summary": "summary",
+        "created_at": "2025-10-25T08:35:32.377896Z"
+      }
+    ],
+    "grade": "string"
   },
-  "message": "과제가 수정되었습니다",
+  "message": "과제 수정 성공",
   "error": null
 }
 ```
 
 **5. Delete Assignment**
-**DELETE** `/assignments/{id}`
+**DELETE** `/assignments/{id}/`
 
 **Response:**
 ```json
 {
   "success": true,
   "data": null,
-  "message": "과제가 삭제되었습니다",
+  "message": "과제 삭제 성공",
   "error": null
 }
 ```
 
-**6. Save Assignment Draft**
-**POST** `/assignments/{id}/draft`
-
-**Request Body:**
-```json
-"초안 내용 텍스트"
-```
+**6. Check S3 pdf upload**
+**POST** `/assignments/{id}/s3-check/`
 
 **Response:**
 ```json
 {
-  "success": true,
-  "data": null,
-  "message": "초안이 저장되었습니다",
-  "error": null
-}
-```
-
-**7. Get Assignment Results**
-**GET** `/assignments/{id}/results`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "studentId": "2024001",
-      "name": "김학생",
-      "completionTime": "00:05:30",
-      "score": 85,
-      "confidenceScore": 78,
-      "status": "COMPLETED",
-      "submittedAt": "2024-01-15T14:30:00Z",
-      "answers": ["A", "B", "C"],
-      "detailedAnswers": [
-        {
-          "questionNumber": 1,
-          "question": "다음 중 올바른 발음은?",
-          "studentAnswer": "A",
-          "correctAnswer": "A",
-          "isCorrect": true,
-          "confidenceScore": 85,
-          "pronunciationScore": 78,
-          "responseTime": "00:00:15"
-        }
-      ]
-    }
-  ],
-  "message": null,
-  "error": null
-}
-```
-
-**8. Submit Assignment**
-**POST** `/assignments/{id}/submit`
-
-**Request Body:**
-```json
-{
-  "studentId": 1,
-  "answers": [
-    {
-      "questionId": 1,
-      "answer": "string",
-      "audioFile": "base64_encoded_audio",
-      "confidence": 0.85
-    }
-  ]
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "submissionId": 1,
-    "score": 85,
-    "totalQuestions": 10,
-    "correctAnswers": 8,
-    "feedback": [
-      {
-        "questionId": 1,
-        "isCorrect": true,
-        "studentAnswer": "A",
-        "correctAnswer": "A",
-        "explanation": "정답입니다!",
-        "confidence": 0.85,
-        "pronunciationScore": 0.78
-      }
-    ]
+ "sucesss": true,
+ "data":{
+      "assignment_id": 1,
+      "material_id": 2,
+      "s3_key": "s3-key",
+      "file_exists": true,
+      "file_size": 200,
+      "content_type": ,
+      "last_modified": ,
+      "bucket": "bucket_name",
   },
-  "message": "과제가 제출되었습니다",
+  "message":"S3 파일 확인 완료",
   "error": null
 }
 ```
 
-**9. Get Assignment Questions**
-**GET** `/assignments/{id}/questions`
+**7. Get Teacher's Dashboard statistics**
+**GET** `/assignments/teacher-dashboard-stats/`
+
+**Query Parameters:**
+- `teacherId` (optional): Teacher ID
 
 **Response:**
 ```json
 {
-  "success": true,
-  "data": [
-    {
-      "id": 1,
-      "question": "다음 중 올바른 발음은?",
-      "type": "MULTIPLE_CHOICE",
-      "options": ["apple", "aple", "appel", "apel"],
-      "correctAnswer": "apple",
-      "points": 1,
-      "explanation": "사과는 'apple'로 발음합니다."
-    }
-  ],
-  "message": null,
-  "error": null
+	"success": True,
+	"data": {
+	    "total_assignments": 3,
+	    "total_students": 3,
+	    "total_classes": 2,
+	},
+	"message": "대시보드 통계 조회 성공",
+	"error": None,
 }
 ```
 
