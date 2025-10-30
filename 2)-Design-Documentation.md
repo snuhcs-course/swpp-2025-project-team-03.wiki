@@ -1110,15 +1110,6 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 "IN_PROGRESS" | "COMPLETED" | "DRAFT"
 ```
 
-**AssignmentType**
-```json
-"Quiz" | "Continuous" | "Discussion"
-```
-
-**QuestionType**
-```json
-"MULTIPLE_CHOICE" | "SHORT_ANSWER" | "VOICE_RESPONSE"
-```
 
 **MessageType**
 ```json
