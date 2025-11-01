@@ -25,11 +25,12 @@
 | 1.1    | 2025-10-14 | Revised project abstract |
 | 1.2    | 2025-10-14 | Add table of contents |
 | 2.1    | 2025-10-30 | Minor revisions |
+| 2.2    | 2025-11-01 | 
 ---
 
 ## 2. Project Abstract
 This platform is an **AI-powered learning and assignment management system**.  
-Users (students and teachers) can register with role-based accounts, manage courses and assignments, and interact with AI-driven personalized assessments. The AI-driven personalized assessments are conducted in a conversational format. The AI generates open-ended questions, analyzes students’ verbal responses, and then creates adaptive follow-up quizzes as part of the review process. The system integrates a Jetpack Compose frontend, Django backend. Key features include AI-generated continuous question-answer quizzes, STT (Speech-to-Text) based student responses, and detailed performance reports.
+Users (students and teachers) can register with role-based accounts, manage courses and assignments, and interact with AI-driven personalized assessments. The AI-driven personalized assessments are conducted in a conversational format. The AI generates open-ended questions, analyzes students’ verbal responses, and then creates adaptive follow-up quizzes as part of the review process. The system integrates a Jetpack Compose frontend, Django backend. Key features include AI-generated continuous question-answer quizzes, STT (Speech-to-Text) based student responses, and detailed performance reports aligned with Korean national curriculum.
 
 ---
 
@@ -89,7 +90,7 @@ Users (students and teachers) can register with role-based accounts, manage cour
 
 2. **Teacher Role**  
    - As a teacher, I can access my dashboard and see all created assignments.  
-   - As a teacher, I can create/edit assignments with title, description, due date, class selection, type (PDF-based, curriculum-based).
+   - As a teacher, I can create assignments with title, description, due date, class selection.
    - As a teacher, I can upload pdf files, so that students can participate in conversational review sessions based on the pdf files.
    - As a teacher, I can set the curriculum of a class, so that I can notice curriculum of a class to students.
    - As a teacher, I can register classes, so that I can manage contents of classes and students who participate in my classes.
@@ -107,8 +108,8 @@ Users (students and teachers) can register with role-based accounts, manage cour
    - As a student, I can review my performance report: answers, model answers, correctness, certainty, and score.  
 
 4. **AI Features**  
-   - AI generates continuous adaptive Q&A quizzes.  
-   - AI evaluates answers based on correctness and certainty.  
+   - AI generates quizzes based on PDF material.  
+   - AI evaluates answers based on model's answer.  
    - AI provides tailored follow-up questions to reinforce weak areas.
 
 ### User Acceptance Criteria
@@ -181,7 +182,8 @@ And I have a PDF file prepared for class,
 ## 6. Non-Functional Requirements
 - **Latency**: AI feedback (quiz or evaluation) in < 15 seconds.  
 - **Reliability**: Ensure submission integrity (voice files, STT transcription, evaluation logs).  
-- **Usability**: Simple onboarding for both students and teachers.  
+- **Usability**: Simple onboarding for both students and teachers. 
+- **Scalability**: Supports multiple concurrent quiz sessions 
 
 ---
 
@@ -192,6 +194,15 @@ And I have a PDF file prepared for class,
 
 **Student Wireframe**
 ![Student Wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/Wireframe_student.png)
+
+### Failure Cases & UI Transitions
+- **Teacher Flow**
+  - [Dashboard] → [Create Assignment] → [Upload PDF] → [Assignment List]
+  - Failure case: If the uploaded PDF fails to parse, show “Upload failed, please retry.”
+- **Student Flow**
+  - [Dashboard] → [Start Quiz] → [Recording] → [Tail Question / Result Feedback]
+  - Failure case: If microphone permission is denied, show alert and guide user to system settings.
+  - Failure case: If STT transcription fails, show “Could not recognize voice, please try again.”
 
 ### Key Screens Overview
 - **Onboarding**: Role selection (student/teacher), sign-up/login.  
