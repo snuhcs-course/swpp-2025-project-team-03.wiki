@@ -55,7 +55,7 @@
 ### 4. Remaining Focus for Iteration 3
 
 - Complete frontend unit testing
-- Prepare demo flows for HE:
+- Prepare demo flows:
   - Teacher: PDF upload → quiz creation
   - Student: quiz solving → per-question result view
 - Documentation updates:
