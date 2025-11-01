@@ -63,7 +63,7 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: update requirements.txt
+- ✅ Yesterday: update requirements for actual server
 - 🔧 Today: backend unit test code + subject api
 - ⚠ Blockers: None
 
