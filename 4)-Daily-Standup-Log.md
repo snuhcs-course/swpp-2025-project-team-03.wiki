@@ -28,7 +28,7 @@
 ### 👤 Suhan Jang
 
 - ✅ Yesterday: Write test code + subject api
-- 🔧 Today: Increase backend unit test coverage
+- 🔧 Today: Increase backend unit test coverage (>90%)
 - ⚠ Blockers: None
 
 </details>
@@ -269,7 +269,7 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: None
+- ✅ Yesterday: Add dummy commands, edit question view
 - 🔧 Today: None
 - ⚠ Blockers: None  
 
@@ -301,8 +301,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: pytest configuration, run some unit test, update view & models
+- 🔧 Today: Add dummy commands, edit question view, unit test
 - ⚠ Blockers: None  
 
 </details>
@@ -334,7 +334,7 @@
 
 ### 👤 Suhan Jang
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Update view, model relations, pre-commit workflow
 - ⚠ Blockers: None  
 
 </details>
