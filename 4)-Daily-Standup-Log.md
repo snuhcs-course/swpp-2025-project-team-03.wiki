@@ -21,8 +21,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Feat recent personal assignment and question apis & test code
+- 🔧 Today: Meeting on how to measure course statistics metric & Write README.md for iter3-demo
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -57,8 +57,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today:
+- ✅ Yesterday: Feat get base question answer api & Write more test code for enhance backend test coverage
+- 🔧 Today: Feat recent personal assignment and question apis & test code
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -94,7 +94,7 @@
 ### 👤 Junyoung An
 
 - ✅ Yesterday: None
-- 🔧 Today:
+- 🔧 Today: Feat get base question answer api & Write more test code for enhance backend test coverage
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -129,8 +129,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today:
+- ✅ Yesterday: Check frontend issue & debug it
+- 🔧 Today: None
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -166,7 +166,7 @@
 ### 👤 Junyoung An
 
 - ✅ Yesterday: None
-- 🔧 Today:
+- 🔧 Today: Check frontend issue & debug it
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -201,8 +201,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today:
+- ✅ Yesterday: Feat provide next question api & question model structure
+- 🔧 Today: None
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
