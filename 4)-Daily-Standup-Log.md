@@ -9,8 +9,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Verified all integrations, finalized ID mapping, and deployed stable build.
+- 🔧 Today: Prepared Iter #4 Schedule
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -45,8 +45,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Cleaned unused code, unified naming, and optimized API layer.
+- 🔧 Today: Verified all integrations, finalized ID mapping, and deployed stable build.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -81,8 +81,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Completed end-to-end testing and fixed layout inconsistencies.
+- 🔧 Today: Cleaned unused code, unified naming, and optimized API layer.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -117,8 +117,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Debugged form submissions and improved input validation.
+- 🔧 Today: Completed end-to-end testing and fixed layout inconsistencies.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -153,8 +153,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Synced UI states with live API responses and fixed rendering issues.
+- 🔧 Today: Debugged form submissions and improved input validation.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -189,8 +189,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Refactored navigation to correctly pass IDs and resolve routing bugs.
+- 🔧 Today: Synced UI states with live API responses and fixed rendering issues.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -223,8 +223,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Standardized parameter names and implemented unified error handling.
+- 🔧 Today: Refactored navigation to correctly pass IDs and resolve routing bugs.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -254,8 +254,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Reviewed and fixed API request/response mismatches.
+- 🔧 Today: Standardized parameter names and implemented unified error handling.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -286,8 +286,8 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Connected frontend with backend APIs and configured environment settings.
+- 🔧 Today: Reviewed and fixed API request/response mismatches.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -319,7 +319,7 @@
 
 ### 👤 Jiho Chang
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Connected frontend with backend APIs and configured environment settings.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -350,7 +350,7 @@
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
-- ✅ Yesterday: None
+- ✅ Yesterday: Participated in Iter #3 Meeting
 - 🔧 Today: None
 - ⚠ Blockers: None
 
@@ -383,7 +383,7 @@
 
 ### 👤 Jiho Chang
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Participated in Iter #3 Meeting
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
