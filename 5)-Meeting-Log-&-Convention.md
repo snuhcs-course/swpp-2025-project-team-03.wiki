@@ -1,7 +1,7 @@
 # [Meeting Log]
 
 <details>
-<summary> Date: 2025-11-1 — [Iteration 3 Final meeting] </summary>
+<summary> Date: 2025-11-1 [Iteration 3 Final meeting] </summary>
 
 ## Meeting Goal
 
@@ -71,7 +71,7 @@
 ---
 
 <details>
-<summary> Date: 2025-10-30 — [Iteration 3 Checkup] </summary>
+<summary> Date: 2025-10-30 [Iteration 3 Checkup] </summary>
 
 ## Meeting Goal
 
