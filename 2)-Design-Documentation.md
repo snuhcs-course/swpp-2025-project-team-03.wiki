@@ -35,6 +35,7 @@
 | 2.2     | 2025-10-30 | Update API specification(ver.2) | 
 | 2.3     | 2025-10-30 | Update ERD & Data models|
 | 2.4     | 2025-10-30 | Update architecture diagram |
+| 2.5     | 2025=11-01 | Updated Iter3 final ERD & API specification(ver.2) |
 
 ---
 
@@ -581,6 +582,56 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
   "error": null
 }
 ```
+
+**6. Set Personal Assignment's state to SuBMITTED**
+**PUT** `/personal_assignments/{id}/complete/`
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": null,
+  "message": "",
+  "error": null
+}
+```
+
+**7. Get Recently Submitted Personal Assignment**
+**GET** `/personal_assignments/recentanswers/`
+
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "personal_assignment_id": 42,
+    "next_question_id": 128
+  },
+  "message": "최근 진행 과제 조회 성공",
+  "error": null
+}
+```
+
+**8. Get Answer Correctness Info **
+**GET** `/personal_assignments/{id}/correctness/`
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": [
+	  {
+	    "question_content": "1+1은?",
+	    "question_model_answer": "2입니다",
+	    "is_correct": true,
+	    "answered_at": "2025-10-25T08:35:31.972121Z",
+	  },
+  ]
+  "message": "답안 정답 여부 정보 조회 성공",
+  "error": null
+}
+```
 ---
 
 ### Student API
@@ -1026,6 +1077,43 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
   ],
   "message": "사용자 메시지 조회 성공",
   "error": null
+}
+```
+
+---
+
+### Subject API
+
+**1. Get Subject Info**
+**GET** `/catalog/subjects/`
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "name": "국어"
+    },
+    {
+      "id": 2,
+      "name": "영어"
+    },
+    {
+      "id": 3,
+      "name": "수학"
+    },
+    {
+      "id": 4,
+      "name": "과학"
+    },
+    {
+      "id": 5,
+      "name": "사회"
+    }
+  ],
+  "message": "과목 목록 조회 성공"
 }
 ```
 
