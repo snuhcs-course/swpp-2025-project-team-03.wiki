@@ -1,10 +1,46 @@
 <details>
+<summary> Date: 2025-10-31</summary>
+
+### 👤 Doyeon Kim
+
+- ✅ Yesterday: Prepared TA meeting & fixed Designment documents & iter3 checkup meeting
+- 🔧 Today: Fixed prompts & added examples & backend integration test
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+
+- ✅ Yesterday: None
+- 🔧 Today:
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+</details>
+
+---
+<details>
 <summary> Date: 2025-10-30</summary>
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Reviewed PRs
+- 🔧 Today: Prepared TA meeting & fixed Designment documents & iter3 checkup meeting
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -39,8 +75,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Midterm presentation & reviewed PRs
+- 🔧 Today: Reviewed PRs
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -75,8 +111,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Prepared midterm presentation & reviewed PRs
+- 🔧 Today: Midterm presentation & reviewed PRs
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -111,8 +147,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: Made midterm presentation PPT & reviewd PRs
-- 🔧 Today: None
+- ✅ Yesterday: Made midterm presentation PPT & reviewed PRs
+- 🔧 Today: Prepared midterm presentation & reviewed PRs
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -147,7 +183,7 @@
 
 ### 👤 Doyeon Kim
 - ✅ Yesterday: Review PRs & make PPT & rewrite API specification 
-- 🔧 Today: Made midterm presentation PPT & reviewd PRs
+- 🔧 Today: Made midterm presentation PPT & reviewed PRs
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
