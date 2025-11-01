@@ -63,8 +63,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: update requirements.txt
+- 🔧 Today: Write test code + subject api
 - ⚠ Blockers: None
 
 </details>
@@ -99,8 +99,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: run backend on actual server + configuration
+- 🔧 Today: check backend library dependency
 - ⚠ Blockers: None
 
 </details>
@@ -136,7 +136,7 @@
 ### 👤 Suhan Jang
 
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: run backend on actual server + configuration, minor fix
 - ⚠ Blockers: None
 
 </details>
