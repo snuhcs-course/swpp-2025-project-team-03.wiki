@@ -9,8 +9,8 @@
   - [User Acceptance Criteria](#User-Acceptance-Criteria)
 - [6. Non-Functional Requirements](#6-Non-Functional-Requirements)
 - [7. User Interface Requirements](#7-User-Interface-Requirements)
- - [Wireframes](#Wireframes)
- - [Key Screens Overview](#Key-Screens-Overview)
+  - [Wireframes](#Wireframes)
+  - [Key Screens Overview](#Key-Screens-Overview)
 
 ---
 
