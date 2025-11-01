@@ -14,7 +14,7 @@
     - [Student API](#student-api)
     - [Class API](#class-api)
     - [Message API](#message-api)
-    - [Analysis API](#analysis-api)
+    - [Subject API](#subject-api)
     - [Progress Report API](#progress-report-api)
     - [Error Codes](#error-codes)
     - [Data Type Definitions](#data-type-definitions)
