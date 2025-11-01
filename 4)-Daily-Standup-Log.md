@@ -27,8 +27,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Write test code + subject api
+- 🔧 Today: Increase backend unit test coverage
 - ⚠ Blockers: None
 
 </details>
