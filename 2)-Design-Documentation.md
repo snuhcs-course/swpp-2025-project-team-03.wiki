@@ -395,14 +395,14 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 **Response:**
 ```json
 {
-  "success": True,
+  "success": true,
   "data": {
       "total_assignments": 3,
       "total_students": 3,
       "total_classes": 2,
 	},
    "message": "대시보드 통계 조회 성공",
-   "error": None,
+   "error": null,
 }
 ```
 
@@ -548,10 +548,10 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
       {
 	      "id": 1,
 	      "number" : "question_number",
-		    "question": "<the follow-up question>",
-		    "answer": "<ideal answer>",
-		    "explanation": "<why this question matters and what concept it tests>",
-		    "difficulty" : "EASY" || "medium" || "hard"
+		    "question": "1+1은?",
+		    "answer": "2입니다.",
+		    "explanation": "덧셈의 원리에 따라 2입니다.",
+		    "difficulty" : "EASY"
       }
     ]
   },
