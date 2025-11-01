@@ -1,6 +1,76 @@
 # [Meeting Log]
 
 <details>
+<summary> Date: 2025-11-1 — [Iteration 3 Final meeting] </summary>
+
+## Meeting Goal
+
+- Finalize statistics and testing scope required for Heuristic Evaluation (HE)
+- Identify remaining deliverables for Iteration 3 and tasks deferred to Iteration 4
+
+---
+
+## Key Discussion Points & Action Items
+
+### 1. Testing Status
+
+- Backend
+  - Unit and integration tests nearly complete
+  - Unit tests for pipeline-related utils will be added in Iteration 4
+- Frontend
+  - Integration testing required by Sunday
+  - Unit testing is in progress
+
+---
+
+### 2. Statistics Feature Scope
+
+- Student View
+  - Required for HE: per-question result screen for each personal assignment
+  - Tail question display: pending screen design decision
+- Teacher View
+  - Minimal dashboard stats only for HE
+  - Full analytics moved to Iteration 4
+
+#### Major metric update
+- Replace “accuracy” with more intuitive scoring scheme:
+  - 100 if correct on base question
+  - 80 after 1st tail
+  - 60 after 2nd tail
+  - 0 if incorrect after all attempts
+- Use average base question score as the main metric
+- Remove unnecessary stats for Iteration 3
+
+---
+
+### 3. Tasks Moved to Iteration 4
+
+- Achievement evaluation (report) page
+- Course-related feature integration
+- Tail question quality improvement (prompt and threshold tuning)
+- Bug fixes recorded in GitHub issues
+
+---
+
+### 4. Remaining Focus for Iteration 3
+
+- Complete frontend unit testing
+- Prepare demo flows for HE:
+  - Teacher: PDF upload → quiz creation
+  - Student: quiz solving → per-question result view
+- Documentation updates:
+  - Requirements and failure cases
+  - Test plan including coverage
+  - Design docs (architecture and API updates)
+  - Meeting logs
+
+---
+
+</details>
+
+---
+
+<details>
 <summary> Date: 2025-10-30 — [Iteration 3 Checkup] </summary>
 
 ## Meeting Goal
