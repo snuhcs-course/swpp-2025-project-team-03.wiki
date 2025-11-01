@@ -135,7 +135,7 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
+- ✅ Yesterday: review pr
 - 🔧 Today: run backend on actual server + configuration, minor fix
 - ⚠ Blockers: None
 
@@ -172,7 +172,7 @@
 ### 👤 Suhan Jang
 
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: review pr
 - ⚠ Blockers: None
 
 </details>
