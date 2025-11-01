@@ -207,7 +207,7 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
+- ✅ Yesterday: Test if pdf is uploaded to appropriate S3 key
 - 🔧 Today: None
 - ⚠ Blockers: None
 
@@ -239,7 +239,7 @@
 
 ### 👤 Suhan Jang
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Test if pdf is uploaded to appropriate S3 key
 - ⚠ Blockers: None  
 
 </details>
