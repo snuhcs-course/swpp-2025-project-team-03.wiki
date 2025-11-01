@@ -37,9 +37,10 @@
   - 100 if correct on base question
   - 80 after 1st tail
   - 60 after 2nd tail
+  - 40 after 3nd tail
   - 0 if incorrect after all attempts
 - Use average base question score as the main metric
-- Remove unnecessary stats for Iteration 3
+- Remove unnecessary stats for Iteration 3 and update screens
 
 ---
 
