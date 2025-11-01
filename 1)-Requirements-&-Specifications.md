@@ -25,7 +25,7 @@
 | 1.1    | 2025-10-14 | Revised project abstract |
 | 1.2    | 2025-10-14 | Add table of contents |
 | 2.1    | 2025-10-30 | Minor revisions |
-| 2.2    | 2025-11-01 | 
+| 2.2    | 2025-11-01 | Revised project abstract & Non-functional requirements |
 ---
 
 ## 2. Project Abstract
