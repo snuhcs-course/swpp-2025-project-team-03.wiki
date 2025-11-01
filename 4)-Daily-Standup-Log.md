@@ -3,6 +3,42 @@
 
 ### 👤 Doyeon Kim
 
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+</details>
+
+---
+<details>
+<summary> Date: 2025-10-31</summary>
+
+### 👤 Doyeon Kim
+
 - ✅ Yesterday: Prepared TA meeting & fixed Designment documents & iter3 checkup meeting
 - 🔧 Today: Fixed prompts & added examples & backend integration test
 - ⚠ Blockers: None
@@ -15,7 +51,7 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
+- ✅ Yesterday: Unit testing for CRUD endpoints(Frontend)
 - 🔧 Today: None
 - ⚠ Blockers: None
 
@@ -51,8 +87,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Updated teacher side screen for integration
+- 🔧 Today: Unit testing for CRUD endpoints(Frontend)
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -87,8 +123,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Integrated CRUD APIs with frontend screens
+- 🔧 Today: Updated teacher side screen for integration
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -123,8 +159,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Integrated CRUD APIs with frontend screens
+- 🔧 Today: Integrated CRUD APIs with frontend screens
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -159,8 +195,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Completed pdf upload function - S3 Integration
+- 🔧 Today: Integrated CRUD APIs with frontend screens
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
