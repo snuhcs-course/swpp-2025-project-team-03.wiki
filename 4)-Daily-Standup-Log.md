@@ -365,7 +365,7 @@
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
-- ✅ Yesterday: None
+- ✅ Yesterday: Participated in Iter #3 Meeting
 - 🔧 Today: None
 - ⚠ Blockers: None  
 
@@ -398,7 +398,7 @@
 
 ### 👤 Suhan Jang
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Participated in Iter #3 Meeting
 - ⚠ Blockers: None  
 
 </details>
