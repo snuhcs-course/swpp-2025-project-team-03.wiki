@@ -27,7 +27,7 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: Write test code + subject api
+- ✅ Yesterday: Unit test for overall backend apis + subject api
 - 🔧 Today: Increase backend unit test coverage (>90%)
 - ⚠ Blockers: None
 
@@ -64,7 +64,7 @@
 ### 👤 Suhan Jang
 
 - ✅ Yesterday: update requirements.txt
-- 🔧 Today: Write test code + subject api
+- 🔧 Today: backend unit test code + subject api
 - ⚠ Blockers: None
 
 </details>
