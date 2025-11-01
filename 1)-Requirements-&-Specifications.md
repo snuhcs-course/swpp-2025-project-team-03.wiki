@@ -86,7 +86,7 @@ Users (students and teachers) can register with role-based accounts, manage cour
 1. **Account & Roles**  
    - As a user, I can sign up with my name, email, password, and role (student/teacher).  
    - As a user, I can log in with email and password.  
-   - As a user, I can update settings (notifications, language, help, app info).  
+   - As a user, I can update settings (notifications, help, app info).  
 
 2. **Teacher Role**  
    - As a teacher, I can access my dashboard and see all created assignments.  
