@@ -1205,13 +1205,13 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 
 #### 4.1.1 Backend Testing
 - **Frameworks**: Pytest
-- **Architecture** : MTV
+- **Architecture** : MTV, but templates are not used on backend (API-only).
 - **Coverage goal**: > 90% coverage per component.  
 
 - Testing Result
-  - Passed 532 tests and achieved 92% coverage.
-  - Models:100%, Views:, Templates(Serializers):100% 
-  - Excluded manage.py, migrations, commands for dummy db, and test files. 
+  - Passed 532 tests and achieved total 92% total coverage.
+  - Models:100%, Views: 97.7%
+  - Excluded manage.py, migrations, commands for dummy db, test files, and few files/lines that do not need to be included in tests. 
 ```
 ---------- coverage: platform win32, python 3.13.7-final-0 -----------
 Name                                                                     Stmts   Miss  Cover   Missing
