@@ -191,19 +191,31 @@ And I have a PDF file prepared for class,
 ## 7. User Interface Requirements
 ### Wireframes
 **Teacher Wireframe**
-![Teacher Wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/Wireframe_teacher.png)
+![Teacher Wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/Wireframe_teacher_iter3.png)
 
 **Student Wireframe**
-![Student Wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/Wireframe_student.png)
+![Student Wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/Wireframe_student_iter3.png)
 
-### Failure Cases & UI Transitions
+### Failure Cases
 - **Teacher Flow**
-  - [Dashboard] → [Create Assignment] → [Upload PDF] → [Assignment List]
-  - Failure case: If the uploaded PDF fails to parse, show “Upload failed, please retry.”
+  - If the uploaded PDF fails to parse, show **“Upload failed, please retry.”**
+  - If the uploaded file is not a PDF, show **“Unsupported file type.”**
+  - If quiz generation takes too long or times out, show **“Generating quiz… please wait or try again later.”**
+  - If the teacher tries to create a class without a class name, show **“Class name is required.”**
+  - If adding a student fails due to invalid student ID/email, show **“Student not found.”**
+  - If server communication fails while saving an assignment, show **“Network error, draft saved locally.”**
+  - If the teacher attempts to open assignment results but data is missing, show **“Report unavailable, please refresh.”**
+  - If a removed student’s detail page is accessed through a stale link, show **“This student is no longer enrolled.”**
+
 - **Student Flow**
-  - [Dashboard] → [Start Quiz] → [Recording] → [Tail Question / Result Feedback]
-  - Failure case: If microphone permission is denied, show alert and guide user to system settings.
-  - Failure case: If STT transcription fails, show “Could not recognize voice, please try again.”
+  - If microphone permission is denied, show alert and guide the user to system settings.
+  - If STT transcription fails, show **“Could not recognize voice, please try again.”**
+  - If the quiz session is interrupted by network loss, show **“Connection lost. Reconnecting…”** and pause recording.
+  - If the student tries to access an expired or disabled quiz, show **“This assignment is no longer available.”**
+  - If no audio is detected during recording, show **“No speech detected. Please try again.”**
+  - If answer submission fails due to timeout, show **“Submission failed. Retrying…”** and auto-retry in background.
+  - If adaptive feedback fails to load, show **“Unable to generate feedback right now.”**
+  - If the quiz is exited mid-question, show confirm modal: **“Leave quiz? Your progress will be saved.”**
 
 ### Key Screens Overview
 - **Onboarding**: Role selection (student/teacher), sign-up/login.  
