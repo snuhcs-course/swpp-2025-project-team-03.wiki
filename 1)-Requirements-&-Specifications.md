@@ -192,10 +192,10 @@ And I have a PDF file prepared for class,
 ## 7. User Interface Requirements
 ### Wireframes
 **Teacher Wireframe**
-![Teacher Wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/Wireframe_teacher_iter3.png)
+![Teacher Wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/Wireframe_teacher_iter3_fixed.png)
 
 **Student Wireframe**
-![Student Wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/Wireframe_student_iter3.png)
+![Student Wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/Wireframe_student_iter3_fixed.png)
 
 ### Failure Cases
 - **Teacher Flow**
