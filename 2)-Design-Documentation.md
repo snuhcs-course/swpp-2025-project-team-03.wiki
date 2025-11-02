@@ -1184,6 +1184,7 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 ---
 
 ## 4. Testing Plan (Iteration 3+)
+- We use pre-commit to automatically enforce code quality before each commit.
 ### 4.1 Unit Testing & Integration Testing
 
 **Schedule & Frequency**
@@ -1300,7 +1301,10 @@ TOTAL                                                                     2646  
 - **Coverage goal**: > 80% coverage per component.  
 
 - Testing Result
-  - Passed 417 tests and achieved 15% coverage.
+  - Passed 417 tests.
+  - Per component coverage: Viewmodel: 95%, Models: 87%
+![frontend test](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/frontend_test_iter3.png)
+
 
 
 ### 4.2 Acceptance Testing
