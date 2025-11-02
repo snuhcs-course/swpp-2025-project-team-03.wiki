@@ -26,6 +26,7 @@
 | 1.2    | 2025-10-14 | Add table of contents |
 | 2.1    | 2025-10-30 | Minor revisions |
 | 2.2    | 2025-11-01 | Revised project abstract & Non-functional requirements |
+| 2.3    | 2025-11-02 | Added failure cases & Updated Wireframe |
 ---
 
 ## 2. Project Abstract
