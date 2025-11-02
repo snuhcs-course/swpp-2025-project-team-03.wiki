@@ -10,6 +10,7 @@
 - [6. Non-Functional Requirements](#6-Non-Functional-Requirements)
 - [7. User Interface Requirements](#7-User-Interface-Requirements)
   - [Wireframes](#Wireframes)
+  - [Failuer Cases](#Failure-cases)
   - [Key Screens Overview](#Key-Screens-Overview)
 
 ---
