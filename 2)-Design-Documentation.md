@@ -1210,7 +1210,7 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 
 - Testing Result
   - Passed 532 tests and achieved total 92% total coverage.
-  - Models:100%, Views: 97.7%
+  - Per component coverage: Models:100%, Views: 97.7%
   - Excluded manage.py, migrations, commands for dummy db, test files, and few files/lines that do not need to be included in tests. 
 ```
 ---------- coverage: platform win32, python 3.13.7-final-0 -----------
