@@ -1303,6 +1303,7 @@ TOTAL                                                                     2646  
 - Testing Result
   - Passed 417 tests.
   - Per component coverage: Viewmodel: 95%, Models: 87%
+  - As we are chaning our UI, we decided to implement UI(View) unit test in next iteration.
 ![frontend test](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/frontend_test_iter3.png)
 
 
