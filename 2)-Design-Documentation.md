@@ -1295,6 +1295,13 @@ TOTAL                                                                     2646  
 =================================== 532 passed, 416 warnings in 217.01s (0:03:37) ===================================
 ```
 
+- Backend Integration Test Summary
+  - Verified end-to-end workflows for both teacher and student flows.
+  - Checked error handling for invalid requests, missing parameters, and unknown resources.
+  - Ensured proper linking across modules (auto personal assignment creation, enrollment relations).
+  - Confirmed cascade delete rules function correctly.
+
+
 #### 4.1.2 Frontend Testing
 - **Frameworks**: JUnit
 - **Architecture** : MVVM
@@ -1306,7 +1313,10 @@ TOTAL                                                                     2646  
   - As we are chaning our UI, we decided to implement UI(View) unit test in next iteration.
 ![frontend test](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/frontend_test_iter3.png)
 
-
+- Frontend Integration Test Summary
+  - Implemented integration test for authentication workflows.
+  - Verified form validation, user input and login flows.
+  - Ensured UI state transitions.
 
 ### 4.2 Acceptance Testing
 Selected User Stories
