@@ -1,6 +1,173 @@
 # [Meeting Log]
 
 <details>
+<summary> Date: 2025-11-10 [Iteration 4 Checkup Meeting — Usability Test Summary] </summary>
+
+## Meeting Goal
+
+- Summarize **Usability Test Rounds (Round 1 & 2)** results  
+- Identify critical UX issues and refine **UI/Workflow improvements** before Iteration 4 Mid Review  
+
+---
+
+## # Usability Test Summary
+
+### Round 1 Observations
+
+- Assignment creation screen scroll feels awkward.  
+- Problem scroll behavior unnatural when there are many questions.  
+- Some hardcoded sections in statistics — especially in edit/delete assignment view.  
+- Incomplete assignments should be hidden (questions not generated).  
+- Profile screen crashes frequently.  
+- Performance analytics screen crashes.  
+- Users instinctively want to **click “Learning Report”** button (add actual functionality).  
+- Tail question generation miss — need fix in assignment editing screen.  
+- Need “Cancel” function while assignment inference or grading in progress.  
+- In tab screens (“Class,” “Report”), back arrow should be **removed**.  
+- “Class” tab should route directly to class management.  
+- Add “listen again” function during assignment solving (review what user said).  
+- During grading, overlay semi-transparent layer to indicate progress.  
+- Currently, users can only see results after finishing all questions — feedback is needed after each base question.  
+  - If the purpose is **learning**, showing correct answers right away could be okay (students still need to explain reasoning in next tail question).  
+- Unused functions (language toggle, notification settings, etc.) make UI look incomplete — remove or implement quickly.  
+- Add validation for due date input format (require strict format with alert and asterisk).  
+- Some parts of assignment creation process are confusing and long — workflow not intuitive.  
+  - Simplify and reduce redundant paths.  
+  - Consider adding an **initial tutorial / onboarding screen** to explain the workflow.  
+
+---
+
+### Round 2 Observations
+
+- When there are many students, student registration UI becomes unusable.  
+- Improve toggle UI visibility.  
+- Add “I don’t know” or “Skip” button when unsure about an answer.  
+- Critical: After submitting, if the user exits the screen immediately, results cannot be viewed → causes **Answer duplication error**.  
+- Incorrect correctness labeling — “Correct” displayed for wrong answers.  
+- Login error messages displayed in English.  
+- Input validation for date/email must be enforced.  
+- Clarify if time selection is available in date picker (result screen shows time).  
+- After assignment creation, exiting immediately often causes app crash (no error message).  
+- Change student registration key from **name → student ID**, add validation.  
+
+---
+
+## # Workflow Improvements
+
+### Student Screens
+
+- [ ] **Student Dashboard Banner** — Add greeting banner like “Hello, Jiho!” to reduce click confusion (looks non-clickable).  
+- [x] **Remove unnecessary sections** — Delete irrelevant UI blocks. Keep “Assigned Assignments (N)” count visible.  
+- [x] **Filter assignment list** — Show only “assigned + ongoing/incomplete” tasks (exclude completed).  
+- [ ] **Remove ‘View All’** — Replace with header like “You have N assigned tasks.”  
+- [ ] **Redesign assignment card UI** — Keep progress bar logic; follow new card layout (see screenshot reference).  
+- [ ] **Hide incomplete questions** — Hide assignments with zero questions generated.  
+- [x] **Delete PendingAssignmentsScreen** (including deep links).  
+- [x] **Delete AllStudentAssignmentsScreen** (including deep links).  
+- [ ] **Add report banner** — Apply banner-style header in `ReportScreen`.  
+- [ ] **Clarify toggles** — Change “tail question” toggles into labeled buttons (“Show Tail Questions”).  
+- [ ] **Simplify header** — Replace back arrows with fixed `voicetutor` logo in “Continue” and “Report” screens.  
+- [x] **Remove back arrow and title** in Report header, leave only logo.  
+
+#### `AssignmentScreen`
+- [ ] Add **“Replay My Answer”** function during solving.  
+- [ ] Show **semi-transparent overlay** during grading.  
+- [ ] Display correct answer after each base question.  
+- [ ] Add **“I don’t know”** button for skipping.  
+- [ ] Fix green background after finishing (looks like correct answer).  
+- [ ] Fix tail question generation miss bug.  
+
+---
+
+### Teacher Screens
+
+#### `TeacherDashboardScreen`
+- [ ] Redesign as **landing page / main hub** with visual cards:
+  - Cards: **“Go to Class Management”**, **“Go to Student Management”**  
+  - Add top banner (brand color + greeting)
+  - Add quick actions: `+New Class`, `+New Assignment`, `Register Student`, `Recent Reports`
+  - Optionally add small insights: “Top 3 class averages” / “Weakest skill areas”
+- [ ] Show proper **error screens** for network failures.  
+
+#### `TeacherClassesScreen`
+- [ ] Apply **non-clickable banner** same as dashboard (greeting style).  
+- [x] Simplify header — remove back arrow/text, show only `voicetutor` logo.  
+- [x] Change top caption to “Manage Classes and Create Assignments.”  
+- [ ] Update section title: “Class List (N classes)” instead of “Total Students/Classes.”  
+- [x] Remove “Recent Activities” section completely.  
+- [x] Improve card design when only showing “Students / Assignments.”  
+- [x] When creating new assignment, set selected class as **default parameter**.  
+- [ ] Fix animation issue where “Select Class” label appears unexpectedly.  
+
+#### `TeacherClassDetailScreen`
+- [ ] Keep user in class tab when navigating to details (no tab switch).  
+- [x] Header text changed to “Class Management.”  
+- [ ] Use **student ID** as key for student registration; support **search by name/email/ID**.  
+- [ ] Move “Register Student” button to top, fix scroll overflow; add search bar.  
+- [x] Remove class average score section.  
+- [ ] Add **Unenroll Student** function with confirmation modal.  
+- [x] Remove class message module completely.  
+- [ ] Show compact assignment summary (hide text body; show “View Results / Edit Assignment”).  
+- [ ] Add status filter toggle (**In Progress / Not Started / Completed**) with counts.  
+- [x] Change assignment click route → `TeacherAssignmentDetailScreen` (edit via button only).  
+- [ ] Ensure routing for “View Results” and “Edit Assignment” matches dashboard behavior.  
+- [ ] Filter out assignments with zero generated questions.  
+
+#### `TeacherStudentsScreen`
+- [ ] Remove **“Send Message”** buttons completely.  
+- [ ] Remove message icons from list items.  
+- [ ] Remove “Recent Activity” section.  
+- [ ] Disable item click (no ripple effects).  
+- [ ] Redesign list to non-interactive info style (thin dividers, small avatars).  
+- [ ] Remove “Performance” and “Attendance” sections entirely.  
+
+#### `EditAssignmentScreen`
+- [ ] Remove “Assignment Type” field.  
+- [ ] Replace “Public/Private” toggle with **publish date-time field (yyyy-mm-dd hh:mm)**.  
+- [ ] Enforce date-time input validation (same format).  
+- [ ] Connect assignment statistics widget API (progress, score, etc.).  
+- [ ] Implement update API with success/error toasts.  
+
+#### `TeacherAssignmentResultsScreen`, `TeacherStudentAssignmentDetailScreen`
+- [ ] Add “Time Spent” field.  
+- [ ] Apply same toggle UI as student side.  
+
+#### `CreateClassScreen`
+- [x] Header text → “Class Management.”  
+- [x] Remove arrow from “Create New Class.”  
+- [x] Replace all “Class” wording from “Lesson.”  
+
+#### `CreateAssignmentScreen`
+- [ ] Add cancel button during inference/grading.  
+- [x] Add calendar-based date/time picker for due date.  
+- [x] Show validation messages for missing input fields.  
+- [x] Add **publish time** setting (`visible_from` linked, filtering TBD).  
+- [ ] Fix crash when leaving screen right after creation.  
+- [ ] Show toast after question generation completes.  
+- [x] Remove message-related classes (`MessageModels`, `MessageRepository`, `ClassMessageScreen`).  
+
+#### `AllStudentsScreen`
+- [x] Simplify header — remove back arrow/title, show only `voicetutor` logo.  
+- [ ] Remove all message icons (top & list).  
+- [ ] Disable student click interactions (non-tappable list).  
+- [ ] Strengthen signup error handling (input, server, network).  
+- [ ] Localize login error messages to **Korean** (invalid credentials, locked, network, etc.).  
+- [ ] Add logout confirmation modal.  
+- [ ] Simplify profile screen — show only assigned class / teacher info.  
+- [ ] Remove password hints section.  
+- [ ] Add account deletion support.  
+- [ ] Fix issue where signup error message persists after navigating back to login.  
+
+---
+
+### Additional
+
+- [ ] Add **onboarding / tutorial screen** to explain the overall workflow for first-time users.  
+
+</details>
+
+
+<details>
 <summary> Date: 2025-11-03 [Iteration 4 Kickoff Meeting] </summary>
 
 ## Meeting Goal
