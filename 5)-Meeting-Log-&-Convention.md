@@ -17,7 +17,7 @@
 
 ---
 
-## 1️⃣ Common Guideline – ID Distinction (assignment_id vs personalassignment_id)
+## 1. Common Guideline – ID Distinction (assignment_id vs personalassignment_id)
 
 Our system uses **two types of assignment IDs**, and incorrect usage between them in screens or API calls can lead to **data mismatch or 404 errors**.
 
@@ -26,15 +26,15 @@ Our system uses **two types of assignment IDs**, and incorrect usage between the
 | **assignment_id** | Unique ID of the assignment itself | Identifies assignment metadata (title, description, publish date, due date, etc.) | Teacher’s full assignment list, edit screen, class-level assignment view | `/assignments/{assignment_id}` |
 | **personalassignment_id** | ID mapped to each student’s personalized assignment | Identifies student-specific progress, accuracy, and per-question results | Student report, submission result, teacher’s per-student assignment detail | `/personal-assignments/{personalassignment_id}/answer/` |
 
-⚠️ **Common Error Cases**
+**Common Error Cases**
 - Fetching student data using `assignment_id` instead of `personalassignment_id`, causing a 404.  
 - Using `assignment_id` in student report screens, resulting in missing personalized results.  
 
 ---
 
-## 2️⃣ Iteration 3 Review
+## 2. Iteration 3 Review
 
-### ✅ Key Completed Items
+### Key Completed Items
 - Most backend unit and integration tests completed  
 - Frontend integration testing for assignment creation/submission flow completed  
 - Updated scoring logic applied  
@@ -45,7 +45,7 @@ Our system uses **two types of assignment IDs**, and incorrect usage between the
   - All incorrect → **0 points**  
 - Average score now calculated based on **base questions** only  
 
-### ⚠️ Outstanding Issues & Deferred to Iteration 4
+### Outstanding Issues & Deferred to Iteration 4
 
 | ID | Description |
 |----|--------------|
@@ -55,9 +55,9 @@ Our system uses **two types of assignment IDs**, and incorrect usage between the
 
 ---
 
-## 3️⃣ Iteration 4 Key Tasks & Responsibilities
+## 3. Iteration 4 Key Tasks & Responsibilities
 
-### 🧩 Frontend
+### Frontend
 
 | ID | Screen | Main Tasks |
 |----|---------|-------------|
@@ -74,7 +74,7 @@ Our system uses **two types of assignment IDs**, and incorrect usage between the
 | **P16** | ReportScreen | Verify APIs for accuracy/progress/total problems; progress = solved_base / total_base. |
 | **P17** | AssignmentDetailedResultsScreen | Implement detailed results with base and tail questions, answer correctness, explanation, and grouped toggle UI (1 / 1-1 / 1-2). |
 
-### ⚙️ Backend
+### Backend
 
 - Add new **student report API** → `/personal-assignments/{id}/results/` (for P7)  
 - Enhance assignment statistics API (for P5, P8, P16, P17)  
@@ -83,25 +83,25 @@ Our system uses **two types of assignment IDs**, and incorrect usage between the
 
 ---
 
-## 4️⃣ Heuristic Evaluation (HE) Scope
+## Heuristic Evaluation (HE) Scope
 
 | View | Included | Excluded |
 |------|-----------|-----------|
 | **Student View** | Personal assignment results screen, tail question interactions | Achievement report, tail quality improvement |
 | **Teacher View** | Assignment creation → results flow, basic dashboard statistics | Performance analytics, full report features |
 
-🎯 **Focus of HE Testing:**  
+**Focus of HE Testing:**  
 Emphasize real-user experience — check for **ID confusion, error flows, loading delays, and missing feedback**.
 
 ---
 
-## 5️⃣ Iteration 4 Demo & Deliverables
+## Iteration 4 Demo & Deliverables
 
-### 🎥 Demo Flow
+### Demo Flow
 - **Teacher:** Upload PDF → Generate quiz → Set publish time → View results  
 - **Student:** Solve quiz → Answer tail questions → View result report  
 
-### 🗂️ Documentation
+### 5. Documentation
 - Update **Requirements & Failure Cases**  
 - Complete **Test Plan** with coverage details  
 - Update **Design Docs** (architecture & API revisions)  
@@ -109,7 +109,7 @@ Emphasize real-user experience — check for **ID confusion, error flows, loadin
 
 ---
 
-## 6️⃣ Next Action Items
+## Next Action Items
 
 | Role | Task | Deadline |
 |------|------|-----------|
@@ -117,10 +117,6 @@ Emphasize real-user experience — check for **ID confusion, error flows, loadin
 | **Backend (BE)** | Extend report/statistics APIs and experiment with confidence thresholds | **Nov 10** |
 | **ML** | Prepare retraining for Confidence model, refine tail question prompts | **Nov 12** |
 | **PM** | Finalize HE scenarios and assign test participants | **Nov 14** |
-
----
-
-**🧭 Next Meeting:** *Iteration 4 Mid Review — Scheduled for 2025.11.10*
 
 </details>
 
