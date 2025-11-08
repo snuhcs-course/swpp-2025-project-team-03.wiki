@@ -1,6 +1,132 @@
 # [Meeting Log]
 
 <details>
+<summary> Date: 2025-11-03 [Iteration 4 Kickoff Meeting] </summary>
+
+## Meeting Goal
+
+- Finalize statistics and testing scope required for Heuristic Evaluation (HE)  
+- Identify remaining deliverables for Iteration 3 and prioritize tasks for Iteration 4  
+
+---
+
+## Objective
+
+- Define the testing coverage and statistics features needed before the Heuristic Evaluation (HE)  
+- Review remaining Iteration 3 items and establish priorities for Iteration 4  
+
+---
+
+## 1️⃣ Common Guideline – ID Distinction (assignment_id vs personalassignment_id)
+
+Our system uses **two types of assignment IDs**, and incorrect usage between them in screens or API calls can lead to **data mismatch or 404 errors**.
+
+| Type | ID Used | Purpose / Meaning | Common Screens | Example API |
+|------|----------|-------------------|----------------|--------------|
+| **assignment_id** | Unique ID of the assignment itself | Identifies assignment metadata (title, description, publish date, due date, etc.) | Teacher’s full assignment list, edit screen, class-level assignment view | `/assignments/{assignment_id}` |
+| **personalassignment_id** | ID mapped to each student’s personalized assignment | Identifies student-specific progress, accuracy, and per-question results | Student report, submission result, teacher’s per-student assignment detail | `/personal-assignments/{personalassignment_id}/answer/` |
+
+⚠️ **Common Error Cases**
+- Fetching student data using `assignment_id` instead of `personalassignment_id`, causing a 404.  
+- Using `assignment_id` in student report screens, resulting in missing personalized results.  
+
+---
+
+## 2️⃣ Iteration 3 Review
+
+### ✅ Key Completed Items
+- Most backend unit and integration tests completed  
+- Frontend integration testing for assignment creation/submission flow completed  
+- Updated scoring logic applied  
+  - Base question correct → **100 points**  
+  - 1st tail question → **80 points**  
+  - 2nd tail question → **60 points**  
+  - 3rd tail question → **40 points**  
+  - All incorrect → **0 points**  
+- Average score now calculated based on **base questions** only  
+
+### ⚠️ Outstanding Issues & Deferred to Iteration 4
+
+| ID | Description |
+|----|--------------|
+| **P3** | AssignmentScreen: Bug where leaving before answering tail questions marks assignment as completed. The fix (`recalled_num < 4`) might not have been applied server-side — needs verification. |
+| **P18** | Tail Question Prompt Improvement — will experiment with diverse prompt variations during Iteration 4. |
+| **P19** | Confidence Model: Threshold tuning completed; retraining planned before HE to handle short speech and filler words (“um,” “uh,” etc.). |
+
+---
+
+## 3️⃣ Iteration 4 Key Tasks & Responsibilities
+
+### 🧩 Frontend
+
+| ID | Screen | Main Tasks |
+|----|---------|-------------|
+| **P4** | TeacherDashboardScreen | Match “View Results / Edit” UI to `AllAssignmentsScreen`, ensure correct `assignment_id` use, verify filtering logic. |
+| **P5** | TeacherAssignmentDetailScreen | Connect APIs for submission rate, average score, and submission count; remove unnecessary sections. |
+| **P6** | TeacherAssignmentResultsScreen | Connect statistics (submission count, average grade), clean UI, ensure correct navigation to student detail. |
+| **P7** | TeacherStudentAssignmentDetailScreen | Implement per-student report (base + tail questions, correctness, average grade). |
+| **P8** | EditAssignmentScreen | Connect assignment statistics API, enable publish time configuration, redirect to dashboard after deletion. |
+| **P9** | AllStudentsScreen | Remove progress/average score columns, add class-level filtering dropdown, align message button layout. |
+| **P10–P12** | TeacherClassesScreen → TeacherStudentsScreen | Simplify navigation, unify design, display only student and assignment counts, retain performance analytics button. |
+| **P13** | Performance Analytics (New) | Show class-level average per assignment over time; for students, show “class average vs my score” and score trend chart. |
+| **P14** | CreateAssignmentScreen | Add publish time option, fix text color (consistent with LoginScreen), show “Generating questions…” indicator, retry logic for API. |
+| **P15** | Student Continue Tab | Ensure `recentanswer` API works and resumes from the next unanswered base question. |
+| **P16** | ReportScreen | Verify APIs for accuracy/progress/total problems; progress = solved_base / total_base. |
+| **P17** | AssignmentDetailedResultsScreen | Implement detailed results with base and tail questions, answer correctness, explanation, and grouped toggle UI (1 / 1-1 / 1-2). |
+
+### ⚙️ Backend
+
+- Add new **student report API** → `/personal-assignments/{id}/results/` (for P7)  
+- Enhance assignment statistics API (for P5, P8, P16, P17)  
+- Verify and improve class-level filtering (P4, P11)  
+- Continue confidence model experiments and retraining (P18–P19)  
+
+---
+
+## 4️⃣ Heuristic Evaluation (HE) Scope
+
+| View | Included | Excluded |
+|------|-----------|-----------|
+| **Student View** | Personal assignment results screen, tail question interactions | Achievement report, tail quality improvement |
+| **Teacher View** | Assignment creation → results flow, basic dashboard statistics | Performance analytics, full report features |
+
+🎯 **Focus of HE Testing:**  
+Emphasize real-user experience — check for **ID confusion, error flows, loading delays, and missing feedback**.
+
+---
+
+## 5️⃣ Iteration 4 Demo & Deliverables
+
+### 🎥 Demo Flow
+- **Teacher:** Upload PDF → Generate quiz → Set publish time → View results  
+- **Student:** Solve quiz → Answer tail questions → View result report  
+
+### 🗂️ Documentation
+- Update **Requirements & Failure Cases**  
+- Complete **Test Plan** with coverage details  
+- Update **Design Docs** (architecture & API revisions)  
+- Log and archive **Meeting Notes (this document included)**  
+
+---
+
+## 6️⃣ Next Action Items
+
+| Role | Task | Deadline |
+|------|------|-----------|
+| **Frontend (FE)** | Implement and connect APIs for P3–P17 | **Nov 10** |
+| **Backend (BE)** | Extend report/statistics APIs and experiment with confidence thresholds | **Nov 10** |
+| **ML** | Prepare retraining for Confidence model, refine tail question prompts | **Nov 12** |
+| **PM** | Finalize HE scenarios and assign test participants | **Nov 14** |
+
+---
+
+**🧭 Next Meeting:** *Iteration 4 Mid Review — Scheduled for 2025.11.10*
+
+</details>
+
+---
+
+<details>
 <summary> Date: 2025-11-1 [Iteration 3 Final meeting] </summary>
 
 ## Meeting Goal
