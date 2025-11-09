@@ -28,6 +28,7 @@
 | 2.1    | 2025-10-30 | Minor revisions |
 | 2.2    | 2025-11-01 | Revised project abstract & Non-functional requirements |
 | 2.3    | 2025-11-02 | Added failure cases & Updated Wireframe |
+| 3.0    | 2025-11-09 | Expanded detailed requirements, KPIs, and compliance criteria |
 ---
 
 ## 2. Project Abstract
@@ -181,11 +182,111 @@ And I have a PDF file prepared for class,
 
 ---
 
+### Additional Functional Detail
+
+**Information Architecture**
+
+| Domain Area | Entities & Key Attributes | Primary Actions | Success Metrics |
+|-------------|---------------------------|-----------------|-----------------|
+| Accounts | `User(id, role, email, displayName, locale, consentVersion)` | Sign up, log in/out, password reset, consent renewal | < 1% auth failures due to platform error |
+| Classes | `Class(id, teacherId, subjectId, name, schedule, maxCapacity, visibility)` | Create, update, archive, invite/kick students, export roster | 100% invitations delivered within 5 minutes |
+| Assignments | `Assignment(id, classId, title, dueAt, rubricId, materialId)` | Create, duplicate, publish, close, archive | < 2% assignments missing AI question set |
+| Personal Assignments | `PersonalAssignment(id, assignmentId, studentId, status, tailDepth)` | Fetch next question, submit answer, request hint, resume session | ≥ 95% resume success after interruption |
+| Messaging | `Message(id, senderId, recipientScope, channel, status)` | Broadcast, direct message, queue, deliver, mark as read | Delivery confirmation within 10 seconds |
+
+**Teacher Journeys**
+- Prepare lesson → upload PDF → receive AI summary within 90 seconds → adjust baseline questions → attach rubric & publish assignment.
+- Monitor progress → dashboard heatmap by curriculum tag → identify at-risk learners (accuracy < 70% & certainty < 0.4) → drill into transcript + waveform for each response.
+- Intervene → send individualized feedback referencing timestamps → auto-attach recommended remedial materials from `Subject` catalog.
+
+**Student Journeys**
+- Onboarding → accept invitation or join with class code → verify guardian consent if age < 14 → run microphone diagnostics.
+- Quiz flow → pre-flight checklist (network, mic) → record → STT & AI verdict with confidence bands → tail questions continue until mastery threshold reached.
+- Review → dashboard shows streaks, revision queue, exportable self-reflection log, and AI tips.
+
+**Administrative Journeys**
+- Support agent can initiate read-only session shadowing with explicit audit entry.
+- System nudges inactive students (no submission for 7 days) via push/email using templated messaging.
+
+**Adaptive Feedback Buckets**
+- We classify every verbal response along two axes—semantic correctness and confidence score—to produce four rule-based feedback buckets (`A`: correct/high confidence, `B`: correct/low confidence, `C`: incorrect/high confidence, `D`: incorrect/low confidence). This structure operationalizes Hasan et al. (2020) Affective Tutoring System (ATS) by combining knowledge state with affective cues, and Pelánek & Jarušek’s recommendation to incorporate paralinguistic signals (pauses, prosody) alongside semantic meaning.
+- Confidence is inferred by an XGBoost regression model trained on acoustic (pause ratios, f0 slopes, silence %) and semantic coherence features (adjacent sentence similarity, topic drift) extracted during feature processing. Semantic correctness is judged by an LLM “planner” prompted to return a minimal JSON verdict while tolerating STT noise and paraphrases.
+- The four buckets enable differentiated scaffolding consistent with Abar et al. (2025): `A` routes to enrichment prompts, `B` reinforces concepts to build self-efficacy, `C` targets misconception repair, and `D` re-teaches foundational ideas. Each bucket maps to tailored follow-up strategies, difficulty levels, and tone so learners receive feedback that matches their zone of proximal development.
+
+**Data Lifecycle**
+- Raw audio encrypted at rest (AES-256) retained 90 days (configurable), metadata retained per compliance policy.
+- AI prompts/responses stored with assignment/question references for traceability and model evaluation.
+
+---
+
+### Extended Acceptance Criteria
+
+- **Scenario: Teacher edits AI-generated question before publish**
+  - **Given** an AI-generated question set exists,
+  - **when** the teacher modifies question text, answer, or difficulty,
+  - **then** version history captures the edit, AI baseline remains accessible, and students only see the latest approved version.
+
+- **Scenario: Student recovers from upload failure**
+  - **Given** an audio upload fails due to connectivity,
+  - **when** the device regains connection within 2 minutes,
+  - **then** upload resumes automatically without losing recorded audio and the student receives success confirmation.
+
+- **Scenario: Guardian requests monthly participation report**
+  - **Given** the guardian has verified access,
+  - **when** they request a report,
+  - **then** the system generates a PDF summarizing attendance, quiz attempts, accuracy trend, and AI recommendations.
+
+- **Scenario: Accessibility compliance**
+  - **Given** accessibility mode is enabled,
+  - **when** the student navigates any view,
+  - **then** all controls expose TalkBack/VoiceOver labels, respect high-contrast palettes, and maintain minimum 48dp touch targets.
+
+- **Scenario: Teacher bulk imports roster**
+  - **Given** a CSV roster follows the template,
+  - **when** it is uploaded,
+  - **then** valid rows create invitations, invalid rows produce inline errors with suggested fixes, and duplicates are ignored with notice.
+
+- **Scenario: Class analytics export**
+  - **Given** a teacher filters dashboard data,
+  - **when** they export analytics,
+  - **then** a CSV including curriculum codes, accuracy, certainty, completion rate, and timestamps is generated within 60 seconds.
+
+- **Scenario: AI follow-up question moderation**
+  - **Given** content moderation flags a follow-up question,
+  - **when** the teacher reviews it,
+  - **then** they can approve, edit, or reject; rejected content is removed from queue and logged for AI policy review.
+
+- **Scenario: Adaptive bucket routing produces tailored follow-up**
+  - **Given** a student submits a voice answer,
+  - **when** the system evaluates semantic correctness via the planner and confidence via the multimodal model,
+  - **then** it assigns one of four buckets (A–D) and delivers the corresponding follow-up strategy (enrichment, reinforcement, misconception repair, or scaffolding) with a question generated specifically for that bucket.
+
+---
+
 ## 6. Non-Functional Requirements
 - **Latency**: AI feedback (quiz or evaluation) in < 15 seconds.  
 - **Reliability**: Ensure submission integrity (voice files, STT transcription, evaluation logs).  
 - **Usability**: Simple onboarding for both students and teachers. 
 - **Scalability**: Supports multiple concurrent quiz sessions 
+
+**Additional Quality Attributes**
+
+- **Availability**: 99.5% monthly uptime for core services (auth, assignments, quiz pipeline); planned maintenance windows announced ≥ 48 hours in advance.
+- **Security**: JWT with automatic rotation every 24 hours, OAuth2-ready; enforce TLS 1.2+ in transit, AES-256 at rest, role-based access control (RBAC) with least privilege, and guardian consent tracking for minors.
+- **Privacy & Compliance**: GDPR/Korean PIPA aligned data handling; configurable data retention, data subject access & deletion workflows within 14 days; COPPA checklist for under-13 users.
+- **Observability**: Structured logging (JSON), distributed tracing for AI pipeline, log retention 180 days, real-time alerting on P95 latency, error spikes, and STT confidence anomalies.
+- **Accessibility**: WCAG 2.1 Level AA compliance for color contrast, focus order, captions for instructional videos, and keyboard navigation parity.
+- **Internationalization**: Locale-aware formatting (date, currency), bilingual content (KR/EN), ability to extend to additional languages through resource bundle configuration.
+- **Device Support**: Optimized for Android tablets/phones API level 26+, degrade gracefully on low-end hardware (≤ 2GB RAM) with fallback animations and offline caching.
+- **Scalability**: Horizontal scaling of AI inference workers, asynchronous job queue for heavy PDF parsing, target 10k concurrent quiz sessions with auto-scaling thresholds defined.
+- **Resilience**: Automatic retry with exponential backoff for network/AWS S3 failures, circuit breaker around external AI APIs, manual failover runbook tested quarterly.
+- **Maintainability**: API versioning strategy (`/v1`, `/v2`), deprecation policy of ≥ 2 release cycles, schema migration checklist, and inline API docs generated via OpenAPI.
+
+**Operational Metrics**
+- P75 dashboard load time < 3 seconds with 200 assignments, 500 students.
+- STT transcription accuracy ≥ 92% for supported languages; manual QA sampling weekly.
+- AI scoring agreement with human rubric ≥ 85%; discrepancies auto-routed for review.
+- Error budget: ≤ 1% failed quiz submissions per month, tracked in incident retrospectives.
 
 ---
 
@@ -232,4 +333,22 @@ And I have a PDF file prepared for class,
   - **Dashboard**: Main hub showing quizzes, progress, and quick navigation.
   - **Quiz Details & Start**: View quiz info and begin solving.
   - **Recording & Results**: Answers are recorded and results shown with basic analytics.
-  - **Reports & Profile**: Students can track performance trends and edit personal settings.
+  - **Reports & Profile**: Students can track performance trends and edit personal settings.  
+
+---
+
+## 8. Data Governance & Ethics
+- **Consent Management**: Capture explicit guardian consent for minors; persist consent version, timestamp, and policy reference; re-consent triggered after substantive policy updates.
+- **Data Minimization**: Collect only essential PII (name, email, role); redact STT transcripts before downstream analytics to remove sensitive phrases; anonymize aggregated reports.
+- **Bias Monitoring**: Quarterly review of AI scoring across demographic cohorts; maintain fairness dashboard (gender, grade level, language proficiency); flag deviations greater than ±5%.
+- **Audit Trail**: Immutable logs for role changes, assignment edits, AI override actions, and data exports; provide downloadable audit bundle for compliance reviews.
+- **Incident Response**: 24-hour notification SLA for data incidents; conduct semiannual tabletop exercises; maintain breach communication templates and root-cause playbooks.
+
+## 9. Release & QA Checklist
+- **Definition of Ready**: User story includes acceptance criteria, negative paths, analytics requirements, mock data, and performance targets.
+- **Definition of Done**: Code merged with unit/integration tests, QA sign-off, accessibility verification, documentation updates, feature flags configured, and rollback plan rehearsed.
+- **Performance Testing**: Load test AI pipeline with 500 concurrent uploads; ensure queue wait time < 5 seconds; publish Grafana snapshot per release.
+- **Security Testing**: Static analysis per commit, dependency scanning weekly, penetration test each major release, OWASP ASVS Level 2 checklist updated quarterly.
+- **User Acceptance Testing**: Pilot cohort (≥ 5 teachers, ≥ 20 students) executes scripted scenarios; collect SUS survey (target ≥ 80) and usability findings backlog.
+- **Rollout Strategy**: Feature flags for AI tail-depth and dashboard analytics; staged rollout (10% → 50% → 100%); documented rollback steps including data migration reversal.
+- **Documentation**: Release notes, API changelog, teacher/student quick-start guides, support FAQ updates synchronized with deployment; knowledge base articles localized (KR/EN).
