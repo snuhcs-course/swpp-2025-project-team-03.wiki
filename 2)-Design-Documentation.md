@@ -35,6 +35,7 @@
 | 2.4     | 2025-10-30 | Update architecture diagram |
 | 2.5     | 2025=11-01 | Update Iter3 final ERD & API specification(ver.2) |
 | 2.6     | 2025-11-02 | Update Testing Plan & Results |
+| 2.7     | 2025-11-09 | Added detailed architecture, data flow, and DevOps specifications |
 
 ---
 
@@ -44,6 +45,52 @@
 - **Backend**: Django + MySQL  
 - **AI API**: ChatGPT API & Google Cloud STT API
 - **Pattern**: Client–Server with API integration  
+
+#### Runtime Components
+
+| Layer | Component | Responsibility | Tech Stack | Observability |
+|-------|-----------|----------------|------------|---------------|
+| Presentation | Android App (Jetpack Compose) | Render dashboards, offline caching, microphone capture, local analytics | Kotlin, Compose, Hilt, Room | Firebase Crashlytics, Timber structured logs |
+| API Gateway | Nginx + Gunicorn | TLS termination, rate limiting, static asset caching | Nginx, Gunicorn | Prometheus exporter, request tracing headers |
+| Application | Django services (`accounts`, `courses`, `assignments`, `questions`, `reports`, `submissions`, `feedbacks`) | Role-based access, orchestration of AI pipelines, PDF parsing, quiz lifecycle | Python 3.12, Django REST Framework, Celery | Sentry, OpenTelemetry traces, health-check endpoints |
+| Data | MySQL (RDS) + Redis | Persist transactional data, cache hot datasets (subjects, curriculum codes, dashboard aggregations) | MySQL 8, Redis 7 | AWS CloudWatch metrics, slow query log alerts |
+| AI Worker | Celery workers + GPU/TPU endpoints | STT processing, prompt generation, evaluation scoring, tail-question chaining | Celery, FastAPI microservice for inference, OpenAI GPT-4 Turbo, Google Cloud STT | Custom metrics (latency, confidence), model drift monitoring |
+| Storage | AWS S3 | Store PDFs, audio artifacts, generated reports | S3 Intelligent-Tiering | Object access logs, lifecycle policies |
+
+#### Deployment Topology
+- **Environments**: `dev` (feature flags, mocked external services), `staging` (full integration, nightly data refresh), `production` (multi-AZ, blue/green deployments).
+- **Network Segmentation**: Private subnets for application and database tiers; public subnet only exposes load balancer; VPC peering with AI microservice.
+- **Secrets Management**: AWS Secrets Manager with automatic rotation; short-lived IAM roles for worker nodes; no secrets checked into repo.
+- **CI/CD**: GitHub Actions → automated tests → Docker build → security scanning → staging deploy → manual approval → production rollout with canary 10% traffic shift.
+
+#### Data Flow Overview
+1. Teacher uploads PDF → file stored temporarily in S3 pre-signed location → background job extracts text, chunks semantic sections, and generates AI summary/questions.
+2. Students launch quiz → mobile app fetches assignment metadata and preloads question queue from `/personal_assignments/next`.
+3. Student records response → audio chunk encrypted and uploaded → STT job transcribes (Google Cloud) → Django processes transcript, prompts GPT for evaluation and tail question.
+4. Results stored in `submissions` with correctness, certainty, timestamps → push notifications issued via Firebase.
+5. Teacher dashboards aggregate progress using materialized views refreshed by Celery beat tasks every 15 minutes.
+
+#### Adaptive Feedback Pipeline
+1. **Feature Extraction (`extract_all_features`)**: Runs Google STT, prosodic analysis (`extract_acoustic_features`), and semantic coherence metrics (`extract_features_from_script`). Acoustic cues (pause ratios, f0 slope, silence %) and semantic embeddings feed downstream models, embodying Hasan et al.’s affect perception requirements.
+2. **Confidence Inference (`run_inference`)**: XGBoost regression produces a continuous certainty score (1–8) and letter grade from the multimodal feature vector, following Pelánek & Jarušek’s guidance to combine behavioral and linguistic signals.
+3. **Semantic Planner (`planner_node`)**: A temperature-0 GPT-4o-mini call with minimal JSON prompt returns `{"is_correct": true|false}` based solely on meaning equivalence between model answer and transcript, tolerant of ASR artifacts.
+4. **Rule-based Routing (`decide_bucket_confidence`)**: Correctness × confidence yields buckets A–D with configurable high/low threshold (default 3.45). This enforces the four-quadrant scaffold aligned with Abar et al.’s ZPD scaffolding findings.
+5. **Strategy Selection (`decide_plan`)**: Adjusts follow-up frequency by bucket and `recalled_time`; high-performing learners can graduate to correctness-only responses after repeat success.
+6. **Tail Question Actor (`actor_node`)**: Bucket-specific strategy strings plus few-shot exemplars guide GPT to emit concise Korean JSON payloads (topic, question, model answer, explanation, difficulty). Sanitizers enforce JSON validity and strip LaTeX/backslash artifacts for real-time use.
+7. **State Graph Orchestration (`langgraph.StateGraph`)**: Planner → derive → actor/only_correct nodes compiled once and invoked via `generate_tail_question()`, enabling deterministic flows and granular unit tests.
+
+| Bucket | Planner Verdict | Confidence Range | Strategy Focus | Actor Difficulty |
+|--------|-----------------|------------------|----------------|------------------|
+| A | Correct | ≥ high_thr | Enrichment / cross-concept transfer | hard |
+| B | Correct | < high_thr | Reinforcement & confidence building | medium |
+| C | Incorrect | ≥ high_thr | Misconception diagnosis & correction | medium |
+| D | Incorrect | < high_thr | Foundational scaffolding & guided recall | easy |
+
+#### External Integrations
+- **OpenAI**: GPT-4 Turbo for quiz generation, scoring rubric alignment, and tail question creation; usage throttled via per-teacher quotas.
+- **Google Cloud STT**: Enhanced phone model with domain-specific phrase hints to improve accuracy for science/maths terminology.
+- **Firebase Cloud Messaging**: Real-time notifications for assignment publish, feedback delivered, report ready.
+- **SendGrid**: Transactional emails (invitations, password reset, guardian reports) with localized templates.
 
 <img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/refs/heads/main/docs/images/architecture_diagram_iter3.png" width="800">
 
@@ -57,6 +104,31 @@
 - **Database**
 ![ERD_prototype](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/ERD_iter3_final.png)
 The following diagram illustrates an Entity Relationship Diagram (ERD) outlining the Django models for our tutoring and AI quiz service. Each entity corresponds to a key feature in the platform, and the relationships define how classes, assignments, and personalized learning are connected. Accounts are distinguished by role (student or teacher), and students register for classes through enrollments. Each class contains a foreign key to the subject. And assignments are created under these classes with structured deadlines and question sets. Materials such as PDFs can be attached to assignments for learning support. Students receive personalized assignments that track progress and completion, while individual questions include explanations, and model answers. Answers are stored with correctness and grading information, enabling both automatic evaluation and tail questions. Overall, schema enhances personalized learning by supporting classroom management, customized tasks, AI-based scoring, and continuous feedback.
+
+#### Data Dictionary Highlights
+
+| Table | Purpose | Key Columns | Notes |
+|-------|---------|-------------|-------|
+| `accounts_user` | Stores teacher & student identities | `id`, `email`, `role`, `display_name`, `locale`, `is_active` | Email unique; soft-delete tracked via `is_active` |
+| `courses_courseclass` | Represents a class/cohort | `id`, `teacher_id`, `subject_id`, `name`, `start_date`, `end_date`, `max_capacity` | Derived column `student_count` maintained via trigger |
+| `assignments_assignment` | Assignment metadata | `id`, `course_class_id`, `title`, `due_at`, `grade`, `rubric_id`, `status` | `status` enum: `DRAFT`, `PUBLISHED`, `CLOSED`, `ARCHIVED` |
+| `questions_question` | Canonical question bank entry | `id`, `assignment_id`, `content`, `answer`, `difficulty`, `curriculum_code` | Supports multilingual content using translation table |
+| `personal_assignments_personalassignment` | Assignment per student | `id`, `assignment_id`, `student_id`, `status`, `progress`, `accuracy`, `tail_depth` | Index on (`assignment_id`, `student_id`) for quick lookup |
+| `submissions_submission` | Individual answer attempt | `id`, `personal_assignment_id`, `question_id`, `audio_url`, `transcript`, `is_correct`, `certainty_score`, `latency_ms` | Stores AI verdict + timestamps for analytics |
+| `reports_progressreport` | Aggregated performance view | `id`, `class_id`, `student_id`, `overall_accuracy`, `achievement_statistics` (JSON) | Denormalized JSON for rapid dashboard rendering |
+| `feedbacks_message` | Teacher ↔ student communications | `id`, `teacher_id`, `class_id`, `student_id`, `content`, `channel`, `delivered_at` | Channel enum: `IN_APP`, `EMAIL`, `PUSH` |
+
+#### Derived Views & Materializations
+- `vw_teacher_dashboard` aggregates assignments, submissions, accuracy per curriculum code; refreshed every 15 minutes.
+- `vw_student_progress` surfaces streaks, completion rate, and recent tail questions; used by mobile dashboard.
+- `vw_ai_usage_metrics` (JSON_EXTRACT) compiles prompt/response tokens, latency, and cost for audit & optimization.
+
+#### Domain Events
+- `AssignmentPublished`: triggers personal assignment creation, push notifications, and AI job scheduling.
+- `SubmissionEvaluated`: records AI verdict, updates personal assignment status, emits analytics event to Kafka topic `analytics.submissions`.
+- `StudentRemoved`: revokes class access, cancels pending assignments, notifies teacher & guardian.
+- `ReportGenerated`: stores PDF location, queues email dispatch, logs compliance event.
+- `FeedbackBucketAssigned`: captures correctness/confidence pair, chosen bucket, and LLM latency for observability dashboards.
 
 ---
 
@@ -76,6 +148,27 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
  "error": string | null
 }
 ```
+
+#### API Design Principles
+- **Versioning**: Current base path `/api/v1/`; breaking changes require new version with sunset policy announced ≥ 2 iterations ahead.
+- **Idempotency**: Mutating endpoints accept `Idempotency-Key` header; server stores recent keys for 24 hours to prevent duplicate submissions.
+- **Validation**: Request serializers enforce field-level validation; error payload uses `VALIDATION_ERROR` code with per-field messages.
+- **Pagination**: Collection endpoints default to cursor-based pagination (`?cursor=`) to maintain stable ordering for large datasets.
+- **Rate Limiting**: Default 120 requests/min per user; bursts handled via Redis sliding window counter; 429 responses include retry headers.
+- **Caching**: GET endpoints with static content (subjects, curriculum) leverage Redis caching with 1-hour TTL and ETag support.
+
+#### Background Job Orchestration
+- **Celery Queues**: `default` (fast API tasks), `ai_generation` (long-running GPT question generation), `reporting` (PDF exports), `notifications` (FCM/Email dispatch).
+- **Scheduling**: Celery Beat triggers nightly report rollups, stale assignment cleanup, and AI accuracy drift checks.
+- **Failure Handling**: Tasks retry up to 3 times with exponential backoff; failure escalated to Slack Ops channel with contextual payload (teacher id, assignment id).
+- **Observability**: Flower dashboard exposed internally for worker health; metrics exported to Prometheus (queue length, success rate, P95 latency).
+
+#### Tail Question Service (Code Modules)
+- `submissions/utils/feature_extractor/*`: Audio ↔ text pipeline and semantic feature computation.
+- `submissions/utils/inference.py`: XGBoost wrapper returning continuous confidence grade and letter bucket.
+- `submissions/utils/tail_question_generator/generate_questions_routed.py`: Planner/actor LangGraph with bucket routing, reusable via `generate_tail_question()`.
+- `submissions/views.py::AnswerSubmitView`: End-to-end orchestration—stores audio, extracts features, invokes inference, generates tail questions, and persists results with plan (`ASK` vs `ONLY_CORRECT`).
+- Unit tests under `submissions/tests/test_answer_submit_view.py` and `test_feature_extractor.py` cover pipeline permutations, mocking LLM/stt when needed.
 
 ---
 
@@ -1183,6 +1276,24 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 
 ---
 
+### 3.2 Frontend Architecture & State Management
+- **Layering**: MVVM with `ViewModel` mediating between UI Composables and repository layer. Repository abstracts Retrofit services, Room cache, and offline-first sync orchestration.
+- **Navigation**: `NavHost` with nested graphs for student vs teacher flows; deep links support class invitation acceptance.
+- **State Handling**: `UiState` sealed classes capture loading/error/success; Compose `rememberSaveable` preserves quiz progress through configuration changes.
+- **Offline Strategy**: Room database caches assignments, quizzes, and pending submissions. Pending audio uploads persisted in `UploadQueue` table with exponential backoff worker.
+- **Dependency Injection**: Hilt modules for API clients, repositories, use-cases. Testing leverages `@TestInstallIn` to swap fake implementations.
+- **Analytics Hooks**: Events dispatched via shared `AnalyticsManager` (Firebase + Amplitude) with structured payloads (screen, action, metadata).
+
+### 3.3 DevOps, Observability & Governance
+- **Infrastructure as Code**: Terraform modules provision VPC, RDS, Elasticache, ECS services; consistent tagging for cost allocation.
+- **Monitoring Stack**: Prometheus + Grafana dashboards (API latency, Celery queue depth, STT success rate). Alertmanager routes P1 incidents to on-call rotation (PagerDuty).
+- **Logging**: Structured JSON logs forwarded to ELK stack; sensitive fields (email, transcripts) masked; correlation IDs propagate from client to backend.
+- **Security Controls**: AWS WAF for OWASP Top 10 protection, CloudTrail for audit, IAM least privilege policies, S3 bucket policies enforcing encryption.
+- **Backup & Recovery**: Automated MySQL snapshots every 6 hours, point-in-time recovery enabled; S3 cross-region replication for critical artifacts; quarterly disaster recovery drills.
+- **Compliance**: Data Processing Agreement templates ready for B2B customers; records of processing documented; DPIA maintained for AI features.
+
+---
+
 ## 4. Testing Plan (Iteration 3+)
 - We use pre-commit to automatically enforce code quality before each commit.
 ### 4.1 Unit Testing & Integration Testing
@@ -1318,6 +1429,19 @@ TOTAL                                                                     2646  
   - Verified form validation, user input and login flows.
   - Ensured UI state transitions.
 
+### 4.1.3 AI Evaluation Testing
+- **Golden Set**: Curated dataset of 200 annotated responses (science, math, language) with human rubrics; baseline agreement ≥ 85%.
+- **Regression Guardrails**: Each AI prompt/template change triggers automated comparison against the golden set with statistical significance check (McNemar’s test).
+- **Stress Scenarios**: Evaluate STT + scoring pipeline with noisy audio, code-switching, and long pauses; ensure graceful degradation and clear feedback to users.
+- **Explainability Review**: Random sample of AI feedback audited weekly by pedagogy lead; flagged feedback enters retraining backlog.
+
+### 4.1.4 Non-Functional Validation
+- **Load Testing**: k6 scenarios simulate 10k concurrent quiz submissions; KPIs tracked (API latency, queue depth, error rate).
+- **Chaos Testing**: Inject failures (S3 outage, STT timeout) in staging to verify retries, fallbacks, and incident alerts.
+- **Security Validation**: Quarterly vulnerability scans, manual pen test scripts, JWT spoofing attempts, privilege escalation checks.
+- **Accessibility Audit**: AXE automated scan + manual screen reader walkthrough; track issues in accessibility backlog with SLA 2 iterations.
+- **Localization QA**: Snapshot tests for KR/EN strings, date/number formatting, pluralization; fallback to English when translation missing.
+
 ### 4.2 Acceptance Testing
 Selected User Stories
 
@@ -1366,3 +1490,26 @@ Selected User Stories
 - **Frontend**: Jetpack Compose, Retrofit, Room, Hilt  
 - **Backend**: Django
 - **AI**: OpenAI, Google Cloud STT
+
+## 6. Risk Management & Mitigation
+| Risk | Impact | Likelihood | Mitigation Strategy | Owner |
+|------|--------|------------|---------------------|-------|
+| AI scoring drift produces biased feedback | High | Medium | Weekly golden-set evaluation, automated drift alerts, human review queue | AI Lead |
+| STT outage or degraded accuracy | High | Medium | Multi-region STT endpoints, fallback provider (Naver CLOVA), pre-cached prompts for manual transcription | Backend Lead |
+| PDF parsing failure on complex documents | Medium | Medium | Graceful fallback to manual question creation, PDF preprocessing heuristics, validation before publish | Content Team |
+| Mobile app offline submission backlog | Medium | High | Background uploader with conflict resolution, dashboard alert for pending submissions > 24h | Mobile Lead |
+| Data breach of stored audio files | Critical | Low | Encryption at rest, signed URL expiry (5 min), access logging, quarterly security audit | Security Officer |
+| Regulatory change (PIPA/GDPR updates) | Medium | Medium | Legal watchlist, configurable retention policies, fast track for policy updates | Compliance Officer |
+
+## 7. Glossary & References
+- **Tail Question**: Follow-up AI question triggered when accuracy/confidence below threshold.
+- **Certainty Score**: Probability (0-1) returned by evaluation model representing confidence in correctness classification.
+- **Curriculum Code**: Identifier aligned with Korean national curriculum competency mapping (e.g., `9과12-04`).
+- **Guardian Consent**: Verified authorization from legal guardian for minors, stored with versioned policy reference.
+- **Golden Set**: Curated dataset of labeled student responses used to evaluate AI performance.
+
+**References**
+- Korean Ministry of Education Curriculum Standards (2022 revision)
+- OWASP ASVS v4.0.3
+- WCAG 2.1 AA Guidelines
+- ISO/IEC 27001 Control Mapping for Education Technology
