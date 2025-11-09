@@ -223,6 +223,104 @@ And I have a PDF file prepared for class,
 - `/reports/progress/` currently returns a placeholder response even though the client passes `teacherId`, `classId`, and `period` query params. Marked as beta until analytics pipeline ships.
 - Action item: align Retrofit definitions with Django endpoints prior to launch (either add endpoints or remove unused calls).
 
+### Backend API Surface
+All REST endpoints are served under `/api/` and return `{ "success": bool, "data": …, "message": str | null, "error": str | null }`.
+
+**Core**
+
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `/core/health/` | Health check endpoint |
+| GET | `/core/error/` | Intentionally raises an error (debug/testing) |
+| GET | `/core/logs/tail` | Return the last `n` lines of `nohup.out` (`n` query param required) |
+
+**Authentication**
+
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | `/auth/signup/` | Create teacher/student account and issue JWT pair |
+| POST | `/auth/login/` | Authenticate and obtain JWT pair |
+| POST | `/auth/logout/` | Client-initiated logout (stateless) |
+
+**Assignments**
+
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `/assignments/` | List assignments (`teacherId`, `classId`, `status` filters) |
+| POST | `/assignments/create/` | Create assignment and return S3 presigned upload URL |
+| GET | `/assignments/{id}/` | Retrieve assignment detail (materials included) |
+| PUT | `/assignments/{id}/` | Update assignment metadata |
+| DELETE | `/assignments/{id}/` | Delete assignment |
+| POST | `/assignments/{id}/submit/` | Placeholder endpoint for manual submission workflow |
+| GET | `/assignments/{id}/questions/` | List generated/base questions |
+| GET | `/assignments/{id}/results/` | Completion summary for personal assignments |
+| GET | `/assignments/{assignment_id}/s3-check/` | Validate uploaded PDF in S3 |
+| GET | `/assignments/teacher-dashboard-stats/` | Aggregate counts for teacher dashboard |
+
+**Questions**
+
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | `/questions/create/` | Generate base questions/summary from uploaded material |
+
+**Courses – Students**
+
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `/courses/students/` | List students (filter by `teacherId`/`classId`) |
+| GET | `/courses/students/{id}/` | Student profile with enrolments |
+| PUT | `/courses/students/{id}/` | Update student fields |
+| DELETE | `/courses/students/{id}/` | Delete student (requires reason body) |
+| GET | `/courses/students/{id}/statistics/` | Assignment progress counts |
+
+**Courses – Classes**
+
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `/courses/classes/` | List classes (optional `teacherId`) |
+| POST | `/courses/classes/` | Create class |
+| GET | `/courses/classes/{id}/` | Class detail |
+| PUT | `/courses/classes/{id}/` | Update class metadata |
+| DELETE | `/courses/classes/{id}/` | Delete class |
+| GET | `/courses/classes/{id}/students/` | List enrolled students |
+| PUT | `/courses/classes/{id}/students/` | Enrol student via id/name/email |
+| GET | `/courses/classes/{classId}/students-statistics/` | Per-student completion stats |
+| GET | `/courses/classes/{id}/completion-rate/` | Overall completion rate |
+
+**Personal Assignments & Submissions**
+
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `/personal_assignments/` | List personal assignments (`student_id` or `assignment_id` required) |
+| GET | `/personal_assignments/{id}/questions/` | Base + tail questions for personal assignment |
+| GET | `/personal_assignments/{id}/statistics/` | Aggregated stats |
+| POST | `/personal_assignments/{id}/complete/` | Mark as submitted |
+| POST | `/personal_assignments/answer/` | Upload WAV answer (multipart) |
+| GET | `/personal_assignments/answer/` | Fetch next question (`personal_assignment_id` query) |
+| GET | `/personal_assignments/{id}/correctness/` | List answered questions with correctness |
+| GET | `/personal_assignments/recentanswer/` | Most recent in-progress assignment for student |
+
+**Feedbacks & Messaging**
+
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | `/feedbacks/messages/send/` | Teacher sends message |
+| GET | `/feedbacks/messages/` | Messages for current user (`userId`, `limit`) |
+| GET | `/feedbacks/messages/{classId}/` | Class message history |
+| GET | `/feedbacks/dashboard/stats/` | Teacher dashboard stats |
+| GET | `/feedbacks/dashboard/recent-activities/` | Latest activity feed |
+| POST | `/feedbacks/analysis/student/` | Placeholder analytics endpoint |
+| POST | `/feedbacks/analysis/class/` | Placeholder analytics endpoint |
+| POST | `/feedbacks/analysis/subject/` | Placeholder analytics endpoint |
+| GET | `/feedbacks/reports/progress/` | Placeholder progress report (`teacherId`, `classId`, `period`) |
+
+**Reports & Catalog**
+
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `/reports/{class_id}/{student_id}/` | Curriculum analysis report generated on demand |
+| GET | `/catalog/subjects/` | List available subjects |
+
 ---
 
 ### Extended Acceptance Criteria
