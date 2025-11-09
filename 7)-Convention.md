@@ -1,5 +1,3 @@
-# [Conventions]
-
 ### Branch Name Convention
 ex) feat/user-auth-error
 |Type|feature|
