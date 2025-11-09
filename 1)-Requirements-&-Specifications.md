@@ -191,7 +191,7 @@ And I have a PDF file prepared for class,
 | Accounts | `User(id, role, email, displayName, locale, consentVersion)` | Sign up, log in/out, password reset, consent renewal | < 1% auth failures due to platform error |
 | Classes | `Class(id, teacherId, subjectId, name, schedule, maxCapacity, visibility)` | Create, update, archive, invite/kick students, export roster | 100% invitations delivered within 5 minutes |
 | Assignments | `Assignment(id, classId, title, dueAt, rubricId, materialId)` | Create, duplicate, publish, close, archive | < 2% assignments missing AI question set |
-| Personal Assignments | `PersonalAssignment(id, assignmentId, studentId, status, tailDepth)` | Fetch next question, submit answer, request hint, resume session | ≥ 95% resume success after interruption |
+| Personal Assignments | `PersonalAssignment(id, assignmentId, studentId, status, solvedNum, startedAt, submittedAt)` | Fetch next question, submit answer, resume session | ≥ 95% resume success after interruption |
 | Messaging | `Message(id, senderId, recipientScope, channel, status)` | Broadcast, direct message, queue, deliver, mark as read | Delivery confirmation within 10 seconds |
 
 **Teacher Journeys**
@@ -271,22 +271,23 @@ And I have a PDF file prepared for class,
 
 **Additional Quality Attributes**
 
-- **Availability**: 99.5% monthly uptime for core services (auth, assignments, quiz pipeline); planned maintenance windows announced ≥ 48 hours in advance.
-- **Security**: JWT with automatic rotation every 24 hours, OAuth2-ready; enforce TLS 1.2+ in transit, AES-256 at rest, role-based access control (RBAC) with least privilege, and guardian consent tracking for minors.
-- **Privacy & Compliance**: GDPR/Korean PIPA aligned data handling; configurable data retention, data subject access & deletion workflows within 14 days; COPPA checklist for under-13 users.
-- **Observability**: Structured logging (JSON), distributed tracing for AI pipeline, log retention 180 days, real-time alerting on P95 latency, error spikes, and STT confidence anomalies.
-- **Accessibility**: WCAG 2.1 Level AA compliance for color contrast, focus order, captions for instructional videos, and keyboard navigation parity.
-- **Internationalization**: Locale-aware formatting (date, currency), bilingual content (KR/EN), ability to extend to additional languages through resource bundle configuration.
-- **Device Support**: Optimized for Android tablets/phones API level 26+, degrade gracefully on low-end hardware (≤ 2GB RAM) with fallback animations and offline caching.
-- **Scalability**: Horizontal scaling of AI inference workers, asynchronous job queue for heavy PDF parsing, target 10k concurrent quiz sessions with auto-scaling thresholds defined.
-- **Resilience**: Automatic retry with exponential backoff for network/AWS S3 failures, circuit breaker around external AI APIs, manual failover runbook tested quarterly.
-- **Maintainability**: API versioning strategy (`/v1`, `/v2`), deprecation policy of ≥ 2 release cycles, schema migration checklist, and inline API docs generated via OpenAPI.
+- **Availability**: Single-node deployment (Gunicorn + PostgreSQL); uptime tracked manually, with planned migration to monitored hosting.
+- **Security**: JWT authentication (30-minute access tokens, 1-day refresh); secrets loaded from `.env`; HTTPS termination handled by Nginx.
+- **Privacy & Compliance**: Voice and transcript data stored in PostgreSQL/S3; retention window configurable via admin scripts; guardian consent tracked in user profile.
+- **Observability**: Django structured logging to stdout; log aggregation/alerting TBD (currently manual tail and Sentry backlog item).
+- **Accessibility**: UI follows Material accessibility guidelines; backend returns localized error messages (KR) where applicable.
+- **Internationalization**: Current locale support KR/en-US; additional locales planned through resource bundles.
+- **Device Support**: Android API 26+ (phones/tablets); handles intermittent connectivity with local caching of assignments.
+- **Scalability**: Vertical scaling (larger VM) and request batching; asynchronous job queue is a roadmap item.
+- **Resilience**: S3 interactions wrapped in try/except with user-facing fallbacks; no circuit breaker yet.
+- **Maintainability**: Django ORM migrations; OpenAPI (drf-yasg) generated docs; API versioning policy to be formalized before next major release.
+- **Data Store**: PostgreSQL 15 for transactional data; AWS S3 for PDFs/audio; Redis not yet in use.
 
 **Operational Metrics**
-- P75 dashboard load time < 3 seconds with 200 assignments, 500 students.
-- STT transcription accuracy ≥ 92% for supported languages; manual QA sampling weekly.
-- AI scoring agreement with human rubric ≥ 85%; discrepancies auto-routed for review.
-- Error budget: ≤ 1% failed quiz submissions per month, tracked in incident retrospectives.
+- Track request latency and error rates via Django logs (exported weekly).
+- STT transcription quality reviewed on sampled submissions; manual regrading for disputes.
+- Tail-question latency monitored per request to keep total answer submission under 15 seconds.
+- Incident log maintained in project wiki (includes root-cause notes and follow-up tasks).
 
 ---
 
