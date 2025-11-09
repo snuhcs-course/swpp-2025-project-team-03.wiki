@@ -9,3 +9,4 @@ Here you can find all documentation related to our system.
 - [Research Documentation](3%29-Research-Documentation)
 - [Meeting Log & Convention](5%29-Meeting-Log-&-Convention)
 - [Dataset-Info](6%29-Dataset-Info)
+- [Convention](7%29-Convention)
