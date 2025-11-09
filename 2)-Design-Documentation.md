@@ -53,22 +53,22 @@
 | Presentation | Android App (Jetpack Compose) | Render dashboards, offline caching, microphone capture, local analytics | Kotlin, Compose, Hilt, Room | Firebase Crashlytics, Timber structured logs |
 | API Gateway | Nginx + Gunicorn | TLS termination, rate limiting, static asset caching | Nginx, Gunicorn | Prometheus exporter, request tracing headers |
 | Application | Django services (`accounts`, `courses`, `assignments`, `questions`, `reports`, `submissions`, `feedbacks`) | Role-based access, orchestration of AI pipelines, PDF parsing, quiz lifecycle | Python 3.12, Django REST Framework, Celery | Sentry, OpenTelemetry traces, health-check endpoints |
-| Data | MySQL (RDS) + Redis | Persist transactional data, cache hot datasets (subjects, curriculum codes, dashboard aggregations) | MySQL 8, Redis 7 | AWS CloudWatch metrics, slow query log alerts |
-| AI Worker | Celery workers + GPU/TPU endpoints | STT processing, prompt generation, evaluation scoring, tail-question chaining | Celery, FastAPI microservice for inference, OpenAI GPT-4 Turbo, Google Cloud STT | Custom metrics (latency, confidence), model drift monitoring |
+| Data | PostgreSQL 15 | Persist transactional data (assignments, enrollments, submissions) with timezone-aware timestamps | PostgreSQL, psycopg3 | pg_stat_statements, slow-query logging |
+| AI Worker | In-process LLM calls (synchronous) | STT processing, prompt generation, evaluation scoring, tail-question generation executed inside request cycle | LangChain, LangGraph, OpenAI GPT-4o-mini, Google Cloud STT | Application logging (Django logger), latency sampling in API logs |
 | Storage | AWS S3 | Store PDFs, audio artifacts, generated reports | S3 Intelligent-Tiering | Object access logs, lifecycle policies |
 
 #### Deployment Topology
-- **Environments**: `dev` (feature flags, mocked external services), `staging` (full integration, nightly data refresh), `production` (multi-AZ, blue/green deployments).
-- **Network Segmentation**: Private subnets for application and database tiers; public subnet only exposes load balancer; VPC peering with AI microservice.
-- **Secrets Management**: AWS Secrets Manager with automatic rotation; short-lived IAM roles for worker nodes; no secrets checked into repo.
-- **CI/CD**: GitHub Actions → automated tests → Docker build → security scanning → staging deploy → manual approval → production rollout with canary 10% traffic shift.
+- **Environments**: Local development (Django runserver) and a single Linux VM deployment; staging/production separation is pending.
+- **Network**: Application and database run in the same private network/VPC; ingress handled directly by Gunicorn behind Nginx.
+- **Secrets Management**: Environment variables via `.env`; migration to a managed secrets store is on the roadmap.
+- **CI/CD**: GitHub Actions for lint/test; deploys triggered manually over SSH/rsync (no automated blue/green yet).
 
 #### Data Flow Overview
 1. Teacher uploads PDF → file stored temporarily in S3 pre-signed location → background job extracts text, chunks semantic sections, and generates AI summary/questions.
 2. Students launch quiz → mobile app fetches assignment metadata and preloads question queue from `/personal_assignments/next`.
 3. Student records response → audio chunk encrypted and uploaded → STT job transcribes (Google Cloud) → Django processes transcript, prompts GPT for evaluation and tail question.
 4. Results stored in `submissions` with correctness, certainty, timestamps → push notifications issued via Firebase.
-5. Teacher dashboards aggregate progress using materialized views refreshed by Celery beat tasks every 15 minutes.
+5. Teacher dashboards query aggregated statistics on demand via Django ORM (no materialized views yet); heavy aggregations are memoized per request.
 
 #### Adaptive Feedback Pipeline
 1. **Feature Extraction (`extract_all_features`)**: Runs Google STT, prosodic analysis (`extract_acoustic_features`), and semantic coherence metrics (`extract_features_from_script`). Acoustic cues (pause ratios, f0 slope, silence %) and semantic embeddings feed downstream models, embodying Hasan et al.’s affect perception requirements.
@@ -87,10 +87,9 @@
 | D | Incorrect | < high_thr | Foundational scaffolding & guided recall | easy |
 
 #### External Integrations
-- **OpenAI**: GPT-4 Turbo for quiz generation, scoring rubric alignment, and tail question creation; usage throttled via per-teacher quotas.
-- **Google Cloud STT**: Enhanced phone model with domain-specific phrase hints to improve accuracy for science/maths terminology.
-- **Firebase Cloud Messaging**: Real-time notifications for assignment publish, feedback delivered, report ready.
-- **SendGrid**: Transactional emails (invitations, password reset, guardian reports) with localized templates.
+- **OpenAI**: GPT-4o-mini/gpt-4o for quiz generation, scoring rubric alignment, and tail question creation; invoked synchronously per answer submission.
+- **Google Cloud STT**: Speech-to-text transcription (16kHz mono) for uploaded WAV files using the `latest_long` model with word confidence.
+- **AWS S3**: Storage for assignment materials and audio artifacts via presigned URL uploads/checks.
 
 <img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/refs/heads/main/docs/images/architecture_diagram_iter3.png" width="800">
 
@@ -110,1172 +109,124 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 | Table | Purpose | Key Columns | Notes |
 |-------|---------|-------------|-------|
 | `accounts_user` | Stores teacher & student identities | `id`, `email`, `role`, `display_name`, `locale`, `is_active` | Email unique; soft-delete tracked via `is_active` |
-| `courses_courseclass` | Represents a class/cohort | `id`, `teacher_id`, `subject_id`, `name`, `start_date`, `end_date`, `max_capacity` | Derived column `student_count` maintained via trigger |
-| `assignments_assignment` | Assignment metadata | `id`, `course_class_id`, `title`, `due_at`, `grade`, `rubric_id`, `status` | `status` enum: `DRAFT`, `PUBLISHED`, `CLOSED`, `ARCHIVED` |
+| `courses_courseclass` | Represents a class/cohort | `id`, `teacher_id`, `subject_id`, `name`, `description`, `start_date`, `end_date`, `created_at` | Student count computed via ORM (no stored trigger) |
+| `assignments_assignment` | Assignment metadata | `id`, `course_class_id`, `subject_id`, `title`, `description`, `total_questions`, `visible_from`, `due_at`, `grade`, `created_at` | S3 materials stored via related `assignments_material` |
 | `questions_question` | Canonical question bank entry | `id`, `assignment_id`, `content`, `answer`, `difficulty`, `curriculum_code` | Supports multilingual content using translation table |
-| `personal_assignments_personalassignment` | Assignment per student | `id`, `assignment_id`, `student_id`, `status`, `progress`, `accuracy`, `tail_depth` | Index on (`assignment_id`, `student_id`) for quick lookup |
-| `submissions_submission` | Individual answer attempt | `id`, `personal_assignment_id`, `question_id`, `audio_url`, `transcript`, `is_correct`, `certainty_score`, `latency_ms` | Stores AI verdict + timestamps for analytics |
-| `reports_progressreport` | Aggregated performance view | `id`, `class_id`, `student_id`, `overall_accuracy`, `achievement_statistics` (JSON) | Denormalized JSON for rapid dashboard rendering |
+| `personal_assignments_personalassignment` | Assignment per student | `id`, `assignment_id`, `student_id`, `status`, `solved_num`, `started_at`, `submitted_at`, `created_at` | Unique constraint (`student`, `assignment`) |
+| `submissions_submission` | Individual answer attempt (Answer model) | `id`, `question_id`, `student_id`, `text_answer`, `state`, `eval_grade`, `started_at`, `submitted_at`, `created_at` | Correctness + confidence stored on each answer |
 | `feedbacks_message` | Teacher ↔ student communications | `id`, `teacher_id`, `class_id`, `student_id`, `content`, `channel`, `delivered_at` | Channel enum: `IN_APP`, `EMAIL`, `PUSH` |
 
-#### Derived Views & Materializations
-- `vw_teacher_dashboard` aggregates assignments, submissions, accuracy per curriculum code; refreshed every 15 minutes.
-- `vw_student_progress` surfaces streaks, completion rate, and recent tail questions; used by mobile dashboard.
-- `vw_ai_usage_metrics` (JSON_EXTRACT) compiles prompt/response tokens, latency, and cost for audit & optimization.
+> Reports are generated on demand through `reports.utils.analyze_achievement.parse_curriculum`; no dedicated progress-report table is persisted yet.
 
 #### Domain Events
-- `AssignmentPublished`: triggers personal assignment creation, push notifications, and AI job scheduling.
-- `SubmissionEvaluated`: records AI verdict, updates personal assignment status, emits analytics event to Kafka topic `analytics.submissions`.
-- `StudentRemoved`: revokes class access, cancels pending assignments, notifies teacher & guardian.
-- `ReportGenerated`: stores PDF location, queues email dispatch, logs compliance event.
-- `FeedbackBucketAssigned`: captures correctness/confidence pair, chosen bucket, and LLM latency for observability dashboards.
+Currently there is no external event bus. Key state transitions occur inside the API layer:
+- `AssignmentPublished`: creates personal assignments for enrolled students and issues S3 upload keys.
+- `SubmissionEvaluated`: updates personal-assignment status and creates tail questions when needed.
+- `ReportRequested`: invokes curriculum analysis synchronously and returns the response.
 
 ---
 
 ## 3. Implementation Details
-### 3.1 Backend API (ver.2)
-
-**Authentication**
-- JWT Token-based authentication
-- Use `Authorization: Bearer <token>` header
-
-**Response Format**
-```json
-{
- "success": boolean,
- "data": object | array | null,
- "message": string | null,
- "error": string | null
-}
-```
-
-#### API Design Principles
-- **Versioning**: Current base path `/api/v1/`; breaking changes require new version with sunset policy announced ≥ 2 iterations ahead.
-- **Idempotency**: Mutating endpoints accept `Idempotency-Key` header; server stores recent keys for 24 hours to prevent duplicate submissions.
-- **Validation**: Request serializers enforce field-level validation; error payload uses `VALIDATION_ERROR` code with per-field messages.
-- **Pagination**: Collection endpoints default to cursor-based pagination (`?cursor=`) to maintain stable ordering for large datasets.
-- **Rate Limiting**: Default 120 requests/min per user; bursts handled via Redis sliding window counter; 429 responses include retry headers.
-- **Caching**: GET endpoints with static content (subjects, curriculum) leverage Redis caching with 1-hour TTL and ETag support.
-
-#### Background Job Orchestration
-- **Celery Queues**: `default` (fast API tasks), `ai_generation` (long-running GPT question generation), `reporting` (PDF exports), `notifications` (FCM/Email dispatch).
-- **Scheduling**: Celery Beat triggers nightly report rollups, stale assignment cleanup, and AI accuracy drift checks.
-- **Failure Handling**: Tasks retry up to 3 times with exponential backoff; failure escalated to Slack Ops channel with contextual payload (teacher id, assignment id).
-- **Observability**: Flower dashboard exposed internally for worker health; metrics exported to Prometheus (queue length, success rate, P95 latency).
-
-#### Tail Question Service (Code Modules)
-- `submissions/utils/feature_extractor/*`: Audio ↔ text pipeline and semantic feature computation.
-- `submissions/utils/inference.py`: XGBoost wrapper returning continuous confidence grade and letter bucket.
-- `submissions/utils/tail_question_generator/generate_questions_routed.py`: Planner/actor LangGraph with bucket routing, reusable via `generate_tail_question()`.
-- `submissions/views.py::AnswerSubmitView`: End-to-end orchestration—stores audio, extracts features, invokes inference, generates tail questions, and persists results with plan (`ASK` vs `ONLY_CORRECT`).
-- Unit tests under `submissions/tests/test_answer_submit_view.py` and `test_feature_extractor.py` cover pipeline permutations, mocking LLM/stt when needed.
-
----
-
-### Auth API
-
-**1. Login**
-**POST** `/auth/login/`
-
-**Request Body:**
-```json
-{
-  "email": "string",
-  "password": "string"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "id": 1,
-    "email": "hong@example.com",
-    "display_name": "홍길동",
-    "is_student": false,
-    "role": "TEACHER"
-  },
-  "token": "jwt_token_string",
-  "message": "성공",
-  "error": null
-}
-```
-
-**2. Signup**
-**POST** `/auth/signup/`
-
-**Request Body:**
-```json
-{
-  "email": "string",
-  "password": "string",
-  "name": "string",
-  "role": "TEACHER" | "STUDENT",
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "id": 1,
-    "email": "hong@example.com",
-    "display_name": "홍길동",
-    "is_student": true,
-    "role": "STUDENT",
-  },
-  "token": "jwt_token_string",
-  "message": "성공",
-  "error": null
-}
-```
-
-**3. Logout**
-**POST** `/auth/logout/`
-
-**Response:**
-```json
-{
-  "success": true,
-  "message": "로그아웃 성공",
-  "error": null
-}
-```
-
----
-
-### Assignment API
-
-**1. Get All Assignments**
-**GET** `/assignments/`
-
-**Query Parameters:**
-- `teacherId` (optional): Teacher ID
-- `classId` (optional): Class ID
-- `status` (optional): Assignment status
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "id": 1,
-      "title": "호흡 단원 과제",
-      "description": "호흡 운동의 원리의 이해도를 평가하는 과제입니다.",
-      "total_questions": 0,
-      "created_at": "2025-10-25T08:35:32.359528Z",
-      "visible_from": "2025-10-25T08:35:32.358516Z",
-      "due_at": "2025-10-27T08:35:32.358519Z",
-      "course_class": {
-        "id": 1,
-        "name": "과학 기초반",
-        "description": "중등 과학을 예습하는 반입니다.",
-        "subject": {
-          "id": 4,
-          "name": "과학"
-        },
-        "teacher_name": "김선생",
-        "start_date": "2025-10-25T08:35:32.333397Z",
-        "end_date": "2026-01-23T08:35:32.333400Z",
-        "student_count": 2,
-        "created_at": "2025-10-25T08:35:32.334289Z"
-      },
-      "subject": {
-        "id": 4,
-        "name": "과학"
-      },
-      "grade": "중학교 2학년"
-    },
-  ],
-  "message": null,
-  "error": null
-}
-
-```
-
-**2. Get Specific Assignment**
-**GET** `/assignments/{id}/`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "id": 1,
-    "title": "호흡과 배설 단원 과제",
-    "description": "호흡 운동의 원리와 배설의 과정의 이해도를 평가하는 과제입니다.",
-    "total_questions": 0,
-    "created_at": "2025-10-25T08:35:32.359528Z",
-    "visible_from": "2025-10-25T08:35:32.358516Z",
-    "due_at": "2025-10-27T08:35:32.358519Z",
-    "course_class": {
-      "id": 1,
-      "name": "과학 기초반",
-      "description": "중등 과학을 예습하는 반입니다.",
-      "subject": {
-        "id": 4,
-        "name": "과학"
-      },
-      "teacher_name": "김선생",
-      "start_date": "2025-10-25T08:35:32.333397Z",
-      "end_date": "2026-01-23T08:35:32.333400Z",
-      "student_count": 2,
-      "created_at": "2025-10-25T08:35:32.334289Z"
-    },
-    "subject": {
-      "id": 4,
-      "name": "과학"
-    },
-    "materials": [
-      {
-        "id": 1,
-        "kind": "pdf",
-        "s3_key": "test_materials/assignment_1_respiration_excretion_combined.pdf",
-        "bytes": 5304,
-        "summary": "summary of pdf",
-        "created_at": "2025-10-25T08:35:32.375206Z"
-      }
-    ],
-    "grade": "중학교 2학년"
-  },
-  "message":"과제 상세 조회 성공",
-  "error": null
-}
-```
-
-**3. Create Assignment**
-**POST** `/assignments/create/`
-
-**Request Body:**
-```json
-{
-  "title": "string",
-  "class_id": 0,
-  "grade": "string",
-  "subject": "string",
-  "description": "string",
-  "due_at": "2024-01-15T09:00:00Z"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-	"data":{
-	  "assignment_id": 1,
-	  "material_id": 5,
-	  "s3_key": "pdf/2/1/7b92f88e-5cba-4b0d-9c83-7e1a12a9f22b.pdf",
-	  "upload_url": "https://s3.ap-northeast-2.amazonaws.com/voice-tutor/...&X-Amz-Expires=36000&X-Amz-SignedHeaders=..."
-	}
-  "message":"과제 상세 조회 성공",
-  "error": null
-}
-```
-
-**4. Update Assignment**
-**PUT** `/assignments/{id}/`
-
-**Request Body:**
-```json
-{
-  "title": "string",
-  "description": "string",
-  "total_questions": 0,
-  "visible_from": "2025-10-25T09:57:48.143Z",
-  "due_at": "2025-10-25T09:57:48.143Z",
-  "grade": "string",
-  "subject": {
-    "name": "string"
-  }
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "id": 2,
-    "title": "수정된 이름",
-    "description": "수정된 설명",
-    "total_questions": 0,
-    "created_at": "2025-10-25T08:35:32.362958Z",
-    "visible_from": "2025-10-25T09:57:48.143000Z",
-    "due_at": "2025-10-25T09:57:48.143000Z",
-    "course_class": {
-      "id": 2,
-      "name": "초등 수학 심화반",
-      "description": "초등 수학을 심화 학습합니다.",
-      "subject": {
-        "id": 3,
-        "name": "수학"
-      },
-      "teacher_name": "김선생",
-      "start_date": "2025-10-30T08:35:32.333404Z",
-      "end_date": "2026-02-02T08:35:32.333405Z",
-      "student_count": 1,
-      "created_at": "2025-10-25T08:35:32.337103Z"
-    },
-    "subject": {
-      "id": 6,
-      "name": "string"
-    },
-    "materials": [
-      {
-        "id": 2,
-        "kind": "pdf",
-        "s3_key": "test_materials/assignment_2_math_functions.pdf",
-        "bytes": 755,
-        "summary": "summary",
-        "created_at": "2025-10-25T08:35:32.377896Z"
-      }
-    ],
-    "grade": "string"
-  },
-  "message": "과제 수정 성공",
-  "error": null
-}
-```
-
-**5. Delete Assignment**
-**DELETE** `/assignments/{id}/`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": null,
-  "message": "과제 삭제 성공",
-  "error": null
-}
-```
-
-**6. Check S3 pdf upload**
-**POST** `/assignments/{id}/s3-check/`
-
-**Response:**
-```json
-{
- "sucesss": true,
- "data":{
-      "assignment_id": 1,
-      "material_id": 2,
-      "s3_key": "s3-key",
-      "file_exists": true,
-      "file_size": 200,
-      "content_type": ,
-      "last_modified": ,
-      "bucket": "bucket_name",
-  },
-  "message":"S3 파일 확인 완료",
-  "error": null
-}
-```
-
-**7. Get Teacher's Dashboard statistics**
-**GET** `/assignments/teacher-dashboard-stats/`
-
-**Query Parameters:**
-- `teacherId` (optional): Teacher ID
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-      "total_assignments": 3,
-      "total_students": 3,
-      "total_classes": 2,
-	},
-   "message": "대시보드 통계 조회 성공",
-   "error": null,
-}
-```
-
----
-
-### Quiz API
-
-**1. PDF Summary & Base question Generation**
-**POST** `/questions/create/`
-
-**Request Body:**
-```json
-{
-  "assignment_id": 0,
-  "material_id": 0,
-  "total_number": 0
-}
-```
-
-**Response:**
-```json
-{
-  "assignment_id": 0,
-  "material_summary_id": 0,
-  "summary_preview": "string",
-  "questions": [
-    {
-      "id": 0,
-      "number": 0,
-      "question": "string",
-      "answer": "string",
-      "explanation": "string",
-      "difficulty": "easy"
-    }
-  ]
-}
-```
----
-
-### Personal Assignment API
-
-**1. Get All Personal Assignments**
-**GET** `/personal-assignments/`
-
-**Query Parameters:**
-- `assignment_id` (optional): Assignment ID
-- `student_id` (optional): Student ID
-- At least 1 parameter is required.
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": [
-    {
-    "student": {
-      "id": 0,
-      "display_name": "string",
-      "email": "user@example.com"
-    },
-    "assignment": {
-      "id": 0,
-      "title": "string",
-      "description": "string",
-      "total_questions": 90,
-      "visible_from": "2025-10-25T11:50:48.066Z",
-      "due_at": "2025-10-25T11:50:48.066Z",
-      "grade": "string"
-    },
-    "status": "NOT_STARTED",
-    "solved_num": 0,
-    "started_at": "2025-10-25T11:50:48.066Z",
-    "submitted_at": "2025-10-25T11:50:48.066Z"
-  }
-  ],
-  "message": "학생 목록 조회 성공",
-  "error": null
-}
-```
-
-**2. Get Specific Personal Assignment**
-**GET** `/personal_assignments/{id}/`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "id": 4,
-      "number": 1,
-      "question": "호흡 운동에서 가슴이 부풀어 오르는 이유는 무엇인가요?",
-      "answer": "횡격막과 늑간근이 수축하여 흉강의 부피가 증가하기 때문입니다.",
-      "explanation": "호흡 운동 시 횡격막과 늑간근의 수축으로 인해 증가합니다.",
-      "difficulty": "medium"
-    }
-  ],
-  "message": "개인 과제 문제 목록 조회 성공",
-  "error": null
-}
-```
-
-**3. Get Personal Assignment statistics**
-**GET** `/personal_assignments/{id}/statistics/`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "total_questions": 3,
-    "answered_questions": 2,
-    "correct_answers": 0,
-    "accuracy": 0,
-    "total_problem": 0,
-    "solved_problem": 0,
-    "progress": 0
-  },
-  "message": "개인 과제 통계 조회 성공",
-  "error": null
-}
-```
-
-**4. Submit Answer**
-**POST** `/personal_assignments/answer/`
-
-**Content-type: multipart/form-data**
-
-**Request Body(form data)**
-| Field | Type       | Description              |
-|---------|------------|----------------------|
-| studentId     | Int  | Student's ID |
-| questionId     | Int | Question's Id |
-| audioFile     | file(.wav) | Submitted audio file |
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "is_correct": true,
-    "tail_question": [
-      {
-	      "id": 1,
-	      "number" : "question_number",
-		    "question": "1+1은?",
-		    "answer": "2입니다.",
-		    "explanation": "덧셈의 원리에 따라 2입니다.",
-		    "difficulty" : "EASY"
-      }
-    ]
-  },
-  "message": "과제가 제출되었습니다",
-  "error": null
-}
-```
-
-**5. Get Next Question To Show**
-**GET** `/personal_assignments/answer/`
-
-**Query Parameters**
-- `personal_assignment_id` (required): Personal Assignment ID
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "id": 12,
-    "number": "1-1",
-    "question": "호흡할 때 가슴이 올라가는 이유는 무엇일까요? 근육이 어떻게 작용하나요?",
-    "answer": "횡격막과 늑간근이 수축하면 흉강이 커져 가슴이 올라갑니다.",
-    "explanation": "학생이 호흡 과정의 기본 원리를 이해하는 데 도움을 주기 위한 질문입니다.",
-    "difficulty": "easy"
-  },
-  "message": "다음 문제 조회 성공",
-  "error": null
-}
-```
-
-**6. Set Personal Assignment's state to SuBMITTED**
-**PUT** `/personal_assignments/{id}/complete/`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": null,
-  "message": "",
-  "error": null
-}
-```
-
-**7. Get Recently Submitted Personal Assignment**
-**GET** `/personal_assignments/recentanswers/`
-
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "personal_assignment_id": 42,
-    "next_question_id": 128
-  },
-  "message": "최근 진행 과제 조회 성공",
-  "error": null
-}
-```
-
-**8. Get Answer Correctness Info **
-**GET** `/personal_assignments/{id}/correctness/`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": [
-	  {
-	    "question_content": "1+1은?",
-	    "question_model_answer": "2입니다",
-	    "is_correct": true,
-	    "answered_at": "2025-10-25T08:35:31.972121Z",
-	  },
-  ]
-  "message": "답안 정답 여부 정보 조회 성공",
-  "error": null
-}
-```
----
-
-### Student API
-
-**1. Get All Students**
-**GET** `/courses/students/`
-
-**Query Parameters:**
-- `teacherId` (optional): Teacher ID
-- `classId` (optional): Class ID
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "id": 2,
-      "email": "student@voicetutor.com",
-      "display_name": "이학생",
-      "is_student": true,
-      "role": "STUDENT",
-      "created_at": "2025-10-25T08:35:31.972121Z"
-    },
-  ],
-  "message": "학생 목록 조회 성공",
-  "error": null
-}
-```
-
-**2. Get Specific Student**
-**GET** `/courses/students/{id}/`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "id": 2,
-    "email": "student@voicetutor.com",
-    "display_name": "이학생",
-    "is_student": true,
-    "role": "STUDENT",
-    "created_at": "2025-10-25T08:35:31.972121Z",
-    "enrollments": [
-      {
-        "id": 1,
-        "name": "과학 기초반",
-        "description": "중등 과학을 예습하는 반입니다.",
-        "subject": {
-          "id": 4,
-          "name": "과학"
-        },
-        "teacher_name": "김선생",
-        "start_date": "2025-10-25T08:35:32.333397Z",
-        "end_date": "2026-01-23T08:35:32.333400Z",
-        "student_count": 2,
-        "created_at": "2025-10-25T08:35:32.334289Z"
-      }
-    ]
-  },
-  "message": "학생 상세 조회 성공",
-  "error": null
-}
-```
-
-**3. Get Student's Statistics**
-**GET** `/courses/students/{id}/statistics/`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "total_assignments": 1,
-    "submitted_assignments": 0,
-    "in_progress_assignments": 0,
-    "not_started_assignments": 0
-  },
-  "message": "학생 진도 통계량 조회 성공",
-  "error": null
-}
-```
-
-**4. Update Student Information**
-**PUT** `/courses/students/{id}`
-
-**Request Body:**
-```json
-{
-  "display_name": "string",
-  "email": "user@example.com"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "id": 2,
-    "email": "new@example.com",
-    "display_name": "홍길동",
-    "is_student": true,
-    "role": "STUDENT"
-  },
-  "message": "학생 정보 수정 성공",
-  "error": null
-}
-```
-
-**5. Delete Student**
-**DELETE** `/courses/students/{id}`
-
-**Request Body:**
-```json
-{
-  "reason": "string"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "success": true,
-    "message": "학생이 성공적으로 삭제되었습니다."
-  },
-  "message": "학생 삭제 성공",
-  "error": null
-}
-```
-
----
-
-### Class API
-
-**1. Get Class List**
-**GET** `/courses/classes/`
-
-**Query Parameters:**
-- `teacherId` (optional): Teacher ID
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "id": 1,
-      "name": "과학 기초반",
-      "description": "중등 과학을 예습하는 반입니다.",
-      "subject": {
-        "id": 4,
-        "name": "과학"
-      },
-      "teacher_name": "김선생",
-      "start_date": "2025-10-25T08:35:32.333397Z",
-      "end_date": "2026-01-23T08:35:32.333400Z",
-      "student_count": 1,
-      "created_at": "2025-10-25T08:35:32.334289Z"
-    },
-  ],
-  "message": "클래스 목록 조회 성공",
-  "error": null
-}
-```
-
-**2. Get Specific Class**
-**GET** `/courses/classes/{id}/`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "id": 1,
-    "name": "과학 기초반",
-    "description": "중등 과학을 예습하는 반입니다.",
-    "subject": {
-      "id": 4,
-      "name": "과학"
-    },
-    "teacher_name": "김선생",
-    "start_date": "2025-10-25T08:35:32.333397Z",
-    "end_date": "2026-01-23T08:35:32.333400Z",
-    "student_count": 1,
-    "created_at": "2025-10-25T08:35:32.334289Z"
-  },
-  "message": "클래스 상세 조회 성공",
-  "error": null
-}
-```
-
-**3. Get Class Student List**
-**GET** `/courses/classes/{id}/students/`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "id": 3,
-      "email": "mma@narasarang.or.kr",
-      "display_name": "나굳건",
-      "is_student": true,
-      "role": "STUDENT",
-      "created_at": "2025-10-25T08:35:32.310867Z"
-    }
-  ],
-  "message": "클래스 학생 목록 조회 성공",
-  "error": null
-}
-```
-
-**4. Create Class**
-**POST** `/courses/classes/`
-
-**Request Body**
-```json
-{
-  "name": "string",
-  "description": "string",
-  "subject_name": "string",
-  "teacher_id": 0,
-  "start_date": "2025-10-25T10:34:08.640Z",
-  "end_date": "2025-10-25T10:34:08.640Z"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "id": 4,
-    "name": "과학 심화반",
-    "description": "과학을 깊게 공부하는 반입니다",
-    "subject": {
-      "id": 6,
-      "name": "과학 심화"
-    },
-    "teacher_name": "김선생",
-    "start_date": "2025-10-25T10:34:08.640000Z",
-    "end_date": "2025-10-25T10:34:08.640000Z",
-    "student_count": 0,
-    "created_at": "2025-10-25T10:35:39.576676Z"
-  },
-  "message": "클래스 생성 성공",
-  "error": null
-}
-```
-
-**5. Modify Class**
-**PUT** `/courses/classes/{id}/`
-
-**Request Body**
-```json
-{
-  "name": "string",
-  "description": "string",
-  "subject": {
-    "name": "string"
-  },
-  "start_date": "2025-10-25T10:37:46.211Z",
-  "end_date": "2025-10-25T10:37:46.211Z"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "id": 1,
-    "name": "과학 기초반",
-    "description": "과학의 기초를 배웁니",
-    "subject": {
-      "id": 4,
-      "name": "과학"
-    },
-    "teacher_name": "김선생",
-    "start_date": "2025-10-25T10:37:46.211000Z",
-    "end_date": "2025-10-25T10:37:46.211000Z",
-    "student_count": 1,
-    "created_at": "2025-10-25T08:35:32.334289Z"
-  },
-  "message": "클래스 정보 수정 성공",
-  "error": null
-}
-```
-
-**6. Delete Class**
-**DELETE** `/courses/classes/{id}/`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "id": 1,
-    "name": "과학 기초반",
-  },
-  "message": "클래스가 성공적으로 삭제되었습니다.",
-  "error": null
-}
-```
-
-**7. Enroll students to class**
-**PUT** `/courses/classes/{id}/students/`
-
-**Query Parameters:**
-- `studentId` (optional): Teacher ID
-- `name` (optional): Student name
-- `email` (optional): Student email
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "id": 2,
-    "student_name": "나굳건",
-    "class_name": "과학 기초반",
-    "status": "ENROLLED"
-  },
-  "message": "학생이 클래스에 성공적으로 등록되었습니다.",
-  "error": null
-}
-```
-
----
-
-### Message API
-
-**1. Send Message**
-**POST** `/feedbacks/messages/send/`
-
-**Request Body:**
-```json
-{
-  "teacher_id": 0,
-  "class_id": 0,
-  "student_id": 0,
-  "content": "string"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "id": 1,
-    "course_class": {
-      "id": 2,
-      "name": "초등 수학 심화반"
-    },
-    "student": {
-      "id": 3,
-      "display_name": "나굳건",
-      "email": "mma@narasarang.or.kr"
-    },
-    "teacher": {
-      "id": 1,
-      "display_name": "김선생",
-      "email": "teacher@voicetutor.com"
-    },
-    "content": "메세지 내",
-    "created_at": "2025-10-25T11:15:33.875364Z"
-  },
-  "message": "메시지 전송 성공",
-  "error": null
-}
-```
-
-**2. Get Class Messages**
-**GET** `/feedbacks/messages/{classId}/`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "id": 1,
-      "course_class": {
-        "id": 2,
-        "name": "초등 수학 심화반"
-      },
-      "student": {
-        "id": 3,
-        "display_name": "나굳건",
-        "email": "mma@narasarang.or.kr"
-      },
-      "teacher": {
-        "id": 1,
-        "display_name": "김선생",
-        "email": "teacher@voicetutor.com"
-      },
-      "content": "메세지 내용",
-      "created_at": "2025-10-25T11:15:33.875364Z"
-    }
-  ],
-  "message": "클래스 메시지 조회 성공",
-  "error": null
-}
-```
-
-**3. Get User Messages**
-**GET** `/feedbacks/messages/`
-
-**Query Parameters:**
-- `userId`: User ID
-- `limit` (optional): Number of items to retrieve (default: 50)
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "id": 1,
-      "course_class": {
-        "id": 2,
-        "name": "초등 수학 심화반"
-      },
-      "student": {
-        "id": 3,
-        "display_name": "나굳건",
-        "email": "mma@narasarang.or.kr"
-      },
-      "teacher": {
-        "id": 1,
-        "display_name": "김선생",
-        "email": "teacher@voicetutor.com"
-      },
-      "content": "string",
-      "created_at": "2025-10-25T11:15:33.875364Z"
-    }
-  ],
-  "message": "사용자 메시지 조회 성공",
-  "error": null
-}
-```
-
----
-
-### Subject API
-
-**1. Get Subject Info**
-**GET** `/catalog/subjects/`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "id": 1,
-      "name": "국어"
-    },
-    {
-      "id": 2,
-      "name": "영어"
-    },
-    {
-      "id": 3,
-      "name": "수학"
-    },
-    {
-      "id": 4,
-      "name": "과학"
-    },
-    {
-      "id": 5,
-      "name": "사회"
-    }
-  ],
-  "message": "과목 목록 조회 성공"
-}
-```
-
----
-
-### Progress Report API
-
-**1. Get Progress Report**
-**GET** `/reports/{class_id}/{student_id}`
-
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "total_questions": 1,
-    "total_correct": 1,
-    "overall_accuracy": 100.0,
-    "achievement_statistics": {
-		    "9과12-04": {
-      "total_questions": 1,
-      "correct_questions": 1,
-      "accuracy": 100,
-      "content": "문장을 듣고 주요 내용을 파악할 수 있다."
-	    }, 
-		    "9과12-05": {
-      "total_questions": 3,
-      "correct_questions": 2,
-      "accuracy": 66.66666667,
-      "content": "문장을 요약하여 발표할 수 있다."
-	    }
-    }
-  },
-  "message": "성취기준 분석이 완료되었습니다.",
-  "error": null
-}
-```
-
----
-
-### Error Codes
-
-**HTTP Status Codes**
-- `200`: Success
-- `400`: Bad Request
-- `401`: Authentication Failed
-- `403`: Forbidden
-- `404`: Not Found
-- `500`: Server Error
-
-**Error Response Example**
-```json
-{
-  "success": false,
-  "data": null,
-  "message": "Request failed",
-  "error": "INVALID_CREDENTIALS"
-}
-```
-
-**Common Error Codes**
-- `INVALID_CREDENTIALS`: Invalid authentication information
-- `USER_NOT_FOUND`: User not found
-- `ASSIGNMENT_NOT_FOUND`: Assignment not found
-- `STUDENT_NOT_FOUND`: Student not found
-- `CLASS_NOT_FOUND`: Class not found
-- `INSUFFICIENT_PERMISSIONS`: Insufficient permissions
-- `VALIDATION_ERROR`: Input data validation failed
-- `SERVER_ERROR`: Internal server error
-
----
-
+### 3.1 Backend API Overview
+
+All endpoints are served under /api/ and return the standard envelope { "success": bool, "data": ?? "message": str | null, "error": str | null }.
+
+#### Core
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | /core/health/ | Health check endpoint |
+| GET | /core/error/ | Deliberately raises an error (debug/testing) |
+| GET | /core/logs/tail | Return the last 
+ lines of 
+ohup.out (requires 
+ query parameter) |
+
+#### Authentication
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | /auth/signup/ | Create a new teacher or student account and issue JWT pair |
+| POST | /auth/login/ | Authenticate and obtain access/refresh tokens |
+| POST | /auth/logout/ | Client-side token invalidation endpoint |
+
+#### Assignments
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | /assignments/ | List assignments (supports 	eacherId, classId, status filters) |
+| POST | /assignments/create/ | Create assignment and return S3 presigned upload URL |
+| GET | /assignments/{id}/ | Retrieve assignment detail (includes materials) |
+| PUT | /assignments/{id}/ | Update assignment metadata/subject |
+| DELETE | /assignments/{id}/ | Remove assignment |
+| POST | /assignments/{id}/submit/ | Placeholder for manual submission workflow (current stub) |
+| GET | /assignments/{id}/questions/ | List generated/base questions |
+| GET | /assignments/{id}/results/ | Personal-assignment completion summary |
+| GET | /assignments/{assignment_id}/s3-check/ | Validate uploaded PDF in S3 |
+| GET | /assignments/teacher-dashboard-stats/ | Aggregate counts for teacher dashboard |
+
+#### Questions
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | /questions/create/ | Generate base questions/summary from uploaded material |
+
+#### Courses ??Students
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | /courses/students/ | List students (filter by 	eacherId or classId) |
+| GET | /courses/students/{id}/ | Student detail with enrolments |
+| PUT | /courses/students/{id}/ | Update student name/email |
+| DELETE | /courses/students/{id}/ | Delete student (requires reason body) |
+| GET | /courses/students/{id}/statistics/ | Assignment progress counters for the student |
+
+#### Courses ??Classes
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | /courses/classes/ | List classes (optional 	eacherId filter) |
+| POST | /courses/classes/ | Create class and link subject |
+| GET | /courses/classes/{id}/ | Class detail |
+| PUT | /courses/classes/{id}/ | Update class metadata |
+| DELETE | /courses/classes/{id}/ | Delete class |
+| GET | /courses/classes/{id}/students/ | List enrolled students |
+| PUT | /courses/classes/{id}/students/ | Enrol student by id/name/email |
+| GET | /courses/classes/{classId}/students-statistics/ | Per-student completion/accuracy for class |
+| GET | /courses/classes/{id}/completion-rate/ | Overall completion rate for class |
+
+#### Personal Assignments & Submissions
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | /personal_assignments/ | List personal assignments (student_id or ssignment_id required) |
+| GET | /personal_assignments/{id}/questions/ | Retrieve base + tail questions for the assignment |
+| GET | /personal_assignments/{id}/statistics/ | Aggregated stats for a personal assignment |
+| POST | /personal_assignments/{id}/complete/ | Mark personal assignment as submitted |
+| POST | /personal_assignments/answer/ | Upload WAV answer (multipart) and trigger evaluation |
+| GET | /personal_assignments/answer/ | Fetch next question (personal_assignment_id query) |
+| GET | /personal_assignments/{id}/correctness/ | List answered questions with correctness/explanations |
+| GET | /personal_assignments/recentanswer/ | Fetch most recent in-progress personal assignment for a student |
+
+#### Feedbacks & Messaging
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | /feedbacks/messages/send/ | Teacher sends message to class/student |
+| GET | /feedbacks/messages/ | Messages for current user (userId, limit optional) |
+| GET | /feedbacks/messages/{classId}/ | Class-specific message history |
+| GET | /feedbacks/dashboard/stats/ | Teacher dashboard statistics |
+| GET | /feedbacks/dashboard/recent-activities/ | Latest activity feed |
+| POST | /feedbacks/analysis/student/ | Placeholder analytics endpoint |
+| POST | /feedbacks/analysis/class/ | Placeholder analytics endpoint |
+| POST | /feedbacks/analysis/subject/ | Placeholder analytics endpoint |
+| GET | /feedbacks/reports/progress/ | Placeholder progress report (accepts 	eacherId, classId, period) |
+
+#### Reports & Catalog
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | /reports/{class_id}/{student_id}/ | Curriculum analysis report generated on demand |
+| GET | /catalog/subjects/ | List available subjects |
+
+#### Tail Question Service (Implementation Notes)
+- Feature extraction (submissions/utils/feature_extractor/*) converts audio to transcripts plus acoustic/semantic features.
+- Confidence scoring (submissions/utils/inference.py) uses XGBoost to predict certainty (1??).
+- Tail-question generation (submissions/utils/tail_question_generator/generate_questions_routed.py) routes planner verdicts through bucket strategies with LangGraph + GPT-4o-mini.
+- submissions/views.AnswerSubmitView orchestrates the flow synchronously; tests mock STT/LLM for deterministic coverage.
+
+### 3.2 Frontend Architecture & State Management
 ### 3.2 Frontend Architecture & State Management
 - **Layering**: MVVM with `ViewModel` mediating between UI Composables and repository layer. Repository abstracts Retrofit services, Room cache, and offline-first sync orchestration.
 - **Navigation**: `NavHost` with nested graphs for student vs teacher flows; deep links support class invitation acceptance.
@@ -1285,12 +236,23 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 - **Analytics Hooks**: Events dispatched via shared `AnalyticsManager` (Firebase + Amplitude) with structured payloads (screen, action, metadata).
 
 ### 3.3 DevOps, Observability & Governance
-- **Infrastructure as Code**: Terraform modules provision VPC, RDS, Elasticache, ECS services; consistent tagging for cost allocation.
-- **Monitoring Stack**: Prometheus + Grafana dashboards (API latency, Celery queue depth, STT success rate). Alertmanager routes P1 incidents to on-call rotation (PagerDuty).
-- **Logging**: Structured JSON logs forwarded to ELK stack; sensitive fields (email, transcripts) masked; correlation IDs propagate from client to backend.
-- **Security Controls**: AWS WAF for OWASP Top 10 protection, CloudTrail for audit, IAM least privilege policies, S3 bucket policies enforcing encryption.
-- **Backup & Recovery**: Automated MySQL snapshots every 6 hours, point-in-time recovery enabled; S3 cross-region replication for critical artifacts; quarterly disaster recovery drills.
-- **Compliance**: Data Processing Agreement templates ready for B2B customers; records of processing documented; DPIA maintained for AI features.
+- **Infrastructure**: Single Linux VM running Nginx + Gunicorn + PostgreSQL; deployment scripted via shell/rsync. Terraform migration planned.
+- **Monitoring**: Basic health checks + Django request logging; Grafana/Prometheus integration is backlog.
+- **Logging**: Structured logs to stdout (captured by journald); sensitive fields scrubbed manually in log statements.
+- **Security Controls**: HTTPS termination with Nginx, JWT auth, S3 bucket policies enforcing server-side encryption; WAF/IAM hardening planned.
+- **Backup & Recovery**: PgDump nightly backup, S3 artifact storage; disaster-recovery runbook under preparation.
+- **Compliance**: Consent/version tracking in `accounts`; DPIA and automated SAR tooling tracked in compliance roadmap.
+
+---
+
+### 3.4 Frontend–Backend Integration Status
+- **Implemented & in use**: Authentication, assignment CRUD + S3 presign, personal assignment answer flow (`/personal_assignments/answer/`), tail-question retrieval, class/student listings, dashboard stats, curriculum analysis stub (`/reports/<class_id>/<student_id>/`).
+- **Client endpoints without server support (needs implementation or removal)**:
+  - `GET /courses/students/{id}/assignments/`: Retrofit interface exists but Django has no matching view.
+  - `POST /assignments/{id}/submit/` and `AssignmentSubmissionRequest`/`QuestionFeedback` DTOs: backend currently relies on personal-assignment pipeline instead.
+  - Extended progress report filters (`teacherId`, `period`) passed to `/reports/progress/`: server stub ignores query params and returns placeholder payload.
+  - Pronunciation/confidence fields expected by `QuestionFeedback` are not provided by backend responses.
+- **Action**: keep this compatibility table updated and prioritize either removing unused Retrofit calls or adding matching Django endpoints to prevent 404s in production.
 
 ---
 
