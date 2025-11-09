@@ -217,6 +217,12 @@ And I have a PDF file prepared for class,
 - Raw audio encrypted at rest (AES-256) retained 90 days (configurable), metadata retained per compliance policy.
 - AI prompts/responses stored with assignment/question references for traceability and model evaluation.
 
+**Frontend Integration Status**
+- Implemented: authentication, assignment CRUD + S3 upload, personal-assignment answer flow (`/personal_assignments/answer/`), tail-question retrieval, class/student listings, curriculum report stub.
+- Pending implementation on backend: `GET /courses/students/{id}/assignments/`, `POST /assignments/{id}/submit/`, and pronunciation/confidence fields returned in assignment feedback.
+- `/reports/progress/` currently returns a placeholder response even though the client passes `teacherId`, `classId`, and `period` query params. Marked as beta until analytics pipeline ships.
+- Action item: align Retrofit definitions with Django endpoints prior to launch (either add endpoints or remove unused calls).
+
 ---
 
 ### Extended Acceptance Criteria
