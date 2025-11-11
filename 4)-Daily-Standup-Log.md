@@ -1,4 +1,40 @@
 <details>
+<summary> Date: 2025-11-11</summary>
+
+### 👤 Doyeon Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+
+- ✅ Yesterday: implement delete enrollment api, filter logic
+- 🔧 Today: backend test cov, app info page, fix button ui
+- ⚠ Blockers: None
+
+</details>
+
+---
+<details>
 <summary> Date: 2025-11-10</summary>
 
 ### 👤 Doyeon Kim
@@ -27,8 +63,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: move db to postgresql
+- 🔧 Today: implement delete enrollment api, filter logic
 - ⚠ Blockers: None
 
 </details>
@@ -64,7 +100,7 @@
 ### 👤 Suhan Jang
 
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: move db to postgresql
 - ⚠ Blockers: None
 
 </details>
@@ -99,7 +135,7 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
+- ✅ Yesterday: fix teacher class screen
 - 🔧 Today: None
 - ⚠ Blockers: None
 
@@ -135,8 +171,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: fix frontend texts, statistics
+- 🔧 Today: fix teacher class screen
 - ⚠ Blockers: None
 
 </details>
@@ -171,8 +207,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: add statistics ui & fix margin
+- 🔧 Today: fix texts, statistics
 - ⚠ Blockers: None
 
 </details>
@@ -207,8 +243,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: fix frontend ui & server config
+- 🔧 Today: add statistics ui & fix margin
 - ⚠ Blockers: None
 
 </details>
@@ -243,8 +279,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: pr review
+- 🔧 Today: fix frontend ui & server config
 - ⚠ Blockers: None
 
 </details>
@@ -279,8 +315,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: follow up code changes
+- 🔧 Today: pr review
 - ⚠ Blockers: None
 
 </details>
