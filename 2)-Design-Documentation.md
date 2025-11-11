@@ -264,7 +264,7 @@ All endpoints are served under /api/ and return the standard envelope { "success
 
 ---
 
-## 4. Testing Plan (Iteration 3+)
+## 4. Testing Plan (Iteration 4+)
 - We use pre-commit to automatically enforce code quality before each commit.
 ### 4.1 Unit Testing & Integration Testing
 
@@ -298,79 +298,146 @@ All endpoints are served under /api/ and return the standard envelope { "success
 ---------- coverage: platform win32, python 3.13.7-final-0 -----------
 Name                                                                     Stmts   Miss  Cover   Missing
 ------------------------------------------------------------------------------------------------------
-accounts\admin.py                                                           12      0   100%
-accounts\apps.py                                                             4      0   100%
-accounts\models.py                                                          32      0   100%
-accounts\request_serializers.py                                             13      0   100%
-accounts\serializers.py                                                     31      0   100%
-accounts\urls.py                                                             3      0   100%
-accounts\views.py                                                           67      0   100%
-assignments\admin.py                                                         4      0   100%
-assignments\apps.py                                                          4      0   100%
-assignments\models.py                                                       31      0   100%
-assignments\request_serializers.py                                          17      0   100%
-assignments\serializers.py                                                  26      0   100%
-assignments\urls.py                                                          3      0   100%
-assignments\views.py                                                       184      0   100%
-catalog\admin.py                                                             3      0   100%
-catalog\apps.py                                                              4      0   100%
-catalog\models.py                                                            6      0   100%
-catalog\request_serializers.py                                               3      0   100%
-catalog\serializers.py                                                       6      0   100%
-catalog\urls.py                                                              4      0   100%
-catalog\views.py                                                            15      0   100%
-core\admin.py                                                                0      0   100%
-core\apps.py                                                                 4      0   100%
-core\models.py                                                               0      0   100%
-core\urls.py                                                                 4      0   100%
-core\views.py                                                               13      0   100%
-courses\admin.py                                                             4      0   100%
-courses\apps.py                                                              4      0   100%
-courses\models.py                                                           27      0   100%
-courses\request_serializers.py                                              22      0   100%
-courses\serializers.py                                                      53      0   100%
-courses\urls.py                                                              3      0   100%
-courses\views.py                                                           202      0   100%
-feedbacks\admin.py                                                           3      0   100%
-feedbacks\apps.py                                                            4      0   100%
-feedbacks\models.py                                                         13      0   100%
-feedbacks\request_serializers.py                                            28      0   100%
-feedbacks\serializers.py                                                    24      0   100%
-feedbacks\urls.py                                                            3      0   100%
-feedbacks\views.py                                                         118     17    86%   51, 61-68, 78-79, 89, 99-106, 248, 302, 309, 319, 329, 339, 349
-questions\admin.py                                                           3      0   100%
-questions\apps.py                                                            4      0   100%
-questions\models.py                                                         23      0   100%
-questions\request_serializers.py                                            11      0   100%
-questions\serializers.py                                                    23      0   100%
-questions\urls.py                                                            3      0   100%
-questions\utils\base_question_generator.py                                  53     13    75%   129, 162-170, 177-179, 184
-questions\utils\pdf_to_text.py                                              35      1    97%   12
-questions\views.py                                                         108      0   100%
-reports\admin.py                                                             0      0   100%
-reports\apps.py                                                              4      0   100%
-reports\models.py                                                            0      0   100%
-reports\serializers.py                                                      17      0   100%
-reports\urls.py                                                              4      0   100%
-reports\utils\analyze_achievement.py                                       133      0   100%
-reports\views.py                                                            27      0   100%
-submissions\admin.py                                                         4      0   100%
-submissions\apps.py                                                          4      0   100%
-submissions\models.py                                                       37      0   100%
-submissions\serializers.py                                                  30      0   100%
-submissions\urls.py                                                          3      0   100%
-submissions\utils\feature_extractor\extract_acoustic_features.py           189     53    72%   13, 22, 26, 55, 74, 81, 89, 103-104, 140, 156-195, 216, 247, 274-284, 292-294, 306, 311-319
+accounts\admin.py                                       
+                    12      0   100%
+accounts\apps.py                                        
+                     4      0   100%
+accounts\models.py                                      
+                    32      0   100%
+accounts\request_serializers.py                         
+                    13      0   100%
+accounts\serializers.py                                 
+                    31      0   100%
+accounts\urls.py                                        
+                     3      0   100%
+accounts\views.py                                       
+                    67      0   100%
+assignments\admin.py                                    
+                     4      0   100%
+assignments\apps.py                                     
+                     4      0   100%
+assignments\models.py                                   
+                    31      0   100%
+assignments\request_serializers.py                      
+                    17      0   100%
+assignments\serializers.py                              
+                    31      0   100%
+assignments\urls.py                                     
+                     3      0   100%
+assignments\views.py                                    
+                   200      0   100%
+catalog\admin.py                                        
+                     3      0   100%
+catalog\apps.py                                         
+                     4      0   100%
+catalog\models.py                                       
+                     6      0   100%
+catalog\request_serializers.py                          
+                     3      0   100%
+catalog\serializers.py                                  
+                     6      0   100%
+catalog\urls.py                                         
+                     4      0   100%
+catalog\views.py                                        
+                    15      0   100%
+core\admin.py                                           
+                     0      0   100%
+core\apps.py                                            
+                     4      0   100%
+core\models.py                                          
+                     0      0   100%
+core\urls.py                                            
+                     4      0   100%
+core\views.py                                           
+                    13      0   100%
+courses\admin.py                                        
+                     4      0   100%
+courses\apps.py                                         
+                     4      0   100%
+courses\models.py                                       
+                    27      0   100%
+courses\request_serializers.py                          
+                    22      0   100%
+courses\serializers.py                                  
+                    69      0   100%
+courses\urls.py                                         
+                     3      0   100%
+courses\views.py                                        
+                   303     11    96%   624, 634, 655, 665, 672-675, 723-725
+feedbacks\admin.py                                      
+                     3      0   100%
+feedbacks\apps.py                                       
+                     4      0   100%
+feedbacks\models.py                                     
+                    13      1    92%   21
+feedbacks\request_serializers.py                        
+                     3      0   100%
+feedbacks\serializers.py                                
+                    24      0   100%
+feedbacks\urls.py                                       
+                     3      0   100%
+feedbacks\views.py                                      
+                    52     19    63%   20, 165-194, 302, 309, 319, 329, 339, 349
+questions\admin.py                                      
+                     3      0   100%
+questions\apps.py                                       
+                     4      0   100%
+questions\models.py                                     
+                    23      0   100%
+questions\request_serializers.py                        
+                    11      0   100%
+questions\serializers.py                                
+                    23      0   100%
+questions\urls.py                                       
+                     3      0   100%
+questions\utils\base_question_generator.py              
+                    71      2    97%   201, 215
+questions\utils\pdf_to_text.py                          
+                    35      1    97%   12
+questions\views.py                                      
+                   108      0   100%
+reports\admin.py                                        
+                     0      0   100%
+reports\apps.py                                         
+                     4      0   100%
+reports\models.py                                       
+                     0      0   100%
+reports\serializers.py                                  
+                    17      0   100%
+reports\urls.py                                         
+                     4      0   100%
+reports\utils\analyze_achievement.py                    
+                   133      0   100%
+reports\views.py                                        
+                    27      0   100%
+submissions\admin.py                                    
+                     4      0   100%
+submissions\apps.py                                     
+                     4      0   100%
+submissions\models.py                                   
+                    36      0   100%
+submissions\serializers.py                              
+                    33      0   100%
+submissions\urls.py                                     
+                     3      0   100%
+submissions\utils\feature_extractor\extract_acoustic_features.py           189     22    88%   103-104, 140, 159, 189, 216, 247, 274-284, 292-294, 306, 311-319
 submissions\utils\feature_extractor\extract_all_features.py                 36      2    94%   50-51
 submissions\utils\feature_extractor\extract_features_from_script.py        285     67    76%   33-34, 121, 144, 168-173, 179-200, 240, 256, 259, 279, 300, 318-319, 392, 443, 448, 501, 521-524, 538, 543-546, 560, 566-569, 577, 605-639
 submissions\utils\feature_extractor\extract_semantic_features.py            76      0   100%
-submissions\utils\inference.py                                              36      3    92%   45, 47, 51
-submissions\utils\tail_question_generator\generate_questions_routed.py     103     47    54%   22, 476-493, 498-502, 528-536, 541-547, 552-571, 576-585, 590, 618-649
-submissions\utils\wave_to_text.py                                           41      4    90%   20, 26, 47-48
-submissions\views.py                                                       303      7    98%   296, 564-566, 679-682
-voicetutor\settings.py                                                      43      0   100%
-voicetutor\urls.py                                                           7      0   100%
+submissions\utils\inference.py                          
+                    36      3    92%   45, 47, 51       
+submissions\utils\tail_question_generator\generate_questions_routed.py     103     47    54%   22, 572-589, 594-598, 624-632, 637-643, 648-667, 672-681, 686, 714-745   
+submissions\utils\wave_to_text.py                       
+                    41      4    90%   20, 26, 47-48    
+submissions\views.py                                    
+                   328      7    98%   296, 570-572, 691-694
+voicetutor\settings.py                                  
+                    48      0   100%
+voicetutor\urls.py                                      
+                     7      0   100%
 ------------------------------------------------------------------------------------------------------
-TOTAL                                                                     2646    214    92%
+TOTAL                                                   
+                  2743    186    93%                              
 
 
 =================================== 532 passed, 416 warnings in 217.01s (0:03:37) ===================================
