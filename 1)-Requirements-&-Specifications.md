@@ -31,6 +31,7 @@
 | 2.2    | 2025-11-01 | Revised project abstract & Non-functional requirements |
 | 2.3    | 2025-11-02 | Added failure cases & Updated Wireframe |
 | 3.0    | 2025-11-09 | Expanded detailed requirements, KPIs, and compliance criteria |
+| 3.1    | 2025-11-11 | Updated Failure case, User Stories, Release & QA Checklist|
 ---
 
 ## 2. Project Abstract
