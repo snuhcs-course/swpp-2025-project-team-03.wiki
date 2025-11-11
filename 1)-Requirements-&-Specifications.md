@@ -89,11 +89,11 @@ Users (students and teachers) can register with role-based accounts, manage cour
 1. **Account & Roles**  
    - As a user, I can sign up with my name, email, password, and role (student/teacher).  
    - As a user, I can log in with email and password.  
-   - As a user, I can update settings (notifications, help, app info).  
+   - As a user, I can check settings (m
 
 2. **Teacher Role**  
-   - As a teacher, I can access my dashboard and see all created assignments.  
-   - As a teacher, I can create assignments with title, description, due date, class selection.
+   - As a teacher, I can access my dashboard and see all created assignments. 
+   - As a teacher, I can create assignments with title, class selection, description, due date, open date, 문제 개수, 전체 학생에게 배분할지, 
    - As a teacher, I can upload pdf files, so that students can participate in conversational review sessions based on the pdf files.
    - As a teacher, I can set the curriculum of a class, so that I can notice curriculum of a class to students.
    - As a teacher, I can register classes, so that I can manage contents of classes and students who participate in my classes.
