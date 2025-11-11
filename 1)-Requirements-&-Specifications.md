@@ -89,26 +89,21 @@ Users (students and teachers) can register with role-based accounts, manage cour
 1. **Account & Roles**  
    - As a user, I can sign up with my name, email, password, and role (student/teacher).  
    - As a user, I can log in with email and password.  
-   - As a user, I can check settings (m
+   - As a user, I can check settings, including Help, App Information, my email address, and my role.
 
 2. **Teacher Role**  
    - As a teacher, I can access my dashboard and see all created assignments. 
-   - As a teacher, I can create assignments with title, class selection, description, due date, open date, 문제 개수, 전체 학생에게 배분할지, 
+   - As a teacher, I can create assignments with a title, class selection, description, due date, open date, number of questions, and an option to assign them to all students.
    - As a teacher, I can upload pdf files, so that students can participate in conversational review sessions based on the pdf files.
-   - As a teacher, I can set the curriculum of a class, so that I can notice curriculum of a class to students.
-   - As a teacher, I can register classes, so that I can manage contents of classes and students who participate in my classes.
-   - As a teacher, I can view student submissions, correctness, and certainty levels.
-   - As a teacher, I can invite students to the class created, using students’ ID. I can also kick out students for those who quit the course.  
-   - As a teacher, I can send messages to the whole class or individual students.
-   - As a teacher, I can get report (pdf) which contains students’ academic achievement based on their verbal response to the question.  
+   - As a teacher, I can register classes to manage both the class content and the students who participate, including adding or removing students within each class.
+   - As a teacher, I can view student submissions, check their correctness, analyze performance by achievement criteria, and see how each student answered correctly or incorrectly for each assignment.
 
 3. **Student Role**
-   - As a student, I can accept an invitation, so that I can get access to the class.
    - As a student, I can receive assigned homework and submit before the deadline.  
    - As a student, I can record my voice answers. The app converts them via STT into text + timestamps.  
    - As a student, I receive AI-generated follow-up questions based on my previous answers.
    - As a student, I can check my learning status, so that I can make sure that my review was done well.  
-   - As a student, I can review my performance report: answers, model answers, correctness, certainty, and score.  
+   - As a student, I can review my performance report: answers, model answers, and score.  
 
 4. **AI Features**  
    - AI generates quizzes based on PDF material.  
