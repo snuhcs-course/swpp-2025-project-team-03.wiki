@@ -291,7 +291,7 @@ All endpoints are served under /api/ and return the standard envelope { "success
 - **Coverage goal**: > 90% coverage per component.  
 
 - Testing Result
-  - Passed 532 tests and achieved total 92% total coverage.
+  - Passed 532 tests and achieved total 93% total coverage.
   - Per component coverage: Models:100%, Views: 97.7%
   - Excluded manage.py, migrations, commands for dummy db, test files, and few files/lines that do not need to be included in tests. 
 ```
