@@ -116,7 +116,6 @@ The following diagram illustrates an Entity Relationship Diagram (ERD) outlining
 | `questions_question` | Canonical question bank entry | `id`, `assignment_id`, `content`, `answer`, `difficulty`, `curriculum_code` | Supports multilingual content using translation table |
 | `personal_assignments_personalassignment` | Assignment per student | `id`, `assignment_id`, `student_id`, `status`, `solved_num`, `started_at`, `submitted_at`, `created_at` | Unique constraint (`student`, `assignment`) |
 | `submissions_submission` | Individual answer attempt (Answer model) | `id`, `question_id`, `student_id`, `text_answer`, `state`, `eval_grade`, `started_at`, `submitted_at`, `created_at` | Correctness + confidence stored on each answer |
-| `feedbacks_message` | Teacher ↔ student communications | `id`, `teacher_id`, `class_id`, `student_id`, `content`, `channel`, `delivered_at` | Channel enum: `IN_APP`, `EMAIL`, `PUSH` |
 
 > Reports are generated on demand through `reports.utils.analyze_achievement.parse_curriculum`; no dedicated progress-report table is persisted yet.
 
@@ -133,94 +132,101 @@ Currently there is no external event bus. Key state transitions occur inside the
 
 All endpoints are served under /api/ and return the standard envelope { "success": bool, "data": ?? "message": str | null, "error": str | null }.
 
-#### Core
-| Method | Path | Description |
-| --- | --- | --- |
-| GET | /core/health/ | Health check endpoint |
-| GET | /core/error/ | Deliberately raises an error (debug/testing) |
-| GET | /core/logs/tail | Return the last 
- lines of 
-ohup.out (requires 
- query parameter) |
+**Core**
 
-#### Authentication
 | Method | Path | Description |
 | --- | --- | --- |
-| POST | /auth/signup/ | Create a new teacher or student account and issue JWT pair |
-| POST | /auth/login/ | Authenticate and obtain access/refresh tokens |
-| POST | /auth/logout/ | Client-side token invalidation endpoint |
+| GET | `/core/health/` | Health check endpoint |
+| GET | `/core/error/` | Intentionally raises an error (debug/testing) |
+| GET | `/core/logs/tail` | Return the last `n` lines of `nohup.out` (`n` query param required) |
 
-#### Assignments
-| Method | Path | Description |
-| --- | --- | --- |
-| GET | /assignments/ | List assignments (supports 	eacherId, classId, status filters) |
-| POST | /assignments/create/ | Create assignment and return S3 presigned upload URL |
-| GET | /assignments/{id}/ | Retrieve assignment detail (includes materials) |
-| PUT | /assignments/{id}/ | Update assignment metadata/subject |
-| DELETE | /assignments/{id}/ | Remove assignment |
-| POST | /assignments/{id}/submit/ | Placeholder for manual submission workflow (current stub) |
-| GET | /assignments/{id}/questions/ | List generated/base questions |
-| GET | /assignments/{id}/results/ | Personal-assignment completion summary |
-| GET | /assignments/{assignment_id}/s3-check/ | Validate uploaded PDF in S3 |
-| GET | /assignments/teacher-dashboard-stats/ | Aggregate counts for teacher dashboard |
+**Authentication**
 
-#### Questions
 | Method | Path | Description |
 | --- | --- | --- |
-| POST | /questions/create/ | Generate base questions/summary from uploaded material |
+| POST | `/auth/signup/` | Create teacher/student account and issue JWT pair |
+| POST | `/auth/login/` | Authenticate and obtain JWT pair |
+| POST | `/auth/logout/` | Client-initiated logout (stateless) |
 
-#### Courses ??Students
-| Method | Path | Description |
-| --- | --- | --- |
-| GET | /courses/students/ | List students (filter by 	eacherId or classId) |
-| GET | /courses/students/{id}/ | Student detail with enrolments |
-| PUT | /courses/students/{id}/ | Update student name/email |
-| DELETE | /courses/students/{id}/ | Delete student (requires reason body) |
-| GET | /courses/students/{id}/statistics/ | Assignment progress counters for the student |
+**Assignments**
 
-#### Courses ??Classes
 | Method | Path | Description |
 | --- | --- | --- |
-| GET | /courses/classes/ | List classes (optional 	eacherId filter) |
-| POST | /courses/classes/ | Create class and link subject |
-| GET | /courses/classes/{id}/ | Class detail |
-| PUT | /courses/classes/{id}/ | Update class metadata |
-| DELETE | /courses/classes/{id}/ | Delete class |
-| GET | /courses/classes/{id}/students/ | List enrolled students |
-| PUT | /courses/classes/{id}/students/ | Enrol student by id/name/email |
-| GET | /courses/classes/{classId}/students-statistics/ | Per-student completion/accuracy for class |
-| GET | /courses/classes/{id}/completion-rate/ | Overall completion rate for class |
+| GET | `/assignments/` | List assignments (`teacherId`, `classId`, `status` filters) |
+| POST | `/assignments/create/` | Create assignment and return S3 presigned upload URL |
+| GET | `/assignments/{id}/` | Retrieve assignment detail (materials included) |
+| PUT | `/assignments/{id}/` | Update assignment metadata |
+| DELETE | `/assignments/{id}/` | Delete assignment |
+| POST | `/assignments/{id}/submit/` | Placeholder endpoint for manual submission workflow |
+| GET | `/assignments/{id}/questions/` | List generated/base questions |
+| GET | `/assignments/{id}/results/` | Completion summary for personal assignments |
+| GET | `/assignments/{assignment_id}/s3-check/` | Validate uploaded PDF in S3 |
+| GET | `/assignments/teacher-dashboard-stats/` | Aggregate counts for teacher dashboard |
 
-#### Personal Assignments & Submissions
-| Method | Path | Description |
-| --- | --- | --- |
-| GET | /personal_assignments/ | List personal assignments (student_id or ssignment_id required) |
-| GET | /personal_assignments/{id}/questions/ | Retrieve base + tail questions for the assignment |
-| GET | /personal_assignments/{id}/statistics/ | Aggregated stats for a personal assignment |
-| POST | /personal_assignments/{id}/complete/ | Mark personal assignment as submitted |
-| POST | /personal_assignments/answer/ | Upload WAV answer (multipart) and trigger evaluation |
-| GET | /personal_assignments/answer/ | Fetch next question (personal_assignment_id query) |
-| GET | /personal_assignments/{id}/correctness/ | List answered questions with correctness/explanations |
-| GET | /personal_assignments/recentanswer/ | Fetch most recent in-progress personal assignment for a student |
+**Questions**
 
-#### Feedbacks & Messaging
 | Method | Path | Description |
 | --- | --- | --- |
-| POST | /feedbacks/messages/send/ | Teacher sends message to class/student |
-| GET | /feedbacks/messages/ | Messages for current user (userId, limit optional) |
-| GET | /feedbacks/messages/{classId}/ | Class-specific message history |
-| GET | /feedbacks/dashboard/stats/ | Teacher dashboard statistics |
-| GET | /feedbacks/dashboard/recent-activities/ | Latest activity feed |
-| POST | /feedbacks/analysis/student/ | Placeholder analytics endpoint |
-| POST | /feedbacks/analysis/class/ | Placeholder analytics endpoint |
-| POST | /feedbacks/analysis/subject/ | Placeholder analytics endpoint |
-| GET | /feedbacks/reports/progress/ | Placeholder progress report (accepts 	eacherId, classId, period) |
+| POST | `/questions/create/` | Generate base questions/summary from uploaded material |
 
-#### Reports & Catalog
+**Courses – Students**
+
 | Method | Path | Description |
 | --- | --- | --- |
-| GET | /reports/{class_id}/{student_id}/ | Curriculum analysis report generated on demand |
-| GET | /catalog/subjects/ | List available subjects |
+| GET | `/courses/students/` | List students (filter by `teacherId`/`classId`) |
+| GET | `/courses/students/{id}/` | Student profile with enrolments |
+| PUT | `/courses/students/{id}/` | Update student fields |
+| DELETE | `/courses/students/{id}/` | Delete student (requires reason body) |
+| GET | `/courses/students/{id}/statistics/` | Assignment progress counts |
+
+**Courses – Classes**
+
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `/courses/classes/` | List classes (optional `teacherId`) |
+| POST | `/courses/classes/` | Create class |
+| GET | `/courses/classes/{id}/` | Class detail |
+| PUT | `/courses/classes/{id}/` | Update class metadata |
+| DELETE | `/courses/classes/{id}/` | Delete class |
+| GET | `/courses/classes/{id}/students/` | List enrolled students |
+| PUT | `/courses/classes/{id}/students/` | Enrol student via id/name/email |
+| GET | `/courses/classes/{classId}/students-statistics/` | Per-student completion stats |
+| GET | `/courses/classes/{id}/completion-rate/` | Overall completion rate |
+
+**Personal Assignments & Submissions**
+
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `/personal_assignments/` | List personal assignments (`student_id` or `assignment_id` required) |
+| GET | `/personal_assignments/{id}/questions/` | Base + tail questions for personal assignment |
+| GET | `/personal_assignments/{id}/statistics/` | Aggregated stats |
+| POST | `/personal_assignments/{id}/complete/` | Mark as submitted |
+| POST | `/personal_assignments/answer/` | Upload WAV answer (multipart) |
+| GET | `/personal_assignments/answer/` | Fetch next question (`personal_assignment_id` query) |
+| GET | `/personal_assignments/{id}/correctness/` | List answered questions with correctness |
+| GET | `/personal_assignments/recentanswer/` | Most recent in-progress assignment for student |
+
+**Feedbacks & Messaging**
+
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | `/feedbacks/messages/send/` | Teacher sends message |
+| GET | `/feedbacks/messages/` | Messages for current user (`userId`, `limit`) |
+| GET | `/feedbacks/messages/{classId}/` | Class message history |
+| GET | `/feedbacks/dashboard/stats/` | Teacher dashboard stats |
+| GET | `/feedbacks/dashboard/recent-activities/` | Latest activity feed |
+| POST | `/feedbacks/analysis/student/` | Placeholder analytics endpoint |
+| POST | `/feedbacks/analysis/class/` | Placeholder analytics endpoint |
+| POST | `/feedbacks/analysis/subject/` | Placeholder analytics endpoint |
+| GET | `/feedbacks/reports/progress/` | Placeholder progress report (`teacherId`, `classId`, `period`) |
+
+**Reports & Catalog**
+
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `/reports/{class_id}/{student_id}/` | Curriculum analysis report generated on demand |
+| GET | `/catalog/subjects/` | List available subjects |
+
 
 #### Tail Question Service (Implementation Notes)
 - Feature extraction (submissions/utils/feature_extractor/*) converts audio to transcripts plus acoustic/semantic features.
