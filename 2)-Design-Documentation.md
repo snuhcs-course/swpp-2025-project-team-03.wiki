@@ -296,8 +296,8 @@ All endpoints are served under /api/ and return the standard envelope { "success
   - Excluded manage.py, migrations, commands for dummy db, test files, and few files/lines that do not need to be included in tests. 
 ```
 ---------- coverage: platform win32, python 3.13.7-final-0 -----------
-Name                                                                     Stmts   Miss  Cover   Missing
-------------------------------------------------------------------------------------------------------
+Name                                                                     Stmts   Miss  Cover
+---------------------------------------------------------------------------------------------
 accounts\admin.py                                       
                     12      0   100%
 accounts\apps.py                                        
@@ -363,13 +363,13 @@ courses\serializers.py
 courses\urls.py                                         
                      3      0   100%
 courses\views.py                                        
-                   303     11    96%   624, 634, 655, 665, 672-675, 723-725
+                   303     11    96%   
 feedbacks\admin.py                                      
                      3      0   100%
 feedbacks\apps.py                                       
                      4      0   100%
 feedbacks\models.py                                     
-                    13      1    92%   21
+                    13      1    92%
 feedbacks\request_serializers.py                        
                      3      0   100%
 feedbacks\serializers.py                                
@@ -377,7 +377,7 @@ feedbacks\serializers.py
 feedbacks\urls.py                                       
                      3      0   100%
 feedbacks\views.py                                      
-                    52     19    63%   20, 165-194, 302, 309, 319, 329, 339, 349
+                    52     19    63%
 questions\admin.py                                      
                      3      0   100%
 questions\apps.py                                       
@@ -391,9 +391,9 @@ questions\serializers.py
 questions\urls.py                                       
                      3      0   100%
 questions\utils\base_question_generator.py              
-                    71      2    97%   201, 215
+                    71      2    97%
 questions\utils\pdf_to_text.py                          
-                    35      1    97%   12
+                    35      1    97%
 questions\views.py                                      
                    108      0   100%
 reports\admin.py                                        
@@ -420,17 +420,17 @@ submissions\serializers.py
                     33      0   100%
 submissions\urls.py                                     
                      3      0   100%
-submissions\utils\feature_extractor\extract_acoustic_features.py           189     22    88%   103-104, 140, 159, 189, 216, 247, 274-284, 292-294, 306, 311-319
-submissions\utils\feature_extractor\extract_all_features.py                 36      2    94%   50-51
-submissions\utils\feature_extractor\extract_features_from_script.py        285     67    76%   33-34, 121, 144, 168-173, 179-200, 240, 256, 259, 279, 300, 318-319, 392, 443, 448, 501, 521-524, 538, 543-546, 560, 566-569, 577, 605-639
+submissions\utils\feature_extractor\extract_acoustic_features.py           189     22    88%
+submissions\utils\feature_extractor\extract_all_features.py                 36      2    94%
+submissions\utils\feature_extractor\extract_features_from_script.py        285     67    76%
 submissions\utils\feature_extractor\extract_semantic_features.py            76      0   100%
 submissions\utils\inference.py                          
-                    36      3    92%   45, 47, 51       
-submissions\utils\tail_question_generator\generate_questions_routed.py     103     47    54%   22, 572-589, 594-598, 624-632, 637-643, 648-667, 672-681, 686, 714-745   
+                    36      3    92% 
+submissions\utils\tail_question_generator\generate_questions_routed.py     103     47    54%
 submissions\utils\wave_to_text.py                       
-                    41      4    90%   20, 26, 47-48    
+                    41      4    90%
 submissions\views.py                                    
-                   328      7    98%   296, 570-572, 691-694
+                   328      7    98%
 voicetutor\settings.py                                  
                     48      0   100%
 voicetutor\urls.py                                      
