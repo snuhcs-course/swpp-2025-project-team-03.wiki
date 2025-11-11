@@ -36,7 +36,7 @@
 | 2.5     | 2025=11-01 | Update Iter3 final ERD & API specification(ver.2) |
 | 2.6     | 2025-11-02 | Update Testing Plan & Results |
 | 3.1     | 2025-11-09 | Added detailed architecture, data flow, and DevOps specifications |
-| 3.2     | 2025-11-11 | Added detailed architecture, data flow, and DevOps specifications |
+| 3.2     | 2025-11-11 | Added Testing Plan |
 
 ---
 
