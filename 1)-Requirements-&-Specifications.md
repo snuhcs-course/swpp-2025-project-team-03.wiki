@@ -186,12 +186,12 @@ And I have a PDF file prepared for class,
 
 **Information Architecture**
 
-| Domain Area | Entities & Key Attributes | Primary Actions | Success Metrics |
-|-------------|---------------------------|-----------------|-----------------|
-| Accounts | `User(id, role, email, displayName, locale, consentVersion)` | Sign up, log in/out, password reset, consent renewal | < 1% auth failures due to platform error |
-| Classes | `Class(id, teacherId, subjectId, name, schedule, maxCapacity, visibility)` | Create, update, archive, invite/kick students, export roster | 100% invitations delivered within 5 minutes |
-| Assignments | `Assignment(id, classId, title, dueAt, rubricId, materialId)` | Create, duplicate, publish, close, archive | < 2% assignments missing AI question set |
-| Personal Assignments | `PersonalAssignment(id, assignmentId, studentId, status, solvedNum, startedAt, submittedAt)` | Fetch next question, submit answer, resume session | ≥ 95% resume success after interruption |
+| Domain Area | Entities & Key Attributes | Primary Actions |
+|-------------|---------------------------|-----------------|
+| Accounts | `User(id, role, email, displayName, locale, consentVersion)` | Sign up, log in/out, password reset, consent renewal |
+| Classes | `Class(id, teacherId, subjectId, name, schedule, maxCapacity, visibility)` | Create, update, archive, invite/kick students, export roster | 
+| Assignments | `Assignment(id, classId, title, dueAt, rubricId, materialId)` | Create, duplicate, publish, close, archive |
+| Personal Assignments | `PersonalAssignment(id, assignmentId, studentId, status, solvedNum, startedAt, submittedAt)` | Fetch next question, submit answer, resume session |
 
 **Teacher Journeys**
 - Prepare lesson → upload PDF → receive AI summary within 90 seconds → adjust baseline questions → attach rubric & publish assignment.
