@@ -118,12 +118,6 @@ And I have a PDF file prepared for class,
 - **when** I upload the PDF file,
 - **then** five students participating in my class are able to access conversational review sessions based on the PDF content.
 
-**Scenario: Teacher sets curriculum of a class**
-
-- **Given** that I have already created a class,
-- **when** I add or update the curriculum for the class,
-- **then** the curriculum should be saved in the system, and enrolled students should be able to check the curriculum.
-
 **Scenario: Teacher registers a new class**
 
 - **Given** that I am logged in as a teacher,
@@ -133,8 +127,8 @@ And I have a PDF file prepared for class,
 **Scenario: Teacher invites students**
 
 - **Given** that I have created a class,
-- **when** I enter a student’s ID and send an invitation,
-- **then** the student should receive an invitation to join the class.
+- **when** I register students to the class,
+- **then** those students become members of that class, and I should be able to assign future assignments to them.
 
 **Scenario: Teacher removes student**
 
@@ -146,14 +140,7 @@ And I have a PDF file prepared for class,
 
 - **Given** that students have completed voice quiz sessions,
 - **when** I request a report of their academic achievement,
-- **then** the system should generate a PDF report. And the report should include each student’s performance based on verbal responses. So I can analyze and use it for teaching
-
-**Scenario: Student accepts an invitation to join a class**
-
-- **Given** that I am a student with a valid invitation,
-- **when** I accept the invitation from the teacher of my class,
-- **then** I should gain access to the class materials, sessions, and quizzes.
-
+- **then** the system should generate a report. And the report should include each student’s performance based on verbal responses. So I can analyze and use it for teaching
 
 **Scenario: Student participates in a voice quiz session**
 
@@ -161,19 +148,11 @@ And I have a PDF file prepared for class,
 - **when** I start a voice-based quiz session,
 - **then** the system should listen to my verbal responses, and provide feedback to teacher’s app.
 
-
-**Scenario: Student selects a class to take quizzes from**
-
-- **Given** that I am a student enrolled in multiple classes,
-- **when** I choose a specific class before starting a quiz,
-- **then** the quiz questions should align with the curriculum of the chosen class.
-
-
-**Scenario: Student checks their learning progress**
+**Scenario: Student checks their report**
 
 - **Given** that I am a student who has completed quiz sessions,
-- **when** I open my learning dashboard,
-- **then** I should see a progress indicator (e.g., traffic-light or percentage) so that  I can confirm whether I’ve reviewed sufficiently and know which areas need improvement.**er the class**
+- **when** I open my report tab,
+- **then** I should see a report showing which questions I got wrong, what answers I selected, the correct answers, and my overall score.
 
 ---
 
@@ -188,28 +167,11 @@ And I have a PDF file prepared for class,
 | Assignments | `Assignment(id, classId, title, dueAt, rubricId, materialId)` | Create, duplicate, publish, close, archive |
 | Personal Assignments | `PersonalAssignment(id, assignmentId, studentId, status, solvedNum, startedAt, submittedAt)` | Fetch next question, submit answer, resume session |
 
-**Teacher Journeys**
-- Prepare lesson → upload PDF → receive AI summary within 90 seconds → adjust baseline questions → attach rubric & publish assignment.
-- Monitor progress → dashboard heatmap by curriculum tag → identify at-risk learners (accuracy < 70% & certainty < 0.4) → drill into transcript + waveform for each response.
-- Intervene → send individualized feedback referencing timestamps → auto-attach recommended remedial materials from `Subject` catalog.
-
-**Student Journeys**
-- Onboarding → accept invitation or join with class code → verify guardian consent if age < 14 → run microphone diagnostics.
-- Quiz flow → pre-flight checklist (network, mic) → record → STT & AI verdict with confidence bands → tail questions continue until mastery threshold reached.
-- Review → dashboard shows streaks, revision queue, exportable self-reflection log, and AI tips.
-
-**Administrative Journeys**
-- Support agent can initiate read-only session shadowing with explicit audit entry.
-- System nudges inactive students (no submission for 7 days) via push/email using templated messaging.
-
 **Adaptive Feedback Buckets**
 - We classify every verbal response along two axes—semantic correctness and confidence score—to produce four rule-based feedback buckets (`A`: correct/high confidence, `B`: correct/low confidence, `C`: incorrect/high confidence, `D`: incorrect/low confidence). This structure operationalizes Hasan et al. (2020) Affective Tutoring System (ATS) by combining knowledge state with affective cues, and Pelánek & Jarušek’s recommendation to incorporate paralinguistic signals (pauses, prosody) alongside semantic meaning.
 - Confidence is inferred by an XGBoost regression model trained on acoustic (pause ratios, f0 slopes, silence %) and semantic coherence features (adjacent sentence similarity, topic drift) extracted during feature processing. Semantic correctness is judged by an LLM “planner” prompted to return a minimal JSON verdict while tolerating STT noise and paraphrases.
 - The four buckets enable differentiated scaffolding consistent with Abar et al. (2025): `A` routes to enrichment prompts, `B` reinforces concepts to build self-efficacy, `C` targets misconception repair, and `D` re-teaches foundational ideas. Each bucket maps to tailored follow-up strategies, difficulty levels, and tone so learners receive feedback that matches their zone of proximal development.
 
-**Data Lifecycle**
-- Raw audio encrypted at rest (AES-256) retained 90 days (configurable), metadata retained per compliance policy.
-- AI prompts/responses stored with assignment/question references for traceability and model evaluation.
 
 **Frontend Integration Status**
 - Implemented: authentication, assignment CRUD + S3 upload, personal-assignment answer flow (`/personal_assignments/answer/`), tail-question retrieval, class/student listings, curriculum report stub.
