@@ -12,6 +12,8 @@
   - [Wireframes](#Wireframes)
   - [Failure Cases](#Failure-cases)
   - [Key Screens Overview](#Key-Screens-Overview)
+- [8. Data Governance & Ethics](#8-data-governance--ethics)
+- [9. Release & QA Checklist](#9-release--qa-checklist)
 
 ---
 
