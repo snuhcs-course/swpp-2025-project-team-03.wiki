@@ -91,7 +91,7 @@
 - **Google Cloud STT**: Speech-to-text transcription (16kHz mono) for uploaded WAV files using the `latest_long` model with word confidence.
 - **AWS S3**: Storage for assignment materials and audio artifacts via presigned URL uploads/checks.
 
-<img width="1312" height="884" alt="image" src="https://github.com/user-attachments/assets/fadea8d4-5168-40f0-9296-c7e3b9ab0110" />
+<img width="780" height="530" alt="image" src="https://github.com/user-attachments/assets/fadea8d4-5168-40f0-9296-c7e3b9ab0110" />
 
 
 ---
