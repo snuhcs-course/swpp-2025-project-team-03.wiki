@@ -7,7 +7,7 @@
 - [5. Functional Requirements](#5-Functional-Requirements)
   - [User Stories](#User-Stories)
   - [User Acceptance Criteria](#User-Acceptance-Criteria)
-- [6. Adaptive Feedback Buckets](#7-Adaptive-Feedback-Buckets)
+- [6. Adaptive Feedback Buckets](#6-Adaptive-Feedback-Buckets)
 - [7. Non-Functional Requirements](#7-Non-Functional-Requirements)
 - [8. User Interface Requirements](#8-User-Interface-Requirements)
   - [Wireframes](#Wireframes)
