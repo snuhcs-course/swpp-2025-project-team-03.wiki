@@ -43,7 +43,7 @@
 ## 2. System Design
 ### 2.1 System Architecture
 - **Frontend**: Jetpack Compose + Retrofit
-- **Backend**: Django + MySQL  
+- **Backend**: Django + PostgreSQL + Supabase
 - **AI API**: ChatGPT API & Google Cloud STT API
 - **Pattern**: Client–Server with API integration  
 
@@ -98,7 +98,7 @@
 ---
 
 ### 2.2 Class Diagrams & Data Models
-- **Frontend**: Show class diagram (BookListPage, BookViewerPage, SummaryPage, QuizPage, SettingsPage).
+- **Frontend**: Show class diagram ().
 ![Class Diagram Front](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/class%20diagram_front.png)
 - **Backend**: Show service/entity structure.
 ![Class Diagram Back](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/class%20diagram_backend.png)
