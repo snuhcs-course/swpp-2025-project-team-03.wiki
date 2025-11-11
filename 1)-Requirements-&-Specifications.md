@@ -359,26 +359,61 @@ All REST endpoints are served under `/api/` and return `{ "success": bool, "data
 **Student Wireframe**
 ![Student Wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/Wireframe_student_iter3_fixed.png)
 
-### Failure Cases
-- **Teacher Flow**
-  - If the uploaded PDF fails to parse, show **“Upload failed, please retry.”**
-  - If the uploaded file is not a PDF, show **“Unsupported file type.”**
-  - If quiz generation takes too long or times out, show **“Generating quiz… please wait or try again later.”**
-  - If the teacher tries to create a class without a class name, show **“Class name is required.”**
-  - If adding a student fails due to invalid student ID/email, show **“Student not found.”**
-  - If server communication fails while saving an assignment, show **“Network error, draft saved locally.”**
-  - If the teacher attempts to open assignment results but data is missing, show **“Report unavailable, please refresh.”**
-  - If a removed student’s detail page is accessed through a stale link, show **“This student is no longer enrolled.”**
+### Failure Cases 
 
-- **Student Flow**
-  - If microphone permission is denied, show alert and guide the user to system settings.
-  - If STT transcription fails, show **“Could not recognize voice, please try again.”**
-  - If the quiz session is interrupted by network loss, show **“Connection lost. Reconnecting…”** and pause recording.
-  - If the student tries to access an expired or disabled quiz, show **“This assignment is no longer available.”**
-  - If no audio is detected during recording, show **“No speech detected. Please try again.”**
-  - If answer submission fails due to timeout, show **“Submission failed. Retrying…”** and auto-retry in background.
-  - If adaptive feedback fails to load, show **“Unable to generate feedback right now.”**
-  - If the quiz is exited mid-question, show confirm modal: **“Leave quiz? Your progress will be saved.”**
+**Authentication**
+
+| Trigger | Displayed copy (original string → English meaning) | Location |
+| --- | --- | --- |
+| Email field submitted empty | “이메일을 입력해주세요” → “Please enter your email.” | `LoginScreen`, email field support text |
+| Password field submitted empty | “비밀번호를 입력해주세요” → “Please enter your password.” | `LoginScreen`, password field support text |
+| Invalid credentials from API | “이메일 또는 비밀번호가 올바르지 않습니다. 다시 확인해주세요.” → “The email or password is incorrect. Please check again.” | `LoginScreen`, general error card |
+| Account email not found | “해당 이메일로 등록된 계정을 찾을 수 없습니다. 회원가입을 진행하거나 이메일을 다시 확인해주세요.” | `LoginScreen`, general error card |
+| Account locked by admin | “보안상의 이유로 계정이 잠겨 있습니다. 관리자에게 문의해주세요.” | `LoginScreen`, general error card |
+| Server-side failure during login | “서버에서 오류가 발생했습니다. 잠시 후 다시 시도해주세요.” | `LoginScreen`, general error card |
+| Network failure during login | “네트워크 연결을 확인하고 다시 시도해주세요.” | `LoginScreen`, general error card |
+| Unknown login failure | “로그인 중 알 수 없는 오류가 발생했습니다.” | `LoginScreen`, general error card |
+| Name field submitted empty | “이름을 입력해주세요” → “Please enter your name.” | `SignupScreen`, name field support text |
+| Email field submitted empty (sign-up) | “이메일을 입력해주세요” | `SignupScreen`, email field support text |
+| Password field submitted empty (sign-up) | “비밀번호를 입력해주세요” | `SignupScreen`, password field support text |
+| Confirm password field empty | “비밀번호 확인을 입력해주세요” | `SignupScreen`, confirm password field support text |
+| Passwords do not match | “비밀번호가 일치하지 않습니다” | `SignupScreen`, confirm password field support text |
+| Password shorter than six characters | “비밀번호는 최소 6자 이상이어야 합니다” | `SignupScreen`, password field support text |
+| Duplicate email response | “이미 사용 중인 이메일입니다. 다른 이메일을 사용하거나 로그인하세요.” | `SignupScreen`, general error card |
+| Server-side failure during sign-up | “서버에서 오류가 발생했습니다. 잠시 후 다시 시도해주세요.” | `SignupScreen`, general error card |
+| Network failure during sign-up | “네트워크 연결을 확인하고 다시 시도해주세요.” | `SignupScreen`, general error card |
+| Unknown sign-up failure | “회원가입 중 알 수 없는 오류가 발생했습니다.” | `SignupScreen`, general error card |
+
+**Teacher Flow**
+
+| Trigger | Displayed copy (original string → English meaning) | Location |
+| --- | --- | --- |
+| Assignment detail fetch fails or returns null | “과제 정보를 찾을 수 없습니다” → “Assignment information cannot be found.” | `TeacherAssignmentDetailScreen`, empty state |
+| Assignment results list is empty | “제출된 과제가 없습니다” → “No submissions yet.” | `TeacherAssignmentResultsScreen`, empty state |
+| Assignment report fetch fails (`error` non-null) | “오류가 발생했습니다” + backend message or “알 수 없는 오류” → “An error occurred / Unknown error.” | `AssignmentDetailedResultsScreen`, error state card |
+| Assignment report has zero entries | “결과가 없습니다” → “No results available.” | `AssignmentDetailedResultsScreen`, empty state |
+| Teacher student report API failure | “리포트를 불러올 수 없습니다” and fallback “알 수 없는 오류가 발생했습니다” | `TeacherStudentReportScreen`, error card |
+| Teacher student report has no submissions | “제출한 과제가 없습니다” → “No submitted assignments.” | `TeacherStudentReportScreen`, empty state |
+| Teacher student report has no analytics data | “리포트 데이터가 없습니다” → “No report data available.” | `TeacherStudentReportScreen`, empty state |
+| Student assignment detail missing | “학생 결과를 찾을 수 없습니다” → “Student results cannot be found.” | `TeacherStudentAssignmentDetailScreen`, empty state |
+| Class creation API returns an error | Server-supplied message (e.g., “Student not found”) displayed verbatim | `CreateClassScreen`, error banner under submit button |
+| Assignment detail API returns an error string | Server-supplied message rendered in red text | `AssignmentDetailScreen`, error card |
+| Edit-assignment validation: invalid date | “날짜 형식이 올바르지 않습니다.” → “Please use a valid date format.” | `EditAssignmentScreen`, “입력 오류” dialog |
+| Edit-assignment validation: unknown assignment id | “수정할 과제 ID를 찾을 수 없습니다.” → “Unable to locate the assignment ID to edit.” | `EditAssignmentScreen`, “입력 오류” dialog |
+| Edit-assignment validation: missing required fields | “필수 항목을 모두 입력하고 올바른 형식인지 확인해주세요.” → “Fill out all required fields in the correct format.” | `EditAssignmentScreen`, “입력 오류” dialog |
+| Teacher dashboards with no data | “과제가 없습니다” / “반이 없습니다” / “학생이 없습니다” → “No assignments / No classes / No students.” | `TeacherDashboardScreen`, `TeacherClassesScreen`, `TeacherStudentsScreen`, `AllAssignmentsScreen`, `AllStudentsScreen`, `TeacherClassDetailScreen` empty states |
+| Teacher student lists with no matches | “등록 가능한 학생이 없습니다.”, “삭제할 학생이 없습니다.”, “검색 결과가 없습니다.” | `TeacherStudentsScreen`, `TeacherClassDetailScreen` empty states |
+
+**Student Flow**
+
+| Trigger | Displayed copy (original string → English meaning) | Location |
+| --- | --- | --- |
+| Student dashboard has no assigned work | “과제가 없습니다” → “No assignments available.” | `StudentDashboardScreen`, empty state |
+| No recent assignment to resume | “이어할 과제가 없습니다” → “Nothing to continue.” | `NoRecentAssignmentScreen`, empty state |
+| Student report has no completed work | “완료한 과제가 없습니다” → “No completed assignments.” | `ReportScreen`, empty state |
+| Assignment detailed report fetch fails | Same messaging as teacher flow: “오류가 발생했습니다” / “알 수 없는 오류” | `AssignmentDetailedResultsScreen`, when accessed by students |
+| Assignment detailed report is empty | “결과가 없습니다” → “No results available.” | `AssignmentDetailedResultsScreen`, empty state |
+
 
 ### Key Screens Overview
 - **Onboarding**: Role selection (student/teacher), sign-up/login.  
@@ -387,7 +422,7 @@ All REST endpoints are served under `/api/` and return `{ "success": bool, "data
   - **Landing & Sign-Up**: Teachers register and access their dashboard.
   - **Dashboard**: Overview of classes, quizzes, and student progress.
   - **Quiz Management**: Create, edit, or delete quizzes.
-  - **Student Monitoring**: View student details, performance, and send feedback.
+  - **Student Monitoring**: View student details, performance.
   - **Reports**: Check class-wide insights and learning trends.
 - **Student**:  
   - **Landing & Sign-Up**: Users enter the app and create an account as a student.
@@ -406,10 +441,3 @@ All REST endpoints are served under `/api/` and return `{ "success": bool, "data
 - **Incident Response**: 24-hour notification SLA for data incidents; conduct semiannual tabletop exercises; maintain breach communication templates and root-cause playbooks.
 
 ## 9. Release & QA Checklist
-- **Definition of Ready**: User story includes acceptance criteria, negative paths, analytics requirements, mock data, and performance targets.
-- **Definition of Done**: Code merged with unit/integration tests, QA sign-off, accessibility verification, documentation updates, feature flags configured, and rollback plan rehearsed.
-- **Performance Testing**: Load test AI pipeline with 500 concurrent uploads; ensure queue wait time < 5 seconds; publish Grafana snapshot per release.
-- **Security Testing**: Static analysis per commit, dependency scanning weekly, penetration test each major release, OWASP ASVS Level 2 checklist updated quarterly.
-- **User Acceptance Testing**: Pilot cohort (≥ 5 teachers, ≥ 20 students) executes scripted scenarios; collect SUS survey (target ≥ 80) and usability findings backlog.
-- **Rollout Strategy**: Feature flags for AI tail-depth and dashboard analytics; staged rollout (10% → 50% → 100%); documented rollback steps including data migration reversal.
-- **Documentation**: Release notes, API changelog, teacher/student quick-start guides, support FAQ updates synchronized with deployment; knowledge base articles localized (KR/EN).
