@@ -192,7 +192,6 @@ And I have a PDF file prepared for class,
 | Classes | `Class(id, teacherId, subjectId, name, schedule, maxCapacity, visibility)` | Create, update, archive, invite/kick students, export roster | 100% invitations delivered within 5 minutes |
 | Assignments | `Assignment(id, classId, title, dueAt, rubricId, materialId)` | Create, duplicate, publish, close, archive | < 2% assignments missing AI question set |
 | Personal Assignments | `PersonalAssignment(id, assignmentId, studentId, status, solvedNum, startedAt, submittedAt)` | Fetch next question, submit answer, resume session | ≥ 95% resume success after interruption |
-| Messaging | `Message(id, senderId, recipientScope, channel, status)` | Broadcast, direct message, queue, deliver, mark as read | Delivery confirmation within 10 seconds |
 
 **Teacher Journeys**
 - Prepare lesson → upload PDF → receive AI summary within 90 seconds → adjust baseline questions → attach rubric & publish assignment.
