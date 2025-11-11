@@ -140,7 +140,13 @@ And I have a PDF file prepared for class,
 
 - **Given** that students have completed voice quiz sessions,
 - **when** I request a report of their academic achievement,
-- **then** the system should generate a report. And the report should include each student’s performance based on verbal responses. So I can analyze and use it for teaching
+- **then** the system should generate a report. And the report should include each student’s performance based on verbal responses. So I can analyze and use it for teaching.
+
+**Scenario: Teacher checks a student's performance report
+
+- **Given** that I am a teacher reviewing a student’s completed assignment,
+- **when** I open the student’s report,
+- **then** I should be able to see an analysis of the student’s performance by curriculum criteria, including the percentage achieved in each criterion and which areas are weak.
 
 **Scenario: Student participates in a voice quiz session**
 
