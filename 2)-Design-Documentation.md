@@ -16,7 +16,7 @@
     - [Subject API](#subject-api)
     - [Progress Report API](#progress-report-api)
     - [Error Codes](#error-codes)
-- [4. Testing Plan (Iteration 3+)](#4-testing-plan-iteration-3)
+- [4. Testing Plan (Iteration 4+)](#4-testing-plan-iteration-4)
   - [4.1 Unit Testing & Integration Testing](#41-unit-testing--integration-testing)
   - [4.2 Acceptance Testing](#42-acceptance-testing)
 - [5. External Libraries](#5-external-libraries)
@@ -35,7 +35,8 @@
 | 2.4     | 2025-10-30 | Update architecture diagram |
 | 2.5     | 2025=11-01 | Update Iter3 final ERD & API specification(ver.2) |
 | 2.6     | 2025-11-02 | Update Testing Plan & Results |
-| 2.7     | 2025-11-09 | Added detailed architecture, data flow, and DevOps specifications |
+| 3.1     | 2025-11-09 | Added detailed architecture, data flow, and DevOps specifications |
+| 3.2     | 2025-11-11 | Added detailed architecture, data flow, and DevOps specifications |
 
 ---
 
