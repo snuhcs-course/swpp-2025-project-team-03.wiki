@@ -7,13 +7,14 @@
 - [5. Functional Requirements](#5-Functional-Requirements)
   - [User Stories](#User-Stories)
   - [User Acceptance Criteria](#User-Acceptance-Criteria)
-- [6. Non-Functional Requirements](#6-Non-Functional-Requirements)
-- [7. User Interface Requirements](#7-User-Interface-Requirements)
+- [6. Adaptive Feedback Buckets](#7-Adaptive-Feedback-Buckets)
+- [7. Non-Functional Requirements](#7-Non-Functional-Requirements)
+- [8. User Interface Requirements](#8-User-Interface-Requirements)
   - [Wireframes](#Wireframes)
   - [Failure Cases](#Failure-cases)
   - [Key Screens Overview](#Key-Screens-Overview)
-- [8. Data Governance & Ethics](#8-data-governance--ethics)
-- [9. Release & QA Checklist](#9-release--qa-checklist)
+- [9. Data Governance & Ethics](#9-data-governance--ethics)
+- [10. Release & QA Checklist](#10-release--qa-checklist)
 
 ---
 
@@ -165,14 +166,18 @@ And I have a PDF file prepared for class,
 
 ---
 
-## 6. Non-Functional Requirements
+## 6. Adaptive Feedback Buckets
+- We classify every verbal response along two axes—semantic correctness and confidence score—to produce four rule-based feedback buckets (`A`: correct/high confidence, `B`: correct/low confidence, `C`: incorrect/high confidence, `D`: incorrect/low confidence). This structure operationalizes Hasan et al. (2020) Affective Tutoring System (ATS) by combining knowledge state with affective cues, and Pelánek & Jarušek’s recommendation to incorporate paralinguistic signals (pauses, prosody) alongside semantic meaning.
+- Confidence is inferred by an XGBoost regression model trained on acoustic (pause ratios, f0 slopes, silence %) and semantic coherence features (adjacent sentence similarity, topic drift) extracted during feature processing. Semantic correctness is judged by an LLM “planner” prompted to return a minimal JSON verdict while tolerating STT noise and paraphrases.
+- The four buckets enable differentiated scaffolding consistent with Abar et al. (2025): `A` routes to enrichment prompts, `B` reinforces concepts to build self-efficacy, `C` targets misconception repair, and `D` re-teaches foundational ideas. Each bucket maps to tailored follow-up strategies, difficulty levels, and tone so learners receive feedback that matches their zone of proximal development.
+
+---
+
+## 7. Non-Functional Requirements
 - **Latency**: AI feedback (quiz or evaluation) in < 15 seconds.  
 - **Reliability**: Ensure submission integrity (voice files, STT transcription, evaluation logs).  
 - **Usability**: Simple onboarding for both students and teachers. 
 - **Scalability**: Supports multiple concurrent quiz sessions 
-
-**Additional Quality Attributes**
-
 - **Availability**: Single-node deployment (Gunicorn + PostgreSQL); uptime tracked manually, with planned migration to monitored hosting.
 - **Security**: JWT authentication (30-minute access tokens, 1-day refresh); secrets loaded from `.env`; HTTPS termination handled by Nginx.
 - **Privacy & Compliance**: Voice and transcript data stored in PostgreSQL/S3; retention window configurable via admin scripts; guardian consent tracked in user profile.
@@ -193,7 +198,7 @@ And I have a PDF file prepared for class,
 
 ---
 
-## 7. User Interface Requirements
+## 8. User Interface Requirements
 ### Wireframes
 **Teacher Wireframe**
 ![Teacher Wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/Wireframe_teacher_iter3_fixed.png)
@@ -275,7 +280,7 @@ And I have a PDF file prepared for class,
 
 ---
 
-## 8. Data Governance & Ethics
+## 9. Data Governance & Ethics
 - **Consent Management**: Capture explicit guardian consent for minors; persist consent version, timestamp, and policy reference; re-consent triggered after substantive policy updates.
 - **Data Minimization**: Collect only essential PII (name, email, role); redact STT transcripts before downstream analytics to remove sensitive phrases; anonymize aggregated reports.
 - **Bias Monitoring**: Quarterly review of AI scoring across demographic cohorts; maintain fairness dashboard (gender, grade level, language proficiency); flag deviations greater than ±5%.
@@ -284,7 +289,7 @@ And I have a PDF file prepared for class,
 
 ---
 
-## 9. Release & QA Checklist
+## 10. Release & QA Checklist
  - **Static & Formatting Checks**: GitHub Actions workflow `.github/workflows/precommit.yml` runs `pre-commit run --all-files` on every push/PR. Locally, contributors install the same hooks via `pre-commit install` (`DEVELOPMENT.md`).
  - **Backend Test Suite**: Pytest is the canonical runner (`requirements.txt` includes pytest/pytest-django). Integration coverage lives under `backend/tests/test_integration.py` and feature modules in `assignments/`, `courses/`, `submissions/`, etc. Command: `cd backend && pytest -q`.
  - **Frontend Instrumentation Tests**: Android UI and ViewModel tests reside in `frontend/app/src/androidTest/...` with a custom `HiltTestRunner`. Developers trigger them manually with `./gradlew connectedAndroidTest`; there is no CI job yet.
