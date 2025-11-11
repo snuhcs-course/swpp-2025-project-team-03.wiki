@@ -142,7 +142,7 @@ And I have a PDF file prepared for class,
 - **when** I request a report of their academic achievement,
 - **then** the system should generate a report. And the report should include each student’s performance based on verbal responses. So I can analyze and use it for teaching.
 
-**Scenario: Teacher checks a student's performance report
+**Scenario: Teacher checks a student's performance report**
 
 - **Given** that I am a teacher reviewing a student’s completed assignment,
 - **when** I open the student’s report,
