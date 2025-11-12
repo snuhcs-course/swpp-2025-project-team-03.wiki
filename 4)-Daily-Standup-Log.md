@@ -1,4 +1,42 @@
 <details>
+<summary> Date: 2025-11-12</summary>
+
+### 👤 Doyeon Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+
+- ✅ Yesterday: Fixed AllStudentsScreen (Removed the back arrow and “All Students” text & Removed message icons & Disabled student list clicks)
+- 🔧 Today: Strengthened signup error handling & Added logout confirmation modal
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+</details>
+
+---
+
+
+<details>
 <summary> Date: 2025-11-11</summary>
 
 ### 👤 Doyeon Kim
@@ -15,8 +53,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed CreateAssignmentScreen (Display a toast when question generation is completed & Removed all message-related modules)
+- 🔧 Today: Fixed AllStudentsScreen (Removed the back arrow and “All Students” text & Removed message icons & Disabled student list clicks)
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -51,8 +89,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed CreateAssignmentScreen (Made date and time selection via calendar picker & Added publish time setting)
+- 🔧 Today: Fixed CreateAssignmentScreen (Display a toast when question generation is completed & Removed all message-related modules)
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -87,8 +125,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed CreateClassScreen (Replaced all “수업” wording & Deleted the arrow icon)
+- 🔧 Today: Fixed CreateAssignmentScreen (Made date and time selection via calendar picker & Added publish time setting)
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -123,8 +161,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed CreateClassScreen (Updated the header title from “Teacher Page” to “Class Management”)
+- 🔧 Today: Fixed CreateClassScreen (Replaced all “수업” wording & Deleted the arrow icon)
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -159,8 +197,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed TeacherClassDetailScreen (Displayed total students, total assignments, and assignment list for the class)
+- 🔧 Today: Fixed CreateClassScreen (Updated the header title from “Teacher Page” to “Class Management”)
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -195,8 +233,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed button/timestamp/card etc. overall UI
+- 🔧 Today: Fixed TeacherClassDetailScreen (Displayed total students, total assignments, and assignment list for the class)
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -231,8 +269,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed API Integration (Submitted assignment update required in teacher's screen)
+- 🔧 Today: Fixed button/timestamp/card etc. overall UI
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -267,8 +305,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed TeacherAssignmentDetailScreen (Connected APIs for submission rate, average score, and submitted students)
+- 🔧 Today: Fixed API Integration (Submitted assignment update required in teacher's screen)
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -303,8 +341,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed TeacherDashboardScreen (Updated “View Results / Edit” UI)
+- 🔧 Today: Fixed TeacherAssignmentDetailScreen (Connected APIs for submission rate, average score, and submitted students)
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -340,7 +378,7 @@
 ### 👤 Junha Kim
 
 - ✅ Yesterday: Unit testing for CRUD endpoints(Frontend)
-- 🔧 Today: None
+- 🔧 Today: Fixed TeacherDashboardScreen (Updated “View Results / Edit” UI)
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
