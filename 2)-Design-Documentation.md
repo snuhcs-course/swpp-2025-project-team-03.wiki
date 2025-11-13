@@ -99,7 +99,7 @@
 
 ### 2.2 Class Diagrams & Data Models
 - **Frontend**: Show class diagram ().
-<img width="4096" height="3259" alt="class_diagram" src="https://github.com/user-attachments/assets/07e3edec-dc3d-4d0d-a35e-e4b0dd32abe6" />
+<img width="1024" height="800" alt="class_diagram" src="https://github.com/user-attachments/assets/07e3edec-dc3d-4d0d-a35e-e4b0dd32abe6" />
 - **Backend**: Show service/entity structure.
 ![Class Diagram Back](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/class%20diagram_backend.png)
 - **Database**
