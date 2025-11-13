@@ -101,7 +101,9 @@
 - **Frontend**: Show class diagram ().
 <img width="1024" height="800" alt="class_diagram" src="https://github.com/user-attachments/assets/07e3edec-dc3d-4d0d-a35e-e4b0dd32abe6" />
 - **Backend**: Show service/entity structure.
-![Class Diagram Back](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/class%20diagram_backend.png)
+<img width="817" height="751" alt="image" src="https://github.com/user-attachments/assets/061554c2-ba93-4865-9da6-83d3b25cb6ac" />
+<img width="1297" height="831" alt="image" src="https://github.com/user-attachments/assets/3c418122-dc1c-43e0-8594-cb533d42f686" />
+
 - **Database**
 <img width="1252" height="800" alt="image" src="https://github.com/user-attachments/assets/ac47fba8-ddb2-49b1-95b4-b27d9ae18dc5" />
 
