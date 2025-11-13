@@ -102,50 +102,31 @@
 ---
 
 #### Frontend – Class Diagrams
-
-| Frontend Diagram 1 | Frontend Diagram 2 | Frontend Diagram 3 |
-| --- | --- | --- |
-| <img width="1200" height="1100" alt="image" src="https://github.com/user-attachments/assets/e9a6307a-73c4-44d1-baa1-38e3e83daaac" /> | <img width="1179" height="1032" alt="image" src="https://github.com/user-attachments/assets/1e963b7b-2f5c-42fe-bbec-22b0dd94dc7d" /> | <img width="1048" height="912" alt="image" src="https://github.com/user-attachments/assets/bdb3ee75-413b-4523-a358-6caf3efba3d6" /> |
-
-| Frontend Diagram 4 | Frontend Diagram 5 | Frontend Diagram 6 |
-| --- | --- | --- |
-| <img width="460" height="392" alt="image" src="https://github.com/user-attachments/assets/3d7987b1-ac2e-40bc-ade8-1c274085015a" /> | <img width="499" height="403" alt="image" src="https://github.com/user-attachments/assets/3547cb2f-c489-4463-a19c-9e6636fef730" /> | <img width="1202" height="735" alt="image" src="https://github.com/user-attachments/assets/908544fd-1c32-4dbf-b8b7-a07333c5e268" /> |
-
-| Frontend Diagram 7 | Frontend Diagram 8 | Frontend Diagram 9 |
-| --- | --- | --- |
-| <img width="1137" height="1028" alt="image" src="https://github.com/user-attachments/assets/82c3b193-301e-487e-8d5c-1926cc2517e0" /> | <img width="225" height="145" alt="image" src="https://github.com/user-attachments/assets/5dc9737a-99a1-45ef-b0d0-ce3e29a6205a" /> | <img width="1100" height="1200" alt="image" src="https://github.com/user-attachments/assets/1348193a-2228-4de6-91e2-61358469c3ef" /> |
-
-| Frontend Diagram 10 | Frontend Diagram 11 | Frontend Diagram 12 |
-| --- | --- | --- |
-| <img width="360" height="554" alt="image" src="https://github.com/user-attachments/assets/4266d38a-a07e-4560-a756-2d43ef53b43f" /> | <img width="386" height="371" alt="image" src="https://github.com/user-attachments/assets/e4b538c0-ba4f-43eb-ac16-81020e0a8abd" /> | <img width="269" height="259" alt="image" src="https://github.com/user-attachments/assets/2bfc0861-fb3e-4ec8-b80f-0a8b59dd14b2" /> |
-
-| Frontend Diagram 13 | Frontend Diagram 14 | Frontend Diagram 15 |
-| --- | --- | --- |
-| <img width="885" height="684" alt="image" src="https://github.com/user-attachments/assets/fb0485be-1f6c-4a8c-b72d-b193fa745cbf" /> | <img width="348" height="620" alt="image" src="https://github.com/user-attachments/assets/dd2df236-105a-426b-baf4-2b8a28d27bb3" /> | <img width="801" height="566" alt="image" src="https://github.com/user-attachments/assets/e5e93d32-c958-4895-acaa-5522817f7cf1" /> |
-
-| Frontend Diagram 16 | Frontend Diagram 17 | Frontend Diagram 18 |
-| --- | --- | --- |
-| <img width="801" height="566" alt="image" src="https://github.com/user-attachments/assets/15fd5b53-12a7-439a-88c9-6c842a1370ab" /> | <img width="468" height="696" alt="image" src="https://github.com/user-attachments/assets/ce857e29-a787-43a4-97e9-fd11488baa00" /> | <img width="695" height="603" alt="image" src="https://github.com/user-attachments/assets/a935424b-2e23-45bd-9807-7da246c29231" /> |
-
-| Frontend Diagram 19 |
-| --- |
-| <img width="677" height="193" alt="image" src="https://github.com/user-attachments/assets/9fe6ae35-8e74-4537-8f5c-02168373527d" /> |
+<img width="1200" height="1100" alt="image" src="https://github.com/user-attachments/assets/e9a6307a-73c4-44d1-baa1-38e3e83daaac" /> 
+<img width="1179" height="1032" alt="image" src="https://github.com/user-attachments/assets/1e963b7b-2f5c-42fe-bbec-22b0dd94dc7d" /> 
+<img width="1048" height="912" alt="image" src="https://github.com/user-attachments/assets/bdb3ee75-413b-4523-a358-6caf3efba3d6" /> 
+<img width="460" height="392" alt="image" src="https://github.com/user-attachments/assets/3d7987b1-ac2e-40bc-ade8-1c274085015a" /> 
+<img width="499" height="403" alt="image" src="https://github.com/user-attachments/assets/3547cb2f-c489-4463-a19c-9e6636fef730" /> 
+<img width="1202" height="735" alt="image" src="https://github.com/user-attachments/assets/908544fd-1c32-4dbf-b8b7-a07333c5e268" /> 
+<img width="1137" height="1028" alt="image" src="https://github.com/user-attachments/assets/82c3b193-301e-487e-8d5c-1926cc2517e0" /> 
+<img width="225" height="145" alt="image" src="https://github.com/user-attachments/assets/5dc9737a-99a1-45ef-b0d0-ce3e29a6205a" /> 
+<img width="1100" height="1200" alt="image" src="https://github.com/user-attachments/assets/1348193a-2228-4de6-91e2-61358469c3ef" /> 
+<img width="360" height="554" alt="image" src="https://github.com/user-attachments/assets/4266d38a-a07e-4560-a756-2d43ef53b43f" /> 
+<img width="386" height="371" alt="image" src="https://github.com/user-attachments/assets/e4b538c0-ba4f-43eb-ac16-81020e0a8abd" /> 
+<img width="269" height="259" alt="image" src="https://github.com/user-attachments/assets/2bfc0861-fb3e-4ec8-b80f-0a8b59dd14b2" /> 
+<img width="885" height="684" alt="image" src="https://github.com/user-attachments/assets/fb0485be-1f6c-4a8c-b72d-b193fa745cbf" /> 
+<img width="348" height="620" alt="image" src="https://github.com/user-attachments/assets/dd2df236-105a-426b-baf4-2b8a28d27bb3" /> 
+<img width="801" height="566" alt="image" src="https://github.com/user-attachments/assets/e5e93d32-c958-4895-acaa-5522817f7cf1" /> 
+<img width="801" height="566" alt="image" src="https://github.com/user-attachments/assets/15fd5b53-12a7-439a-88c9-6c842a1370ab" /> 
+<img width="468" height="696" alt="image" src="https://github.com/user-attachments/assets/ce857e29-a787-43a4-97e9-fd11488baa00" /> 
+<img width="695" height="603" alt="image" src="https://github.com/user-attachments/assets/a935424b-2e23-45bd-9807-7da246c29231" /> 
+<img width="677" height="193" alt="image" src="https://github.com/user-attachments/assets/9fe6ae35-8e74-4537-8f5c-02168373527d" />
 
 ---
 
 #### Backend – Service & Entity Structure
 
-| Backend Diagram 1 | Backend Diagram 2 | Backend Diagram 3 |
-| --- | --- | --- |
-| <img width="817" height="751" alt="image" src="https://github.com/user-attachments/assets/061554c2-ba93-4865-9da6-83d3b25cb6ac" /> | <img width="1297" height="831" alt="image" src="https://github.com/user-attachments/assets/3c418122-dc1c-43e0-8594-cb533d42f686" /> | <img width="569" height="322" alt="image" src="https://github.com/user-attachments/assets/3fa9d8ea-afe4-4ca2-a9bc-b9e73c55c882" /> |
-
-| Backend Diagram 4 | Backend Diagram 5 | Backend Diagram 6 |
-| --- | --- | --- |
-| <img width="707" height="278" alt="image" src="https://github.com/user-attachments/assets/4a21baf7-57c6-4b69-9690-bb5c43e5215e" /> | <img width="245" height="279" alt="image" src="https://github.com/user-attachments/assets/d68ca0d0-edca-4fd3-9aa0-0142dd67b182" /> | <img width="1200" height="800" alt="image" src="https://github.com/user-attachments/assets/36346eb7-1b36-4688-9f1e-10eaad3f870e" /> |
-
-| Backend Diagram 7 | Backend Diagram 8 | Backend Diagram 9 |
-| --- | --- | --- |
-| <img width="675" height="699" alt="image" src="https://github.com/user-attachments/assets/8c510950-54e1-401c-847f-2afe6b057a9c" /> | <img width="508" height="387" alt="image" src="https://github.com/user-attachments/assets/1d8392f1-769c-4c72-a70e-fc57b7e2b3a7" /> | <img width="1200" height="700" alt="image" src="https://github.com/user-attachments/assets/51538b33-d7b1-4767-ac15-dec31220bf6e" /> |
+<img width="817" height="751" alt="image" src="https://github.com/user-attachments/assets/061554c2-ba93-4865-9da6-83d3b25cb6ac" /> <img width="1297" height="831" alt="image" src="https://github.com/user-attachments/assets/3c418122-dc1c-43e0-8594-cb533d42f686" /> <img width="569" height="322" alt="image" src="https://github.com/user-attachments/assets/3fa9d8ea-afe4-4ca2-a9bc-b9e73c55c882" /> <img width="707" height="278" alt="image" src="https://github.com/user-attachments/assets/4a21baf7-57c6-4b69-9690-bb5c43e5215e" /> <img width="245" height="279" alt="image" src="https://github.com/user-attachments/assets/d68ca0d0-edca-4fd3-9aa0-0142dd67b182" /> <img width="1200" height="800" alt="image" src="https://github.com/user-attachments/assets/36346eb7-1b36-4688-9f1e-10eaad3f870e" /> <img width="675" height="699" alt="image" src="https://github.com/user-attachments/assets/8c510950-54e1-401c-847f-2afe6b057a9c" /> <img width="508" height="387" alt="image" src="https://github.com/user-attachments/assets/1d8392f1-769c-4c72-a70e-fc57b7e2b3a7" /> <img width="1200" height="700" alt="image" src="https://github.com/user-attachments/assets/51538b33-d7b1-4767-ac15-dec31220bf6e" />
 
 ---
 
