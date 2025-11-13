@@ -110,6 +110,14 @@
 <img width="1100" height="1200" alt="image" src="https://github.com/user-attachments/assets/1348193a-2228-4de6-91e2-61358469c3ef" />
 <img width="360" height="554" alt="image" src="https://github.com/user-attachments/assets/4266d38a-a07e-4560-a756-2d43ef53b43f" />
 <img width="386" height="371" alt="image" src="https://github.com/user-attachments/assets/e4b538c0-ba4f-43eb-ac16-81020e0a8abd" />
+<img width="269" height="259" alt="image" src="https://github.com/user-attachments/assets/2bfc0861-fb3e-4ec8-b80f-0a8b59dd14b2" />
+<img width="885" height="684" alt="image" src="https://github.com/user-attachments/assets/fb0485be-1f6c-4a8c-b72d-b193fa745cbf" />
+<img width="348" height="620" alt="image" src="https://github.com/user-attachments/assets/dd2df236-105a-426b-baf4-2b8a28d27bb3" />
+<img width="801" height="566" alt="image" src="https://github.com/user-attachments/assets/e5e93d32-c958-4895-acaa-5522817f7cf1" />
+<img width="801" height="566" alt="image" src="https://github.com/user-attachments/assets/15fd5b53-12a7-439a-88c9-6c842a1370ab" />
+<img width="468" height="696" alt="image" src="https://github.com/user-attachments/assets/ce857e29-a787-43a4-97e9-fd11488baa00" />
+<img width="695" height="603" alt="image" src="https://github.com/user-attachments/assets/a935424b-2e23-45bd-9807-7da246c29231" />
+<img width="677" height="193" alt="image" src="https://github.com/user-attachments/assets/9fe6ae35-8e74-4537-8f5c-02168373527d" />
 
 
 - **Backend**: Show service/entity structure.
