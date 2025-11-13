@@ -28,7 +28,7 @@
 ### 👤 Suhan Jang
 
 - ✅ Yesterday: check server status
-- 🔧 Today: user friendly error message + remove visible date
+- 🔧 Today: user friendly error message + remove visible date + fix many many ui.....
 - ⚠ Blockers: None
 
 </details>
