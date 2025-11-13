@@ -93,7 +93,6 @@
 - **AWS S3**: Storage for assignment materials and audio artifacts via presigned URL uploads/checks.
 
 <img width="780" height="530" alt="image" src="https://github.com/user-attachments/assets/fadea8d4-5168-40f0-9296-c7e3b9ab0110" />
-<img width="1179" height="1032" alt="image" src="https://github.com/user-attachments/assets/0aab92bf-7a94-46a6-9d55-2bfd2f837faf" />
 
 
 ---
@@ -103,6 +102,15 @@
 <img width="1200" height="1100" alt="image" src="https://github.com/user-attachments/assets/e9a6307a-73c4-44d1-baa1-38e3e83daaac" />
 <img width="1179" height="1032" alt="image" src="https://github.com/user-attachments/assets/1e963b7b-2f5c-42fe-bbec-22b0dd94dc7d" />
 <img width="1048" height="912" alt="image" src="https://github.com/user-attachments/assets/bdb3ee75-413b-4523-a358-6caf3efba3d6" />
+<img width="460" height="392" alt="image" src="https://github.com/user-attachments/assets/3d7987b1-ac2e-40bc-ade8-1c274085015a" />
+<img width="499" height="403" alt="image" src="https://github.com/user-attachments/assets/3547cb2f-c489-4463-a19c-9e6636fef730" />
+<img width="1202" height="735" alt="image" src="https://github.com/user-attachments/assets/908544fd-1c32-4dbf-b8b7-a07333c5e268" />
+<img width="1137" height="1028" alt="image" src="https://github.com/user-attachments/assets/82c3b193-301e-487e-8d5c-1926cc2517e0" />
+<img width="225" height="145" alt="image" src="https://github.com/user-attachments/assets/5dc9737a-99a1-45ef-b0d0-ce3e29a6205a" />
+<img width="1100" height="1200" alt="image" src="https://github.com/user-attachments/assets/1348193a-2228-4de6-91e2-61358469c3ef" />
+<img width="360" height="554" alt="image" src="https://github.com/user-attachments/assets/4266d38a-a07e-4560-a756-2d43ef53b43f" />
+<img width="386" height="371" alt="image" src="https://github.com/user-attachments/assets/e4b538c0-ba4f-43eb-ac16-81020e0a8abd" />
+
 
 - **Backend**: Show service/entity structure.
 <img width="817" height="751" alt="image" src="https://github.com/user-attachments/assets/061554c2-ba93-4865-9da6-83d3b25cb6ac" />
