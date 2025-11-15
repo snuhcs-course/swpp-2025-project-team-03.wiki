@@ -209,6 +209,8 @@ And I have a PDF file prepared for class,
 
 ### Risk Management & Dealing Failure Cases 
 
+The application provides user-friendly messages in all error scenarios. For example, when a network error occurs, it displays clear guidance such as "Please check your network connection and try again." At the same time, creation and modification logic are handled safely to ensure database integrity is not compromised. Even when errors occur, transaction management and rollback mechanisms maintain data consistency, preventing partial saves or incomplete states from persisting.
+
 **Authentication**
 
 | Trigger | Displayed copy (original string → English meaning) | Location |
@@ -251,6 +253,19 @@ And I have a PDF file prepared for class,
 | Edit-assignment validation: missing required fields | “필수 항목을 모두 입력하고 올바른 형식인지 확인해주세요.” → “Fill out all required fields in the correct format.” | `EditAssignmentScreen`, “입력 오류” dialog |
 | Teacher dashboards with no data | “과제가 없습니다” / “반이 없습니다” / “학생이 없습니다” → “No assignments / No classes / No students.” | `TeacherDashboardScreen`, `TeacherClassesScreen`, `TeacherStudentsScreen`, `AllAssignmentsScreen`, `AllStudentsScreen`, `TeacherClassDetailScreen` empty states |
 | Teacher student lists with no matches | “등록 가능한 학생이 없습니다.”, “삭제할 학생이 없습니다.”, “검색 결과가 없습니다.” | `TeacherStudentsScreen`, `TeacherClassDetailScreen` empty states |
+| Network timeout during API call | “네트워크 연결 시간이 초과되었습니다. 다시 시도해주세요.” → “Network connection timed out. Please try again.” | Various screens, error state |
+| Network connection failure (UnknownHostException, ConnectException) | “네트워크 연결을 확인하고 다시 시도해주세요.” → “Please check your network connection and try again.” | Various screens, error state |
+| Assignment creation API failure | Server-supplied error message displayed | `CreateAssignmentScreen`, error banner |
+| Assignment update API failure | Server-supplied error message displayed | `EditAssignmentScreen`, error banner |
+| Assignment deletion API failure | Server-supplied error message displayed | `EditAssignmentScreen`, deletion confirmation dialog |
+| Student enrollment API failure | Server-supplied error message displayed | `TeacherClassDetailScreen`, enrollment error |
+| Student removal API failure | Server-supplied error message displayed | `TeacherClassDetailScreen`, removal error |
+| Message sending API failure | Server-supplied error message or “메시지 전송에 실패했습니다” → “Failed to send message.” | `ClassMessageScreen`, error state |
+| PDF upload to S3 failure | “파일 업로드에 실패했습니다. 네트워크 연결을 확인하고 다시 시도해주세요.” → “File upload failed. Please check your network connection and try again.” | `CreateAssignmentScreen`, upload error |
+| Question generation API failure | Server-supplied error message displayed | `CreateAssignmentScreen`, question generation error |
+| Assignment statistics API failure | Server-supplied error message or fallback error | `TeacherAssignmentDetailScreen`, statistics error |
+| Class list fetch failure | Server-supplied error message displayed | `TeacherClassesScreen`, error state |
+| Student list fetch failure | Server-supplied error message displayed | `TeacherStudentsScreen`, error state |
 
 **Student Flow**
 
@@ -261,6 +276,17 @@ And I have a PDF file prepared for class,
 | Student report has no completed work | “완료한 과제가 없습니다” → “No completed assignments.” | `ReportScreen`, empty state |
 | Assignment detailed report fetch fails | Same messaging as teacher flow: “오류가 발생했습니다” / “알 수 없는 오류” | `AssignmentDetailedResultsScreen`, when accessed by students |
 | Assignment detailed report is empty | “결과가 없습니다” → “No results available.” | `AssignmentDetailedResultsScreen`, empty state |
+| Assignment list fetch failure | Server-supplied error message or fallback error | `StudentDashboardScreen`, `PendingAssignmentsScreen`, error state |
+| Personal assignment questions fetch failure | Server-supplied error message displayed | `AssignmentDetailScreen`, error state |
+| Next question fetch failure (all questions completed) | “모든 문제를 완료했습니다.” → “All questions completed.” | `AssignmentDetailScreen`, completion message |
+| Answer submission API failure | Server-supplied error message or “답변 제출에 실패했습니다.” → “Failed to submit answer.” | `AssignmentDetailScreen`, submission error |
+| Audio recording failure | “음성 녹음에 실패했습니다. 마이크 권한을 확인해주세요.” → “Audio recording failed. Please check microphone permissions.” | `AssignmentDetailScreen`, recording error |
+| Assignment completion API failure | Server-supplied error message or “과제 완료 처리에 실패했습니다.” → “Failed to complete assignment.” | `AssignmentDetailScreen`, completion error |
+| Personal assignment statistics fetch failure | Server-supplied error message or fallback error | `AssignmentDetailScreen`, statistics error |
+| Completed assignments fetch failure | Server-supplied error message displayed | `ReportScreen`, error state |
+| Network timeout during assignment operations | “네트워크 연결 시간이 초과되었습니다. 다시 시도해주세요.” → “Network connection timed out. Please try again.” | Various student screens, error state |
+| Network connection failure during assignment operations | “네트워크 연결을 확인하고 다시 시도해주세요.” → “Please check your network connection and try again.” | Various student screens, error state |
+
 
 
 ### Key Screens Overview
