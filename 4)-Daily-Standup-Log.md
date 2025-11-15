@@ -9,8 +9,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Updated tutorial screen UI.
+- 🔧 Today: Finalize Iter 4 and update all documents.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -46,8 +46,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Refined tutorial flow.
+- 🔧 Today: Updated tutorial screen UI.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -82,8 +82,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Finalized frontend coverage improvements and refactored flaky Espresso tests.
+- 🔧 Today: Refined tutorial flow.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -118,8 +118,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Added more Espresso scenarios focusing on navigation and error-screen rendering.
+- 🔧 Today: Finalized frontend coverage improvements and refactored flaky Espresso tests.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -156,8 +156,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Improved frontend test coverage by adding missing state-handling test cases.
+- 🔧 Today: Added more Espresso scenarios focusing on navigation and error-screen rendering.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -192,8 +192,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Drafted failure cases across assignment creation and reporting flows for testing scenarios.
+- 🔧 Today: Improved frontend test coverage by adding missing state-handling test cases.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -228,8 +228,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Broke down tasks for the Improvement after HE test and make simple workflow.
+- 🔧 Today: Drafted failure cases across assignment creation and reporting flows for testing scenarios.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -264,8 +264,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Summary for HE test Result.
+- 🔧 Today: Broke down tasks for the Improvement after HE test and make simple workflow.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -300,8 +300,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Prepare for HE test and make User scenario
+- 🔧 Today: Summary for HE test Result.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -336,8 +336,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Conducted HE test preparation
+- 🔧 Today: Prepare for HE test and make User scenario
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -372,8 +372,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Implemented initial Espresso tests for core UI components and interaction flows.
+- 🔧 Today: Conducted HE test preparation
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -408,8 +408,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Broke down tasks for the Iteration 4
+- 🔧 Today: Implemented initial Espresso tests for core UI components and interaction flows.
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -444,8 +444,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Verified all integrations, finalized ID mapping, and deployed stable build.
+- 🔧 Today: Broke down tasks for the Iteration 4
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
