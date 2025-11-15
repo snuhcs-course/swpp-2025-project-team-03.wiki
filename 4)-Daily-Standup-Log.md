@@ -4,7 +4,7 @@
 ### 👤 Doyeon Kim
 
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Fixing error in assignment screen
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -40,7 +40,7 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
+- ✅ Yesterday: Added class info to Dashboard & added skip result screen & improved UI of StudentDashboard & fixed bugs
 - 🔧 Today: None
 - ⚠ Blockers: None
 
@@ -76,8 +76,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Unified banner styles across the app
+- 🔧 Today: Added class info to Dashboard & added skip result screen & improved UI of StudentDashboard & fixed bugs
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -113,7 +113,7 @@
 ### 👤 Doyeon Kim
 
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Unified banner styles across the app
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -150,7 +150,7 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
+- ✅ Yesterday: Fixed UI for StudentDashboardScreen & AssignmentDetailedResultsScreen
 - 🔧 Today: None
 - ⚠ Blockers: None
 
@@ -186,8 +186,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed AssignmentScreen's UI & add features
+- 🔧 Today: Fixed UI for StudentDashboardScreen & AssignmentDetailedResultsScreen
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -223,7 +223,7 @@
 ### 👤 Doyeon Kim
 
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Fixed AssignmentScreen's UI & add features
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -258,7 +258,7 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
+- ✅ Yesterday: Deleted unused AllStudentAssignmentsScreen
 - 🔧 Today: None
 - ⚠ Blockers: None
 
@@ -294,8 +294,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed wrong navigation & better usability in login/signup screen
+- 🔧 Today: Deleted unused AllStudentAssignmentsScreen
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -330,8 +330,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed student assignment continuing screen & reportScreen UI
+- 🔧 Today: Fixed wrong navigation & better usability in login/signup screen
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -366,8 +366,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed AssignmentDetailedResultsScreen (Added tail question student answer/model answer/explanation)
+- 🔧 Today: Fixed student assignment continuing screen & reportScreen UI
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -402,8 +402,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Updated correctness evaluating prompt for broader semantic correctness & threshold
+- 🔧 Today: Fixed AssignmentDetailedResultsScreen (Added tail question student answer/model answer/explanation)
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -438,8 +438,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed prompts & added examples & backend integration test
+- 🔧 Today: Updated correctness evaluating prompt for broader semantic correctness & threshold
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
