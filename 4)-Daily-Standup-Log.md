@@ -1,4 +1,77 @@
 <details>
+<summary> Date: 2025-11-15</summary>
+
+### 👤 Doyeon Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+
+- ✅ Yesterday: check server status
+- 🔧 Today: user friendly error message + remove visible date + fix many many ui.....
+- ⚠ Blockers: None
+
+</details>
+
+---
+
+<details>
+<summary> Date: 2025-11-14</summary>
+
+### 👤 Doyeon Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+
+- ✅ Yesterday: check server status
+- 🔧 Today: user friendly error message + remove visible date + fix many many ui.....
+- ⚠ Blockers: None
+
+</details>
+
+---
+<details>
 <summary> Date: 2025-11-13</summary>
 
 ### 👤 Doyeon Kim
