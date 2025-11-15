@@ -21,7 +21,7 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
+- ✅ Yesterday: Deleted teacherAssignmentResultsScreen and Fixed teacherStudentAssignmentDeatailScreen (feat tail question toggle & load Student Results logic & fix race condition bug)
 - 🔧 Today: None
 - ⚠ Blockers: None
 
@@ -59,7 +59,7 @@
 ### 👤 Junyoung An
 
 - ✅ Yesterday: Deleted AllAssignmentsScreen & Fixed teacherDashboardScreen (add filter feature to TeacherAssignmentCard & add result and edit buttons to TeacherAssignmentCard)
-- 🔧 Today: Fixed teacherStudentsScreen (change VTCard to VTStatsCard & change StudentListItem)
+- 🔧 Today: Deleted teacherAssignmentResultsScreen and Fixed teacherStudentAssignmentDeatailScreen (feat tail question toggle & load Student Results logic & fix race condition bug)
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
