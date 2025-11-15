@@ -440,12 +440,6 @@ TOTAL                                                                     2743  
 - **Stress Scenarios**: Evaluate STT + scoring pipeline with noisy audio, code-switching, and long pauses; ensure graceful degradation and clear feedback to users.
 - **Explainability Review**: Random sample of AI feedback audited weekly by pedagogy lead; flagged feedback enters retraining backlog.
 
-### 4.1.4 Non-Functional Validation
-- **Load Testing**: k6 scenarios simulate 10k concurrent quiz submissions; KPIs tracked (API latency, queue depth, error rate).
-- **Chaos Testing**: Inject failures (S3 outage, STT timeout) in staging to verify retries, fallbacks, and incident alerts.
-- **Security Validation**: Quarterly vulnerability scans, manual pen test scripts, JWT spoofing attempts, privilege escalation checks.
-- **Accessibility Audit**: AXE automated scan + manual screen reader walkthrough; track issues in accessibility backlog with SLA 2 iterations.
-- **Localization QA**: Snapshot tests for KR/EN strings, date/number formatting, pluralization; fallback to English when translation missing.
 
 ### 4.2 Acceptance Testing
 Selected User Stories
@@ -497,14 +491,28 @@ Selected User Stories
 - **AI**: OpenAI, Google Cloud STT
 
 ## 6. Risk Management & Mitigation
-| Risk | Impact | Likelihood | Mitigation Strategy | Owner |
-|------|--------|------------|---------------------|-------|
+
+**Implemented Risk Mitigation Strategies:**
+
+| Risk | Impact | Likelihood | Mitigation Strategy (Implemented) | Implementation Location |
+|------|--------|------------|-----------------------------------|-------------------------|
+| Database transaction failures | High | Medium | Django `transaction.atomic()` ensures atomic operations with automatic rollback on exceptions for question generation operations | `backend/questions/views.py` (line 141) |
+| Network timeout during API calls | High | High | OkHttpClient timeout configuration (60s connect, 120s read, 60s write), user-friendly error messages | `frontend/app/src/main/java/com/example/voicetutor/di/NetworkModule.kt` (lines 45-47) |
+| Partial data saves on creation failures | High | Medium | Try-except blocks catch exceptions before database commits; errors return user-friendly Korean messages | All backend views (e.g., `backend/assignments/views.py`, `backend/courses/views.py`) wrap operations in try-except |
+| API error response inconsistency | Medium | Medium | Standardized `create_api_response()` helper function returns consistent error format with Korean messages | `backend/assignments/views.py` (line 27), `backend/courses/views.py` (line 31), `backend/submissions/views.py` (line 32), `backend/feedbacks/views.py` (line 18) |
+| Exception message exposure to users | Low | Medium | Backend catches exceptions and returns user-friendly Korean messages (e.g., "과제 목록 조회 중 오류가 발생했습니다"); frontend displays server-supplied messages | All backend views wrap operations in try-except blocks |
+
+**Planned Risk Mitigation Strategies:**
+
+| Risk | Impact | Likelihood | Mitigation Strategy (Planned) | Owner |
+|------|--------|------------|-------------------------------|-------|
+| Offline submission backlog | Medium | High | `OfflineManager` class exists but not yet integrated; pending actions queue, retry mechanism (max 3 retries), background sync | Mobile Lead |
 | AI scoring drift produces biased feedback | High | Medium | Weekly golden-set evaluation, automated drift alerts, human review queue | AI Lead |
 | STT outage or degraded accuracy | High | Medium | Multi-region STT endpoints, fallback provider (Naver CLOVA), pre-cached prompts for manual transcription | Backend Lead |
 | PDF parsing failure on complex documents | Medium | Medium | Graceful fallback to manual question creation, PDF preprocessing heuristics, validation before publish | Content Team |
-| Mobile app offline submission backlog | Medium | High | Background uploader with conflict resolution, dashboard alert for pending submissions > 24h | Mobile Lead |
 | Data breach of stored audio files | Critical | Low | Encryption at rest, signed URL expiry (5 min), access logging, quarterly security audit | Security Officer |
 | Regulatory change (PIPA/GDPR updates) | Medium | Medium | Legal watchlist, configurable retention policies, fast track for policy updates | Compliance Officer |
+
 
 ## 7. Glossary & References
 - **Tail Question**: Follow-up AI question triggered when accuracy/confidence below threshold.
