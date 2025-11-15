@@ -130,8 +130,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed All TeacherScreens (Syntax integration for all teacher screens)
+- 🔧 Today: Fixed teacherDashboardScreen (add navigate feature on DashboardSummaryCard)
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -168,8 +168,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed AllStudentsScreen (add class list to AllStudentsCard & Redesign VTCard to VTCard2)
+- 🔧 Today: Fixed All TeacherScreens (Syntax integration for all teacher screens)
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -205,7 +205,7 @@
 ### 👤 Junyoung An
 
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Fixed AllStudentsScreen (add class list to AllStudentsCard & Redesign VTCard to VTCard2)
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
