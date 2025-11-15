@@ -207,7 +207,7 @@ And I have a PDF file prepared for class,
 <img width="924" height="1014" alt="image" src="https://github.com/user-attachments/assets/fc3f9f5c-b557-4cfa-839a-6799b3143e25" />
 
 
-### Failure Cases 
+### Risk Management & Dealing Failure Cases 
 
 **Authentication**
 
