@@ -33,7 +33,7 @@
 | 2.3    | 2025-11-02 | Added failure cases & Updated Wireframe |
 | 3.0    | 2025-11-09 | Expanded detailed requirements, KPIs, and compliance criteria |
 | 3.1    | 2025-11-11 | Updated User Stories, Release & QA Checklist|
-| 3.1    | 2025-11-11 | Updated Failure case|
+| 3.2    | 2025-11-15 | Updated Failure case|
 ---
 
 ## 2. Project Abstract
