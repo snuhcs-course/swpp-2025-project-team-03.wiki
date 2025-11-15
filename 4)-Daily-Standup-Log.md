@@ -58,8 +58,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Deleted AllAssignmentsScreen & Fixed teacherDashboardScreen (add filter feature to TeacherAssignmentCard & add result and edit buttons to TeacherAssignmentCard)
+- 🔧 Today: Fixed teacherStudentsScreen (change VTCard to VTStatsCard & change StudentListItem)
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -94,8 +94,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fixed teacherDashboardScreen (add navigate feature on DashboardSummaryCard)
+- 🔧 Today: Deleted AllAssignmentsScreen & Fixed teacherDashboardScreen (add filter feature to TeacherAssignmentCard & add result and edit buttons to TeacherAssignmentCard)
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
