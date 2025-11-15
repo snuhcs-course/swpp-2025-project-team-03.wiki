@@ -201,10 +201,11 @@ And I have a PDF file prepared for class,
 ## 8. User Interface Requirements
 ### Wireframes
 **Teacher Wireframe**
-![Teacher Wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/Wireframe_teacher_iter3_fixed.png)
+<img width="1070" height="1172" alt="image" src="https://github.com/user-attachments/assets/6734d98a-a0bb-4f6e-b1f6-a5ca284985a1" />
 
 **Student Wireframe**
-![Student Wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/Wireframe_student_iter3_fixed.png)
+<img width="924" height="1014" alt="image" src="https://github.com/user-attachments/assets/fc3f9f5c-b557-4cfa-839a-6799b3143e25" />
+
 
 ### Failure Cases 
 
