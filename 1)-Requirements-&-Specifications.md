@@ -208,8 +208,9 @@ And I have a PDF file prepared for class,
 
 
 ### Risk Management & Dealing Failure Cases 
+The application provides user-friendly messages in all error scenarios. Backend APIs return structured error responses with Korean messages (e.g., "과제 목록 조회 중 오류가 발생했습니다" for assignment list fetch failures). Frontend ViewModels catch exceptions from Repository layers and display error messages to users. When network errors occur (timeout, connection failure), the frontend displays guidance such as "네트워크 연결을 확인하고 다시 시도해주세요" (Please check your network connection and try again).
 
-The application provides user-friendly messages in all error scenarios. For example, when a network error occurs, it displays clear guidance such as "Please check your network connection and try again." At the same time, creation and modification logic are handled safely to ensure database integrity is not compromised. Even when errors occur, transaction management and rollback mechanisms maintain data consistency, preventing partial saves or incomplete states from persisting.
+Database operations are protected using Django's `transaction.atomic()` decorator/context manager (implemented in `backend/questions/views.py`). This ensures that multi-step operations either complete entirely or roll back completely, preventing partial saves or inconsistent database states. For example, question generation operations are wrapped in atomic transactions to maintain data integrity.
 
 **Authentication**
 
@@ -287,7 +288,7 @@ The application provides user-friendly messages in all error scenarios. For exam
 | Network timeout during assignment operations | “네트워크 연결 시간이 초과되었습니다. 다시 시도해주세요.” → “Network connection timed out. Please try again.” | Various student screens, error state |
 | Network connection failure during assignment operations | “네트워크 연결을 확인하고 다시 시도해주세요.” → “Please check your network connection and try again.” | Various student screens, error state |
 
-
+---
 
 ### Key Screens Overview
 - **Onboarding**: Role selection (student/teacher), sign-up/login.  
