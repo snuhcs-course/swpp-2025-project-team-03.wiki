@@ -202,10 +202,12 @@ And I have a PDF file prepared for class,
 ## 8. User Interface Requirements
 ### Wireframes
 **Teacher Wireframe**
-![teacher wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/teacher-wireframe.png)
+[![teacher wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/teacher-wireframe.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/teacher-wireframe.png)
+
 
 **Student Wireframe**
-![student wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/student-wireframe.png)
+[![student wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/student-wireframe.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/student-wireframe.png)
+
 
 
 
