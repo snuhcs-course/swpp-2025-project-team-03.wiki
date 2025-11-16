@@ -272,7 +272,9 @@ Database operations are protected using Django's `transaction.atomic()` decorato
 | Class list fetch failure | Server-supplied error message displayed | `TeacherClassesScreen`, error state |
 | Student list fetch failure | Server-supplied error message displayed | `TeacherStudentsScreen`, error state |
 
+
 **Student Flow**
+
 
 | Trigger | Displayed copy (original string → English meaning) | Location |
 | --- | --- | --- |
