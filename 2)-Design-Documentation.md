@@ -103,6 +103,7 @@
 ---
 
 #### Frontend – Class Diagrams
+---
 
 [![fe-classdiagram-iter4-1](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/fe-classdiagram-iter4-1.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/fe-classdiagram-iter4-1.png)
 [![fe-classdiagram-iter4-2](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/fe-classdiagram-iter4-2.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/fe-classdiagram-iter4-2.png)
@@ -118,7 +119,6 @@
 [![fe-classdiagram-iter4-12](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/fe-classdiagram-iter4-12.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/fe-classdiagram-iter4-12.png)
 [![fe-classdiagram-iter4-13](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/fe-classdiagram-iter4-13.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/fe-classdiagram-iter4-13.png)
 [![fe-classdiagram-iter4-14](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/fe-classdiagram-iter4-14.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/fe-classdiagram-iter4-14.png)
-[![fe-classdiagram-iter4-15](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/fe-classdiagram-iter4-15.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/fe-classdiagram-iter4-15.png)
 [![fe-classdiagram-iter4-16](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/fe-classdiagram-iter4-16.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/fe-classdiagram-iter4-16.png)
 [![fe-classdiagram-iter4-17](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/fe-classdiagram-iter4-17.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/fe-classdiagram-iter4-17.png)
 [![fe-classdiagram-iter4-18](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/fe-classdiagram-iter4-18.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/fe-classdiagram-iter4-18.png)
@@ -126,6 +126,8 @@
 ---
 
 #### Backend – Service & Entity Structure
+
+---
 
 [![be-classdiagram-iter4-1](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/be-classdiagram-iter4-1.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/be-classdiagram-iter4-1.png)
 [![be-classdiagram-iter4-2](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/be-classdiagram-iter4-2.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/be-classdiagram-iter4-2.png)
@@ -140,6 +142,8 @@
 ---
 
 #### Database – ERD
+
+---
 
 [![erd-iter4](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/erd-iter4.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/erd-iter4.png)
 
