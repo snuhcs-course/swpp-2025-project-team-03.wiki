@@ -430,26 +430,6 @@ TOTAL                                                                     2743  
     - Ensured proper linking across modules (auto personal assignment creation, enrollment relations).
     - Confirmed cascade delete rules function correctly.
 
-#### 4.1.2 Frontend Testing
-
-- **Frameworks**: JUnit
-
-- **Architecture**: MVVM
-
-- **Coverage goal**: > 80% coverage per component.
-
-- **Testing Result**
-    - (To be updated with actual test results)
-
-- **Frontend Integration Test Summary**
-    - Implemented integration test for authentication workflows.
-    - Verified form validation, user input and login flows.
-    - Ensured UI state transitions.
-
----
-
-## Technical Details
-
 ### Backend Testing Framework Details
 
 The backend uses **pytest** as the primary testing framework with the following key components:
@@ -545,6 +525,21 @@ pytest --cov=. --cov-report=html
 # Skip slow tests
 pytest -m "not slow"
 ```
+
+#### 4.1.2 Frontend Testing
+
+- **Frameworks**: JUnit
+- **Architecture**: MVVM
+- **Coverage goal**: > 80% coverage per component.
+- **Testing Result**
+<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/2908aa69-8463-4255-8e4e-f6a3887d138e" />
+
+- **Frontend Integration Test Summary**
+    - Implemented integration test for authentication workflows.
+    - Verified form validation, user input and login flows.
+    - Ensured UI state transitions.
+
+---
 
 ### Frontend Testing Framework Details
 
@@ -706,7 +701,7 @@ Test configuration is defined in `frontend/app/build.gradle.kts`:
 7. **CI/CD**: Tests should run automatically in CI/CD pipelines
 8. **Pre-commit**: Code quality checks enforced before each commit
 
-## Continuous Integration
+### Continuous Integration
 
 Both frontend and backend tests should be integrated into CI/CD pipelines to ensure:
 - All tests pass before merging code
