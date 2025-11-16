@@ -537,7 +537,7 @@ pytest -m "not slow"
 - **Architecture**: MVVM
 - **Coverage goal**: > 80% coverage per component.
 - **Testing Result**
-<img width="1200" height="600" alt="image" src="https://github.com/user-attachments/assets/2908aa69-8463-4255-8e4e-f6a3887d138e" />
+[![frontend-test-iter4](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/frontend-test-iter4.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/frontend-test-iter4.png)
 
 - **Frontend Integration Test Summary**
     - Implemented integration test for authentication workflows.
