@@ -38,7 +38,7 @@
 | 3.1     | 2025-11-09 | Added detailed architecture, data flow, and DevOps specifications |
 | 3.2     | 2025-11-11 | Added Testing Plan |
 | 3.3     | 2025-11-15 | Added Risk Mitigation & Update Architecture, ERD, WireFrame |
-
+| 3.4     | 2025-11-16 | Upadate Testing Plan |
 ---
 
 ## 2. System Design
