@@ -123,20 +123,25 @@
 [![fe-classdiagram-iter4-17](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/fe-classdiagram-iter4-17.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/fe-classdiagram-iter4-17.png)
 [![fe-classdiagram-iter4-18](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/fe-classdiagram-iter4-18.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/fe-classdiagram-iter4-18.png)
 
-
 ---
 
 #### Backend – Service & Entity Structure
 
-
+[![be-classdiagram-iter4-1](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/be-classdiagram-iter4-1.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/be-classdiagram-iter4-1.png)
+[![be-classdiagram-iter4-2](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/be-classdiagram-iter4-2.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/be-classdiagram-iter4-2.png)
+[![be-classdiagram-iter4-3](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/be-classdiagram-iter4-3.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/be-classdiagram-iter4-3.png)
+[![be-classdiagram-iter4-4](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/be-classdiagram-iter4-4.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/be-classdiagram-iter4-4.png)
+[![be-classdiagram-iter4-5](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/be-classdiagram-iter4-5.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/be-classdiagram-iter4-5.png)
+[![be-classdiagram-iter4-6](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/be-classdiagram-iter4-6.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/be-classdiagram-iter4-6.png)
+[![be-classdiagram-iter4-7](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/be-classdiagram-iter4-7.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/be-classdiagram-iter4-7.png)
+[![be-classdiagram-iter4-8](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/be-classdiagram-iter4-8.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/be-classdiagram-iter4-8.png)
+[![be-classdiagram-iter4-9](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/be-classdiagram-iter4-9.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/be-classdiagram-iter4-9.png)
 
 ---
 
 #### Database – ERD
 
-<p align="center">
-  <img width="1252" height="800" alt="image" src="https://github.com/user-attachments/assets/ac47fba8-ddb2-49b1-95b4-b27d9ae18dc5" />
-</p>
+[![erd-iter4](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/erd-iter4.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/erd-iter4.png)
 
 The diagram above illustrates an Entity Relationship Diagram (ERD) outlining the Django models for our tutoring and AI quiz service. Each entity corresponds to a key feature in the platform, and the relationships define how classes, assignments, and personalized learning are connected.
 
