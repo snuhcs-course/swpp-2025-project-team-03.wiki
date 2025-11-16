@@ -15,7 +15,7 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
+- ✅ Yesterday: Support account deletion, Remove password-related mentions
 - 🔧 Today: None
 - ⚠ Blockers: None
 
@@ -52,8 +52,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Removed all legacy settings (prevent crashes) and display only Assigned Classes / Assigned Teacher Information neatly.
+- 🔧 Today: Support account deletion, Remove password-related mentions
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -88,8 +88,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Strengthened signup error handling & Added logout confirmation modal
+- 🔧 Today: Removed all legacy settings (prevent crashes) and display only Assigned Classes / Assigned Teacher Information neatly.
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
