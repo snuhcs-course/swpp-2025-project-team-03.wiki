@@ -302,36 +302,47 @@ All endpoints are served under /api/ and return the standard envelope { "success
 
 ---
 
+
 ## 4. Testing Plan (Iteration 4+)
+
 - We use pre-commit to automatically enforce code quality before each commit.
+
 ### 4.1 Unit Testing & Integration Testing
 
 **Schedule & Frequency**
+
 - **When**: 
     - Conducted continuously during feature development.
     - Each developer must run unit tests before creating a PR to develop.
     - Integration tests are executed every weekend.
+
 - **Frequency**:
     - Unit Tests → Daily (local development)
     - Integration Tests → Weekly (managed by PM)
 
 **Responsibilities**
+
 - **Developers**:
     - Write and maintain unit tests for their assigned modules.
     - Ensure tests pass before opening PRs.
+
 - **PM**:
     - Reviews PRs and enforces testing compliance.
     - Execute weekly integration tests.
 
 #### 4.1.1 Backend Testing
-- **Frameworks**: Pytest
-- **Architecture** : MTV, but templates are not used on backend (API-only).
-- **Coverage goal**: > 90% coverage per component.  
 
-- Testing Result
-  - Passed 532 tests and achieved total 93% total coverage.
-  - Per component coverage: Models:100%, Views: 97.7%
-  - Excluded manage.py, migrations, commands for dummy db, test files, and few files/lines that do not need to be included in tests. 
+- **Frameworks**: Pytest
+
+- **Architecture**: MTV, but templates are not used on backend (API-only).
+
+- **Coverage goal**: > 90% coverage per component.
+
+- **Testing Result**
+    - Passed 532 tests and achieved total 93% total coverage.
+    - Per component coverage: Models: 100%, Views: 97.7%
+    - Excluded manage.py, migrations, commands for dummy db, test files, and few files/lines that do not need to be included in tests.
+
 ```
 ---------- coverage: platform win32, python 3.13.7-final-0 -----------
 Name                                                                     Stmts   Miss  Cover
@@ -413,28 +424,295 @@ TOTAL                                                                     2743  
 =================================== 532 passed, 416 warnings in 217.01s (0:03:37) ===================================
 ```
 
-- Backend Integration Test Summary
-  - Verified end-to-end workflows for both teacher and student flows.
-  - Checked error handling for invalid requests, missing parameters, and unknown resources.
-  - Ensured proper linking across modules (auto personal assignment creation, enrollment relations).
-  - Confirmed cascade delete rules function correctly.
-
+- **Backend Integration Test Summary**
+    - Verified end-to-end workflows for both teacher and student flows.
+    - Checked error handling for invalid requests, missing parameters, and unknown resources.
+    - Ensured proper linking across modules (auto personal assignment creation, enrollment relations).
+    - Confirmed cascade delete rules function correctly.
 
 #### 4.1.2 Frontend Testing
+
 - **Frameworks**: JUnit
-- **Architecture** : MVVM
-- **Coverage goal**: > 80% coverage per component.  
 
-- Testing Result
-  - Passed 417 tests.
-  - Per component coverage: Viewmodel: 95%, Models: 87%
-  - As we are chaning our UI, we decided to implement UI(View) unit test in next iteration.
-![frontend test](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/frontend_test_iter3.png)
+- **Architecture**: MVVM
 
-- Frontend Integration Test Summary
-  - Implemented integration test for authentication workflows.
-  - Verified form validation, user input and login flows.
-  - Ensured UI state transitions.
+- **Coverage goal**: > 80% coverage per component.
+
+- **Testing Result**
+    - (To be updated with actual test results)
+
+- **Frontend Integration Test Summary**
+    - Implemented integration test for authentication workflows.
+    - Verified form validation, user input and login flows.
+    - Ensured UI state transitions.
+
+---
+
+## Technical Details
+
+### Backend Testing Framework Details
+
+The backend uses **pytest** as the primary testing framework with the following key components:
+
+- **pytest** (v8.3.4): Main testing framework
+- **pytest-django** (v4.9.0): Django integration for pytest
+- **pytest-cov** (v6.0.0): Code coverage reporting
+- **pytest-mock** (v3.15.1): Mocking utilities
+- **factory_boy** (v3.3.1): Test data generation
+- **coverage** (v7.11.0): Coverage analysis tool
+
+#### Test Organization
+
+Tests are organized within each Django app under a `tests/` directory:
+- `accounts/tests/`
+- `assignments/tests/`
+- `catalog/tests/`
+- `core/tests/`
+- `courses/tests/`
+- `feedbacks/tests/`
+- `questions/tests/`
+- `reports/tests/`
+- `submissions/tests/`
+- `tests/` (integration tests)
+
+#### Test Structure
+
+**Unit Tests**
+- **Model Tests**: Test model validation, relationships, and business logic
+- **Serializer Tests**: Test request/response serialization and validation
+- **View Tests**: Test API endpoints, authentication, authorization, and response formats
+- **Utility Tests**: Test helper functions and utility modules
+
+**Integration Tests**
+- Located in `backend/tests/test_integration.py`
+- Test complete workflows (e.g., teacher workflow: signup → class creation → student enrollment → assignment creation)
+- Use Django's `APIClient` for end-to-end API testing
+
+#### Testing Patterns
+
+**Fixtures**
+Tests use pytest fixtures for reusable test data setup:
+```python
+@pytest.fixture
+def api_client():
+    return APIClient()
+
+@pytest.fixture
+def teacher():
+    return Account.objects.create_user(...)
+
+@pytest.fixture
+def course_class(teacher, subject):
+    return CourseClass.objects.create(...)
+```
+
+**Database Access**
+All tests use `pytestmark = pytest.mark.django_db` to enable database access. Tests use an in-memory SQLite database by default (configured via Django settings).
+
+**Mocking**
+- Use `unittest.mock.patch` for mocking external services (e.g., AWS S3, Google Cloud Speech)
+- Mock external API calls and file operations
+- Use `factory_boy` for generating test data
+
+**Test Markers**
+Pytest markers are used to categorize tests:
+- `@pytest.mark.slow`: Marks slow-running tests (can be deselected with `-m "not slow"`)
+- `@pytest.mark.integration`: Marks integration tests
+
+#### Configuration
+
+Test configuration is defined in `backend/pytest.ini`:
+- Django settings module: `voicetutor.settings`
+- Test file patterns: `tests.py`, `test_*.py`, `*_tests.py`
+- Test paths: All app directories containing tests
+- Default options: Short traceback format, strict markers, disabled warnings
+
+#### Running Tests
+
+```bash
+# Run all tests
+pytest
+
+# Run tests for a specific app
+pytest assignments/tests/
+
+# Run specific test file
+pytest assignments/tests/test_assignment_apis.py -v
+
+# Run with coverage
+pytest --cov=. --cov-report=html
+
+# Skip slow tests
+pytest -m "not slow"
+```
+
+### Frontend Testing Framework Details
+
+The Android frontend uses a multi-layered testing approach:
+
+#### Unit Tests (`src/test/`)
+- **JUnit 4**: Core testing framework
+- **Mockito** (v5.11.0) & **Mockito-Kotlin** (v5.4.0): Mocking framework
+- **Turbine** (v1.0.0): Flow testing library for Kotlin Coroutines
+- **kotlinx-coroutines-test** (v1.8.1): Coroutine testing utilities
+
+#### Instrumentation Tests (`src/androidTest/`)
+- **AndroidX Test**: Android testing framework
+- **Espresso**: UI interaction testing
+- **Compose UI Test**: Jetpack Compose UI testing
+- **Hilt Testing**: Dependency injection testing support
+- **MockK** (v1.13.10): Mocking library for Kotlin (used in some instrumentation tests)
+
+#### Test Organization
+
+**Unit Tests** (`src/test/java/com/example/voicetutor/`)
+- **ViewModels**: `ui/viewmodel/*Test.kt` - Test ViewModel logic, state management, and business logic
+- **Repositories**: `data/repository/*Test.kt` - Test data layer, API interactions, error handling
+- **Models**: `data/models/*Test.kt` - Test data model validation and transformations
+- **Network**: `data/network/*Test.kt` - Test API configuration and network models
+- **UI Components**: `ui/components/*Test.kt` - Test Compose UI components
+- **Utils**: `utils/*Test.kt` - Test utility functions
+- **Managers**: Test offline, notification, export, file management functionality
+
+**Instrumentation Tests** (`src/androidTest/java/com/example/voicetutor/`)
+- **Screen Tests**: `ui/screens/*Test.kt` - End-to-end UI tests for complete screens
+- **Integration Tests**: `ui/viewmodel/*IntegrationTest.kt` - Integration tests for ViewModels with real dependencies
+- **Hilt-based Tests**: Tests using Hilt for dependency injection
+
+#### Testing Patterns
+
+**ViewModel Testing**
+```kotlin
+@RunWith(MockitoJUnitRunner::class)
+class AuthViewModelTest {
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
+    
+    @Mock
+    lateinit var authRepository: AuthRepository
+    
+    @Test
+    fun signup_success_setsAutoFillAndCurrentUser() = runTest {
+        // Given
+        val vm = AuthViewModel(authRepository)
+        Mockito.`when`(authRepository.signup(...))
+            .thenReturn(Result.success(user))
+        
+        // When
+        vm.signup(...)
+        advanceUntilIdle()
+        
+        // Then
+        vm.currentUser.test { ... }
+    }
+}
+```
+
+**Flow Testing with Turbine**
+```kotlin
+vm.currentUser.test {
+    val user = awaitItem()
+    assert(user != null)
+    cancelAndIgnoreRemainingEvents()
+}
+```
+
+**Repository Testing**
+- Mock `ApiService` using Mockito
+- Test success and failure scenarios
+- Verify error handling and exception propagation
+- Test network response parsing
+
+**UI Component Testing**
+- Test Compose UI components in isolation
+- Verify UI state changes
+- Test user interactions
+
+**Instrumentation Testing**
+- Use `createComposeRule()` for Compose UI tests
+- Test complete user flows
+- Use Hilt for dependency injection in tests
+- Mock ViewModels when testing screens
+
+#### Configuration
+
+Test configuration is defined in `frontend/app/build.gradle.kts`:
+
+**Test Options**
+- `isIncludeAndroidResources = true`: Include Android resources in unit tests
+- `isReturnDefaultValues = true`: Return default values for Android framework calls
+- `animationsDisabled = true`: Disable animations during tests
+- Custom test runner: `HiltTestRunner` for instrumentation tests
+
+**Code Coverage (JaCoCo)**
+- **JaCoCo** (v0.8.11): Code coverage tool
+- Coverage reports generated for both unit tests and Android tests
+- Minimum coverage requirement: 80% overall, 70% per class
+- Coverage reports available in HTML format
+
+#### Test Execution
+
+**Unit Tests**
+```bash
+# Run all unit tests
+./gradlew testDebugUnitTest
+
+# Run specific test class
+./gradlew testDebugUnitTest --tests "AuthViewModelTest"
+
+# Generate coverage report
+./gradlew jacocoTestReport
+```
+
+**Instrumentation Tests**
+```bash
+# Run Android instrumentation tests (requires connected device/emulator)
+./gradlew connectedDebugAndroidTest
+
+# Generate combined coverage report
+./gradlew jacocoTestReport
+```
+
+**Coverage Verification**
+```bash
+# Verify coverage meets minimum requirements (80%)
+./gradlew jacocoTestCoverageVerification
+```
+
+#### Test Coverage Areas
+
+**Unit Tests Cover:**
+- ViewModel state management and business logic
+- Repository data access and error handling
+- Data model validation and transformations
+- Utility functions (date formatting, statistics, permissions)
+- UI component logic
+- Manager classes (offline, notification, export, file)
+
+**Instrumentation Tests Cover:**
+- Complete screen workflows
+- UI interactions and navigation
+- Integration between ViewModels and UI
+- Real device/emulator behavior
+
+### Testing Best Practices
+
+1. **Isolation**: Each test is independent and can run in any order
+2. **Mocking**: External dependencies are mocked to ensure fast, reliable tests
+3. **Coroutine Testing**: Use `runTest` and `advanceUntilIdle()` for testing coroutines
+4. **Flow Testing**: Use Turbine for testing Kotlin Flows
+5. **Test Data**: Use factories and fixtures for consistent test data
+6. **Coverage**: Maintain high test coverage (target: 80%+ for frontend, 90%+ for backend)
+7. **CI/CD**: Tests should run automatically in CI/CD pipelines
+8. **Pre-commit**: Code quality checks enforced before each commit
+
+## Continuous Integration
+
+Both frontend and backend tests should be integrated into CI/CD pipelines to ensure:
+- All tests pass before merging code
+- Code coverage thresholds are met
+- Tests run on every commit and pull request
+- Fast feedback on test failures
 
 ### 4.1.3 AI Evaluation Testing
 - **Golden Set**: Curated dataset of 200 annotated responses (science, math, language) with human rubrics; baseline agreement ≥ 85%.
