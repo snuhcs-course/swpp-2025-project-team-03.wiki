@@ -38,7 +38,7 @@
 | 3.2     | 2025-11-11 | Added Testing Plan |
 | 3.3     | 2025-11-15 | Added Risk Mitigation & Update Architecture, ERD, WireFrame |
 | 3.4     | 2025-11-16 | Upadate Testing Plan |
-| 3.5     | 2025-11-20 | Fix description on system architecture |
+| 3.5     | 2025-11-20 | Fix description on system architecture & typo |
 ---
 
 ## 2. System Design
