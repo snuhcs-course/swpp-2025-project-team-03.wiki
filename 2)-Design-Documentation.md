@@ -38,12 +38,13 @@
 | 3.2     | 2025-11-11 | Added Testing Plan |
 | 3.3     | 2025-11-15 | Added Risk Mitigation & Update Architecture, ERD, WireFrame |
 | 3.4     | 2025-11-16 | Upadate Testing Plan |
+| 3.5     | 2025-11-20 | Fix description on system architecture |
 ---
 
 ## 2. System Design
 ### 2.1 System Architecture
 - **Frontend**: Jetpack Compose + Retrofit
-- **Backend**: Django + PostgreSQL + Supabase
+- **Backend**: Django + PostgreSQL
 - **AI API**: ChatGPT API & Google Cloud STT API
 - **Pattern**: Client–Server with API integration  
 
@@ -59,16 +60,16 @@
 | Storage | AWS S3 | Store PDFs, audio artifacts, generated reports | S3 Intelligent-Tiering | Object access logs, lifecycle policies |
 
 #### Deployment Topology
-- **Environments**: Local development (Django runserver) and a single Linux VM deployment; staging/production separation is pending.
+- **Environments**: Server running on a single Linux machine using Gunicorn (15 workers, 4 threads per worker; max 60 concurrent requests), with PostgreSQL database hosted on the same server, one AWS S3 bucket; currently validating stability in this deployment environment.
 - **Network**: Application and database run in the same private network/VPC; ingress handled directly by Gunicorn behind Nginx.
 - **Secrets Management**: Environment variables via `.env`; migration to a managed secrets store is on the roadmap.
-- **CI/CD**: GitHub Actions for lint/test; deploys triggered manually over SSH/rsync (no automated blue/green yet).
+- **CI/CD**: GitHub Actions for format checks; deploys triggered manually over SSH/rsync (no automated blue/green yet).
 
 #### Data Flow Overview
 1. Teacher uploads PDF → file stored temporarily in S3 pre-signed location → background job extracts text, chunks semantic sections, and generates AI summary/questions.
 2. Students launch quiz → mobile app fetches assignment metadata and preloads question queue from `/personal_assignments/next`.
-3. Student records response → audio chunk encrypted and uploaded → STT job transcribes (Google Cloud) → Django processes transcript, prompts GPT for evaluation and tail question.
-4. Results stored in `submissions` with correctness, certainty, timestamps → push notifications issued via Firebase.
+3. Student records response → audio chunk encrypted and uploaded → STT job transcribes (Google Cloud) → Django processes transcript, our ML model inference for the quality of speech, prompts GPT for evaluation and tail question.
+4. Results stored in `submissions` with correctness, certainty, timestamps.
 5. Teacher dashboards query aggregated statistics on demand via Django ORM (no materialized views yet); heavy aggregations are memoized per request.
 
 #### Adaptive Feedback Pipeline
@@ -308,7 +309,6 @@ All endpoints are served under /api/ and return the standard envelope { "success
 - submissions/views.AnswerSubmitView orchestrates the flow synchronously; tests mock STT/LLM for deterministic coverage.
 
 ### 3.2 Frontend Architecture & State Management
-### 3.2 Frontend Architecture & State Management
 - **Layering**: MVVM with `ViewModel` mediating between UI Composables and repository layer. Repository abstracts Retrofit services, Room cache, and offline-first sync orchestration.
 - **Navigation**: `NavHost` with nested graphs for student vs teacher flows; deep links support class invitation acceptance.
 - **State Handling**: `UiState` sealed classes capture loading/error/success; Compose `rememberSaveable` preserves quiz progress through configuration changes.
@@ -329,8 +329,6 @@ All endpoints are served under /api/ and return the standard envelope { "success
 ### 3.4 Frontend–Backend Integration Status
 - **Implemented & in use**: Authentication, assignment CRUD + S3 presign, personal assignment answer flow (`/personal_assignments/answer/`), tail-question retrieval, class/student listings, dashboard stats, curriculum analysis stub (`/reports/<class_id>/<student_id>/`).
 - **Client endpoints without server support (needs implementation or removal)**:
-  - `GET /courses/students/{id}/assignments/`: Retrofit interface exists but Django has no matching view.
-  - `POST /assignments/{id}/submit/` and `AssignmentSubmissionRequest`/`QuestionFeedback` DTOs: backend currently relies on personal-assignment pipeline instead.
   - Extended progress report filters (`teacherId`, `period`) passed to `/reports/progress/`: server stub ignores query params and returns placeholder payload.
   - Pronunciation/confidence fields expected by `QuestionFeedback` are not provided by backend responses.
 - **Action**: keep this compatibility table updated and prioritize either removing unused Retrofit calls or adding matching Django endpoints to prevent 404s in production.
@@ -376,7 +374,7 @@ All endpoints are served under /api/ and return the standard envelope { "success
 - **Testing Result**
     - Passed 532 tests and achieved total 93% total coverage.
     - Per component coverage: Models: 100%, Views: 97.7%
-    - Excluded manage.py, migrations, commands for dummy db, test files, and few files/lines that do not need to be included in tests.
+    - Excluded manage.py, migrations, commands for dummy db, test files in tests.
 
 ```
 ---------- coverage: platform win32, python 3.13.7-final-0 -----------
@@ -998,9 +996,6 @@ The study investigates how **prosody** (intonation, stress, and speech rate) dif
     * For each speaker, all utterances were used to compute ((x - \mu)/\sigma)
     * Each speaker’s mean centered to 0 and std to 1
     * This cancels baseline pitch/loudness/speaking style differences
-
-  ⚠️ **Problem:**
-  What happens in a service’s **early stage**, when insufficient per-speaker data is available for reliable normalization?
 
 ---
 
