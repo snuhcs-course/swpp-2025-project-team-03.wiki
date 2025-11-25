@@ -1,4 +1,55 @@
 # [Meeting Log]
+
+<details>
+<summary> Date: 2025-11-25 [Iteration 5 Checkup Meeting] </summary>
+
+## Meeting Goal
+
+- Prepare for **UAT (User Acceptance Testing)**  
+- Complete all remaining code changes as early as possible  
+- Finalize materials for **documentation** and the **project poster**  
+
+---
+
+## Objectives
+
+- Ensure UAT process and role assignments are defined  
+- Target early code freeze to allow testing and polishing  
+- Organize and deliver final documentation, visuals, and poster assets  
+
+---
+
+## Task Breakdown
+
+- Complete and refine the **Design Documentation**  
+- Upload key **figures and visualizations** (e.g., diagrams) for poster use  
+- Modify base question generation logic to utilize **achievement standards**  
+- Refactor and finalize prompt logic for base/tail question generation  
+- Implement logic to **inject top-N inferred standards into prompts**  
+- Finalize code changes front & back  
+- Apply remaining **design pattern application**  
+- Add **Continuous Deployment (CD)** to the repository  
+- Support **achievement standard visualization** and poster-ready layout adjustments  
+
+---
+
+## Status
+
+- Test coverage has met standards!  
+- Code fixes is almost done (can be finished tomorrow (11/26))  
+- One remaining design pattern
+
+---
+
+## Notes
+
+- UAT plan preparation is due Thursday
+- All deliverables (code, visuals, documentation) should be clean and well-organized for handoff  
+
+</details>
+
+---
+
 <details>
 <summary> Date: 2025-11-16 [Iteration 5 Kickoff Meeting] </summary>
 
@@ -338,7 +389,7 @@ Emphasize real-user experience — check for **ID confusion, error flows, loadin
 ---
 
 <details>
-<summary> Date: 2025-11-1 [Iteration 3 Final meeting] </summary>
+<summary> Date: 2025-11-1 [Iteration 3 Final Meeting] </summary>
 
 ## Meeting Goal
 
@@ -409,7 +460,7 @@ Emphasize real-user experience — check for **ID confusion, error flows, loadin
 ---
 
 <details>
-<summary> Date: 2025-10-30 [Iteration 3 Checkup] </summary>
+<summary> Date: 2025-10-30 [Iteration 3 Checkup Meeting] </summary>
 
 ## Meeting Goal
 
@@ -497,7 +548,7 @@ Emphasize real-user experience — check for **ID confusion, error flows, loadin
 ---
 
 <details>
-<summary> Date: 2025-10-20 [Iteration 3 Kickoff]</summary>
+<summary> Date: 2025-10-20 [Iteration 3 Kickoff Meeting]</summary>
 
 ## Meeting Goal
 
@@ -586,7 +637,7 @@ Emphasize real-user experience — check for **ID confusion, error flows, loadin
 
 ---
 <details>
-<summary> Date: 2025-10-17 [Iteration 2 Final meeting]</summary>
+<summary> Date: 2025-10-17 [Iteration 2 Final Meeting]</summary>
 
 ## Meeting Goal
 
@@ -653,7 +704,7 @@ Emphasize real-user experience — check for **ID confusion, error flows, loadin
 ---
 
 <details>
-<summary> Date: 2025-10-14 [Iteration 2 Check up meeting]</summary>
+<summary> Date: 2025-10-14 [Iteration 2 Checkup Meeting]</summary>
 
 ## Meeting Goal
 
@@ -719,7 +770,7 @@ Emphasize real-user experience — check for **ID confusion, error flows, loadin
 ---
 
 <details>
-<summary> Date: 2025-10-06 [Iteration 2 Kickoff]</summary>
+<summary> Date: 2025-10-06 [Iteration 2 Kickoff Meeting]</summary>
 
 ## Meeting Goal
 
@@ -923,7 +974,7 @@ The team agreed that focusing on **filled pause detection**, **acoustic/verbal f
 ---
 
 <details>
-<summary> Date: 2025-09-19 [Iteration 1 Kickoff]</summary>
+<summary> Date: 2025-09-19 [Iteration 1 Kickoff Meeting]</summary>
 
 ## Meeting Goal
 - Validate the **core idea at MVP level**
