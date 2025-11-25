@@ -1,4 +1,51 @@
 # [Meeting Log]
+<details>
+<summary> Date: 2025-11-16 [Iteration 5 Kickoff Meeting] </summary>
+
+## Meeting Goal
+
+- Address unresolved feedback from the Heuristic Evaluation (HE)  
+- Investigate and fix potential bugs throughout the current app flow  
+- Refactor and clean up the codebase  
+- Apply software design patterns (Factory Pattern, Builder Pattern)  
+- Increase frontend test coverage to **80% or higher**  
+- Add and configure a frontend code formatter  
+
+---
+
+## Objectives
+
+- **Usability Enhancements**: Improve critical UX issues identified in previous HE sessions that are still pending  
+- **Bug Investigation & Resolution**: Reproduce edge cases and frequent crashes across both teacher and student workflows and apply fixes  
+- **Code Refactoring**: Review and clean up major modules including ViewModels, Screens, Models, and Network layers to improve readability and reduce redundancy  
+- **Design Pattern Integration**:  
+  - **Factory Pattern** will be applied to dynamically instantiate `Question` types (e.g., base vs tail)  
+  - **Builder Pattern** will be considered where complex construction of objects (e.g., question generation requests) is needed  
+- **Frontend Testing**: Strengthen unit and integration test cases, especially for assignment creation/submission flows, to raise coverage beyond 80%  
+- **Formatter Setup**: Apply a consistent Kotlin formatter to ensure uniform code styling and improve collaboration  
+
+---
+
+## Next Action Items
+
+| Role | Task | Deadline |
+|------|------|----------|
+| **Frontend** | Apply design patterns, refactor UI logic, improve test coverage, and configure code formatter | Iteration 5 |
+| **Backend** | Review statistics API logic, remove redundant computations | Iteration 5 |
+| **ML** | Retrain the confidence model, improve tail question generation and explanation scoring | Iteration 5 |
+| **All Members** | Review and clean `/ui/screens`, `/models/`, `/network/`, and other key modules; document and simplify unclear logic | Iteration 5 |
+
+---
+
+## Additional Notes
+
+- Each developer is assigned to inspect and clean various parts of the codebase (e.g., `StudentDashboardScreen`, `TeacherAssignmentDetailScreen`, `AssignmentViewModel`, etc.)  
+- Design feedback and code quality issues (e.g., duplicate renders, layout spacing, improper routing, etc.) will be addressed through targeted UI/UX patches  
+- HE scenario and demo flows will be updated to reflect the latest improvements for usability testing  
+
+</details>
+
+---
 
 <details>
 <summary> Date: 2025-11-10 [Iteration 4 Checkup Meeting — Usability Test Summary] </summary>
