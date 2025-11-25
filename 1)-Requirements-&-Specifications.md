@@ -96,15 +96,30 @@ Users (students and teachers) can register with role-based accounts, manage cour
 ### User Stories & Acceptance Criteria
 
 ### A. Key Stories
-- As a first-time user (either teacher or student), I can register with my name, email, password, role and log in, so that I can use VoiceTutor with my account.
+**As a first-time user (either teacher or student), I can register with my name, email, password, role and log in, so that I can use VoiceTutor with my account.**
+<details>
+<summary>Acceptance Criteria</summary>
+</details>
 
-- As a registered teacher user, I can create a new class with a title, subject, and description, and enroll students into the class, so that I can organize enrolled students and assignments separately by class.
+**As a registered teacher user, I can create a new class with a title, subject, and description, and enroll students into the class, so that I can organize enrolled students and assignments separately by class.**
+<details>
+<summary>Acceptance Criteria</summary>
+</details>
 
-- As a registered teacher user who manages a class, I can upload a PDF learning material and generate a quiz assignment from it, so that enrolled students can view and take the quiz.
+**As a registered teacher user who manages a class, I can upload a PDF learning material and generate a quiz assignment from it, so that enrolled students can view and take the quiz.**
+<details>
+<summary>Acceptance Criteria</summary>
+</details>
 
-- As a registered student user enrolled in the class, I can start a conversational quiz sessions and submit my spoken answers, so that my submission is recorded and I can receive AI-generated follow-up questions tailored to my weak areas.
+**As a registered student user enrolled in the class, I can start a conversational quiz sessions and submit my spoken answers, so that my submission is recorded and I can receive AI-generated follow-up questions tailored to my weak areas.**
+<details>
+<summary>Acceptance Criteria</summary>
+</details>
 
-- As a registered teacher user who manages the class, I can access each enrolled student's statistics and reports based on Korean curriculum standards, so that I can assess their understandings and identify weak areas.
+**As a registered teacher user who manages the class, I can access each enrolled student's statistics and reports based on Korean curriculum standards, so that I can assess their understandings and identify weak areas.**
+<details>
+<summary>Acceptance Criteria</summary>
+</details>
 
 ### B. Common
 ### Profile
