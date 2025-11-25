@@ -389,7 +389,7 @@ Emphasize real-user experience — check for **ID confusion, error flows, loadin
 ---
 
 <details>
-<summary> Date: 2025-11-1 [Iteration 3 Final Meeting] </summary>
+<summary> Date: 2025-11-01 [Iteration 3 Final Meeting] </summary>
 
 ## Meeting Goal
 
