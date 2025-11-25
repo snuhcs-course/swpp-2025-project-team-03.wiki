@@ -600,7 +600,7 @@ The Android frontend uses a multi-layered testing approach:
 - **Network**: `data/network/*Test.kt` - Test API configuration and network models
 - **UI Components**: `ui/components/*Test.kt` - Test Compose UI components
 - **Utils**: `utils/*Test.kt` - Test utility functions
-- **Managers**: Test offline, file management functionality
+- **Managers**: Test offline, theme, file management functionality
 
 **Instrumentation Tests** (`src/androidTest/java/com/example/voicetutor/`)
 - **Screen Tests**: `ui/screens/*Test.kt` - End-to-end UI tests for complete screens
@@ -715,7 +715,7 @@ Test configuration is defined in `frontend/app/build.gradle.kts`:
 - Data model validation and transformations
 - Utility functions (date formatting, statistics, permissions)
 - UI component logic
-- Manager classes (offline, file)
+- Manager classes (offline, theme, file)
 
 **Instrumentation Tests Cover:**
 - Complete screen workflows
