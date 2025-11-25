@@ -5,8 +5,11 @@
 - [3. Customer](#3-Customer)
 - [4. Competitive Landscape](#4-Competitive-Landscape)
 - [5. Functional Requirements](#5-Functional-Requirements)
-  - [User Stories](#User-Stories)
-  - [User Acceptance Criteria](#User-Acceptance-Criteria)
+  - [User Stories & Acceptance Criteria](#user-stories--acceptance-criteria)
+    - [Key Stories](#key-stories)
+    - [Common](#common)
+    - [Teacher's View](#teachers-view)
+    - [Student's View](#students-view)
 - [6. Adaptive Feedback Buckets](#6-Adaptive-Feedback-Buckets)
 - [7. Non-Functional Requirements](#7-Non-Functional-Requirements)
 - [8. User Interface Requirements](#8-User-Interface-Requirements)
@@ -90,82 +93,240 @@ Users (students and teachers) can register with role-based accounts, manage cour
 ---
 
 ## 5. Functional Requirements
-### User Stories
-1. **Account & Roles**  
-   - As a user, I can sign up with my name, email, password, and role (student/teacher).  
-   - As a user, I can log in with email and password.  
-   - As a user, I can check settings, including Help, App Information, my email address, and my role.
+### User Stories & Acceptance Criteria
 
-2. **Teacher Role**  
-   - As a teacher, I can access my dashboard and see all created assignments. 
-   - As a teacher, I can create assignments with a title, class selection, description, due date, open date, number of questions, and an option to assign them to all students.
-   - As a teacher, I can upload pdf files, so that students can participate in conversational review sessions based on the pdf files.
-   - As a teacher, I can register classes to manage both the class content and the students who participate, including adding or removing students within each class.
-   - As a teacher, I can view student submissions, check their correctness, analyze performance by achievement criteria, and see how each student answered correctly or incorrectly for each assignment.
+### A. Key Stories
+- As a first-time user (either teacher or student), I can register with my name, email, password, role and log in, so that I can use VoiceTutor with my account.
 
-3. **Student Role**
-   - As a student, I can receive assigned homework and submit before the deadline.  
-   - As a student, I can record my voice answers. The app converts them via STT into text + timestamps.  
-   - As a student, I receive AI-generated follow-up questions based on my previous answers.
-   - As a student, I can check my learning status, so that I can make sure that my review was done well.  
-   - As a student, I can review my performance report: answers, model answers, and score.  
+- As a registered teacher user, I can create a new class with a title, subject, and description, and enroll students into the class, so that I can organize enrolled students and assignments separately by class.
 
-4. **AI Features**  
-   - AI generates quizzes based on PDF material.  
-   - AI evaluates answers based on model's answer.  
-   - AI provides tailored follow-up questions to reinforce weak areas.
+- As a registered teacher user who manages a class, I can upload a PDF learning material and generate a quiz assignment from it, so that enrolled students can view and take the quiz.
 
-### User Acceptance Criteria
-**Scenario: Teacher uploads PDF file after the class**
+- As a registered student user enrolled in the class, I can start a conversational quiz sessions and submit my spoken answers, so that my submission is recorded and I can receive AI-generated follow-up questions tailored to my weak areas.
 
-- **Given** that I am a teacher logged into the system. I have a class with 5 students.
-And I have a PDF file prepared for class,
-- **when** I upload the PDF file,
-- **then** five students participating in my class are able to access conversational review sessions based on the PDF content.
+- As a registered teacher user who manages the class, I can access each enrolled student's statistics and reports based on Korean curriculum standards, so that I can assess their understandings and identify weak areas.
 
-**Scenario: Teacher registers a new class**
+### B. Common
+### Profile
 
-- **Given** that I am logged in as a teacher,
-- **when** I create a new class with required information (title, description, schedule etc.),
-- **then** the class should appear in my teacher dashboard, and I should be able to manage class contents and student list.
+**User Story:**
+As a registered user (either teacher or student), I can view my profile so that I can confirm I'm logged into the correct account.
 
-**Scenario: Teacher invites students**
+**Acceptance Criteria:**
+- Given that a registered user (either teacher or student) is logged into the app
+- And the user taps the profile icon in the top-right corner
+- When the user is redirected to the account page
+- Then the page displays the user's name, email, and role
 
-- **Given** that I have created a class,
-- **when** I register students to the class,
-- **then** those students become members of that class, and I should be able to assign future assignments to them.
+### Account
 
-**Scenario: Teacher removes student**
+**User Story:**
+As a registered user (either teacher or student), I can log out of my account so that I can securely end my session and prevent unauthorized access to my information.
 
-- **Given** that a student has enrolled in my class,
-- **when** I choose to remove the student,
-- **then** the student should no longer have access to the class materials or sessions.
+**Acceptance Criteria:**
+- Given that a registered user (either teacher or student) is logged into the app
+- And the user is on a screen where the logout button is visible in the top-right corner
+- When the user taps the logout button
+- Then a modal appears with the message "로그아웃하시겠습니까?" and two options: "취소" and "로그아웃"
+- When the user selects the "로그아웃" button in the modal
+- Then the user is successfully logged out
+- And the app clears the user session and returns to the login screen
 
-**Scenario: Teacher want to check generated reports**
+**User Story:**
+As a registered user (either teacher or student), I can delete my account and all associated data, so that I have full control over my personal information and can permanently remove my presence from the app.
 
-- **Given** that students have completed voice quiz sessions,
-- **when** I request a report of their academic achievement,
-- **then** the system should generate a report. And the report should include each student’s performance based on verbal responses. So I can analyze and use it for teaching.
+**Acceptance Criteria:**
+- Given that a registered user (either teacher or student) is on the account page
+- And a "Delete Account" button is visible at the bottom of the page
+- When the user taps the "Delete Account" button
+- Then a modal appears showing the message "계정을 삭제하시겠습니까? 삭제 후에는 복구할 수 없습니다"
+- And the modal contains two options: "취소" and "계정 삭제"
+- When the user selects the "계정 삭제" button
+- Then the user's account and associated data are permanently deleted
+- And the app logs the user out and returns to the login page
 
-**Scenario: Teacher checks a student's performance report**
+### Tutorial
 
-- **Given** that I am a teacher reviewing a student’s completed assignment,
-- **when** I open the student’s report,
-- **then** I should be able to see an analysis of the student’s performance by curriculum criteria, including the percentage achieved in each criterion and which areas are weak.
+**User Story:**
+As a newly registered user, I can view an onboarding tutorial, so that I can learn how to use the service for the first time.
 
-**Scenario: Student participates in a voice quiz session**
+**Acceptance Criteria:**
+- Given that a user has just completed registration and logged in for the first time
+- When the app loads for the first time
+- Then the onboarding tutorial screen appears automatically
+- And the user can swipe left or right to navigate through the tutorial
 
-- **Given** that I am a student enrolled in a class,
-- **when** I start a voice-based quiz session,
-- **then** the system should listen to my verbal responses, and provide feedback to teacher’s app.
+**User Story:**
+As a registered user, I can reset and rewatch the tutorial, so that I can revisit the onboarding instructions whenever I need them.
 
-**Scenario: Student checks their report**
+**Acceptance Criteria:**
+- Given that a registered user is on the account page
+- And a "Reset Tutorial" option is visible
+- When the user taps the "Reset Tutorial" option
+- Then a confirmation modal appears with reset options
+- When the user confirms by selecting the reset button
+- Then the tutorial is reset and the tutorial is shown right away
 
-- **Given** that I am a student who has completed quiz sessions,
-- **when** I open my report tab,
-- **then** I should see a report showing which questions I got wrong, what answers I selected, the correct answers, and my overall score.
+### App Info
 
----
+**User Story:**
+As a registered user, I can view information about the app (developer, build number, last update date, platform) and the inquiry email, so that I can verify app details and know how to contact support when needed.
+
+**Acceptance Criteria:**
+- Given that a registered user is on the account page
+- And a menu item labeled "App Info" is visible
+- When the user taps the "App Info" menu
+- Then the user is redirected to the app info page
+- And the page displays the developer name, build number, last update date, platform, and the inquiry email
+
+### C. Teacher's View
+### Assignment
+
+**User Story:**
+As a registered teacher, I can view the list of assignments distributed to a class I manage so that I can easily track which tasks have been shared with that class.
+
+**Acceptance Criteria:**
+- Given that a registered teacher is on the class page
+- And the teacher can see a list of class cards
+- When the teacher taps a class card
+- Then the teacher is redirected to the class management page
+- And the page displays the list of assignments distributed to that class
+
+**User Story:**
+As a registered teacher, I can view the submission rate, average score, number of submitted students, and individual grading results for a specific assignment, so that I can understand the overall class performance and review how each student performed.
+
+**Acceptance Criteria:**
+- Given that a registered teacher is on the home screen or the class management page
+- And the teacher can see a list of assignments
+- When the teacher selects a specific assignment
+- Then the teacher is redirected to the assignment detail page
+- And the page displays the submission rate, average score, number of submitted students, and individual grading results for that assignment
+
+**User Story:**
+As a registered teacher, I can edit the title, description, and due date of an assignment I previously created, so that I can update or correct the assignment information when necessary.
+
+**Acceptance Criteria:**
+- Given that a registered teacher is on the assignment detail page
+- And an "Edit Assignment" button is visible
+- When the teacher taps the "Edit Assignment" button
+- Then the teacher is redirected to the assignment edit page
+- And the page displays a form with editable fields for title, description, and due date
+- When the teacher enters the desired information in the form
+- And the teacher taps the "Save" button at the bottom of the page
+- Then the assignment information is updated
+- And the teacher is redirected back to the assignment detail page with the updated information
+
+**User Story:**
+As a registered teacher, I can delete an assignment that I previously created, so that I can remove outdated or incorrect assignments from my class.
+
+**Acceptance Criteria:**
+- Given that a registered teacher is on the assignment detail page
+- And the teacher taps the "Edit Assignment" button
+- Then the teacher is redirected to the assignment edit page
+- And a "Delete Assignment" button is visible at the bottom of the page
+- When the teacher taps the "Delete Assignment" button
+- Then a confirmation modal appears with the message "정말로 이 과제를 삭제하시겠습니까? 삭제된 과제는 복구할 수 없습니다"
+- And the modal contains two options: "취소" and "삭제"
+- When the teacher selects the "삭제" button
+- Then the assignment is permanently deleted
+- And the teacher is redirected back to the class management page
+
+### Class
+
+**User Story:**
+As a registered teacher, I can delete a class I manage so that all assignments and student-related data associated with that class are removed together.
+
+**Acceptance Criteria:**
+- Given that a registered teacher is on the class management page
+- And the teacher can see a list of class cards
+- And each class card has a red trash icon button in the top-right corner
+- When the teacher taps the trash icon button on a class card
+- Then a confirmation modal appears with the message "수업을 삭제하시겠습니까? 삭제하면 되돌릴 수 없어요"
+- And the modal contains two options: "취소" and "삭제하기"
+- When the teacher selects the "삭제하기" button
+- Then the class is permanently deleted
+- And all assignments and student-related data associated with that class are removed
+- And the class card is removed from the class list
+
+**User Story:**
+As a registered teacher, I can view the list of students in a class I manage and check the class's assignment submission rate, so that I can understand who is enrolled and how actively students are participating.
+
+**Acceptance Criteria:**
+- Given that a registered teacher is on the class management page
+- And the teacher can see a list of class cards
+- And each class card has a "Student Detail" button in the bottom-right corner
+- When the teacher taps the "Student Detail" button on a class card
+- Then the teacher is redirected to the student management page
+- And the page displays the assignment submission rate and the list of students enrolled in that class
+
+**User Story:**
+As a registered teacher, I can remove a student from a class I manage, so that I can maintain accurate class membership and ensure that only the appropriate students remain assigned to the class.
+
+**Acceptance Criteria:**
+- Given that a registered teacher is on the student management page for a class they manage
+- And a "Delete student" button is visible
+- When the teacher taps the "Delete student" button
+- Then a bottom sheet appears showing the list of students with checkboxes
+- When the teacher checks the students they want to remove
+- And the teacher taps the "Delete" button in the bottom sheet
+- Then the selected students are removed from that class
+- And the student list for that class is updated to reflect the removal
+
+### D. Student's View
+### Assignment Results
+
+**User Story:**
+As a registered student, I can view the grading results, score, and submission date for an assignment I submitted, so that I can understand my performance, confirm when I turned in the assignment, and review which questions I got right or wrong.
+
+**Acceptance Criteria:**
+- Given that a registered student is on the home screen
+- And the student taps the "Report" tab at the bottom
+- Then the student is redirected to the learning report page
+- And the page displays a list of completed assignments
+- And each assignment in the list shows the submission date
+- When the student taps the "View Report" button for a desired assignment
+- Then the student is redirected to the assignment report page
+- And the page displays the grading results, score, and detailed question-by-question results (correct/incorrect)
+
+### Assignment List
+
+**User Story:**
+As a registered student, I can view all my assigned assignments categorized by status (all, not started, in progress), so that I can easily understand what tasks I need to start, continue, or complete.
+
+**Acceptance Criteria:**
+- Given that a registered student is on the home screen
+- And filter buttons are visible: "전체" (All), "시작 안함" (Not Started), "진행 중" (In Progress)
+- When the student taps one of the filter buttons
+- Then the assignment list below is filtered to show only assignments matching the selected status
+- And the filtered assignments are displayed with their status information
+
+### Assignment Progress
+
+**User Story:**
+As a registered student, I can view the progress, total number of questions, and due date of each assignment, so that I can easily track how much work I have completed and plan my time before the deadline.
+
+**Acceptance Criteria:**
+- Given that a registered student is on the home screen
+- And the student can see a list of assignment cards
+- When the student taps an assignment card
+- Then the student is redirected to the assignment detail page
+- And the page displays the assignment's progress, total number of questions, and due date
+
+### Continue Assignment
+
+**User Story:**
+As a registered student, I can continue an assignment that I previously started, so that I can resume my work without losing progress and complete the assignment at my own pace.
+
+**Acceptance Criteria:**
+- Given that a registered student is on the home screen
+- And the student has an in-progress assignment
+- When the student taps the "이어하기" (Continue) tab at the bottom
+- Then the in-progress assignment information is displayed
+- And a "Start Assignment" button is visible at the bottom
+- When the student taps the "Start Assignment" button
+- Then the student is redirected to the assignment screen
+- And the assignment resumes from where the student left off, preserving all previous progress
+
 
 ## 6. Adaptive Feedback Buckets
 - We classify every verbal response along two axes—semantic correctness and confidence score—to produce four rule-based feedback buckets (`A`: correct/high confidence, `B`: correct/low confidence, `C`: incorrect/high confidence, `D`: incorrect/low confidence). This structure operationalizes Hasan et al. (2020) Affective Tutoring System (ATS) by combining knowledge state with affective cues, and Pelánek & Jarušek’s recommendation to incorporate paralinguistic signals (pauses, prosody) alongside semantic meaning.
