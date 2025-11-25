@@ -8,8 +8,8 @@
   - [User Stories & Acceptance Criteria](#user-stories--acceptance-criteria)
     - [Key Stories](#a-key-stories)
     - [Common](#b-common)
-    - [Teacher's View](#c-teachers-view)
-    - [Student's View](#d-students-view)
+    - [Teacher Flow](#c-teachers-flow)
+    - [Student Flow](#d-students-flow)
 - [6. Adaptive Feedback Buckets](#6-Adaptive-Feedback-Buckets)
 - [7. Non-Functional Requirements](#7-Non-Functional-Requirements)
 - [8. User Interface Requirements](#8-User-Interface-Requirements)
@@ -195,7 +195,7 @@ As a registered user, I can view information about the app (developer, build num
 - Then the user is redirected to the app info page
 - And the page displays the developer name, build number, last update date, platform, and the inquiry email
 
-### C. Teacher's View
+### C. Teacher Flow
 ### Assignment
 
 **User Story:**
@@ -288,7 +288,7 @@ As a registered teacher, I can remove a student from a class I manage, so that I
 - Then the selected students are removed from that class
 - And the student list for that class is updated to reflect the removal
 
-### D. Student's View
+### D. Student Flow
 ### Assignment Results
 
 **User Story:**
