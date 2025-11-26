@@ -917,14 +917,13 @@ Selected User Stories
 
 **Planned Risk Mitigation Strategies:**
 
-| Risk                                      | Impact   | Likelihood | Mitigation Strategy (Planned)                                                                                                                                     | Owner              |
-| ----------------------------------------- | -------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| Offline submission backlog                | Medium   | High       | `OfflineManager` class implemented with file-based caching and pending action queue (max 3 retries); integration with ViewModels and production workflows pending | Mobile Lead        |
-| AI scoring drift produces biased feedback | High     | Medium     | Weekly golden-set evaluation, automated drift alerts, human review queue                                                                                          | AI Lead            |
-| STT outage or degraded accuracy           | High     | Medium     | Multi-region STT endpoints, fallback provider (Google Cloud Service), pre-cached prompts for manual transcription                                                 | Backend Lead       |
-| PDF parsing failure on complex documents  | Medium   | Medium     | Graceful fallback to manual question creation, PDF preprocessing heuristics, validation before publish                                                            | Content Team       |
-| Data breach of stored audio files         | Critical | Low        | Encryption at rest, signed URL expiry (5 min), access logging, quarterly security audit                                                                           | Security Officer   |
-| Regulatory change (PIPA/GDPR updates)     | Medium   | Medium     | Legal watchlist, configurable retention policies, fast track for policy updates                                                                                   | Compliance Officer |
+| Risk                                      | Impact   | Likelihood | Mitigation Strategy (Planned)                                                                                                                                     |
+| ----------------------------------------- | -------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Offline submission backlog                | Medium   | High       | `OfflineManager` class implemented with file-based caching and pending action queue (max 3 retries); integration with ViewModels and production workflows pending |
+| AI scoring drift produces biased feedback | High     | Medium     | Weekly golden-set evaluation, automated drift alerts, human review queue                                                                                          |
+| STT outage or degraded accuracy           | High     | Medium     | Multi-region STT endpoints, fallback provider (Google Cloud Service), pre-cached prompts for manual transcription                                                 |
+| PDF parsing failure on complex documents  | Medium   | Medium     | Graceful fallback to manual question creation, PDF preprocessing heuristics, validation before publish                                                            |
+| Data breach of stored audio files         | Critical | Low        | Encryption at rest, signed URL expiry (5 min), access logging, quarterly security audit                                                                           |
 
 ## 7. Glossary & References
 
