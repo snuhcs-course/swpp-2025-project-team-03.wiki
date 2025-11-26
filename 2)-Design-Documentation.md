@@ -48,9 +48,11 @@
 ### 2.1 System Architecture
 
 - **Frontend**: Android (Jetpack Compose + Retrofit + Hilt DI)
-- **Backend**: Django REST Framework + PostgreSQL
-- **AI Integration**: OpenAI GPT-4o/GPT-4o-mini + Google Cloud Speech-to-Text API
-- **Pattern**: Client-Server with RESTful API integration and JWT authentication
+- **Backend**: Django REST Framework (team3 server)
+- **Database**: PostgreSQL (team3 server)
+- **Storage**: AWS S3 bucket
+- **AI Integration**: OpenAI GPT-4o/GPT-4o-mini, Google Cloud Speech-to-Text API
+- **Pattern**: Client-Server architecture with RESTful API integration and JWT authentication
 
 #### Runtime Components
 
