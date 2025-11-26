@@ -217,7 +217,7 @@ Currently there is no external event bus. Key state transitions occur inside the
 
 ### 3.1 Backend API Overview
 
-All endpoints are served under `/api/` and return the standard envelope { "success": bool, "data": ?? "message": str | null, "error": str | null }.
+All endpoints are served under `/api/` and return the standard envelope `{ "success": bool, "data": ?? "message": str | null, "error": str | null }`.   Detailed API documentation and test interface are available at `/swagger/`.
 
 **Core**
 
