@@ -234,6 +234,7 @@ All endpoints are served under /api/ and return the standard envelope { "success
 | POST   | `/auth/signup/` | Create teacher/student account and issue JWT pair |
 | POST   | `/auth/login/`  | Authenticate and obtain JWT pair                  |
 | POST   | `/auth/logout/` | Client-initiated logout (stateless)               |
+| DELETE | `/auth/account/`| Delete user account and all associated data       |
 
 **Assignments**
 
@@ -263,8 +264,7 @@ All endpoints are served under /api/ and return the standard envelope { "success
 | GET    | `/courses/students/`                 | List students (filter by `teacherId`/`classId`) |
 | GET    | `/courses/students/{id}/`            | Student profile with enrolments                 |
 | PUT    | `/courses/students/{id}/`            | Update student fields                           |
-| DELETE | `/courses/students/{id}/`            | Delete student (requires reason body)           |
-| GET    | `/courses/students/{id}/statistics/` | Assignment progress counts                      |
+| GET    | `/courses/students/{id}/classes/   ` | List classes that the student is enrolled in    |
 
 **Courses – Classes**
 
@@ -278,7 +278,7 @@ All endpoints are served under /api/ and return the standard envelope { "success
 | GET    | `/courses/classes/{id}/students/`                 | List enrolled students              |
 | PUT    | `/courses/classes/{id}/students/`                 | Enrol student via id/name/email     |
 | GET    | `/courses/classes/{classId}/students-statistics/` | Per-student completion stats        |
-| GET    | `/courses/classes/{id}/completion-rate/`          | Overall completion rate             |
+| DELETE | `/courses/classes/{classId}/student/{studentId}`  | Remove student from class           |
 
 **Personal Assignments & Submissions**
 
@@ -292,20 +292,6 @@ All endpoints are served under /api/ and return the standard envelope { "success
 | GET    | `/personal_assignments/answer/`           | Fetch next question (`personal_assignment_id` query)                 |
 | GET    | `/personal_assignments/{id}/correctness/` | List answered questions with correctness                             |
 | GET    | `/personal_assignments/recentanswer/`     | Most recent in-progress assignment for student                       |
-
-**Feedbacks & Messaging**
-
-| Method | Path                                      | Description                                                    |
-| ------ | ----------------------------------------- | -------------------------------------------------------------- |
-| POST   | `/feedbacks/messages/send/`               | Teacher sends message                                          |
-| GET    | `/feedbacks/messages/`                    | Messages for current user (`userId`, `limit`)                  |
-| GET    | `/feedbacks/messages/{classId}/`          | Class message history                                          |
-| GET    | `/feedbacks/dashboard/stats/`             | Teacher dashboard stats                                        |
-| GET    | `/feedbacks/dashboard/recent-activities/` | Latest activity feed                                           |
-| POST   | `/feedbacks/analysis/student/`            | Placeholder analytics endpoint                                 |
-| POST   | `/feedbacks/analysis/class/`              | Placeholder analytics endpoint                                 |
-| POST   | `/feedbacks/analysis/subject/`            | Placeholder analytics endpoint                                 |
-| GET    | `/feedbacks/reports/progress/`            | Placeholder progress report (`teacherId`, `classId`, `period`) |
 
 **Reports & Catalog**
 
