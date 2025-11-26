@@ -1,4 +1,42 @@
 <details>
+<summary> Date: 2025-11-26</summary>
+
+### 👤 Doyeon Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+
+- ✅ Yesterday: fix bug on test code
+- 🔧 Today: update documentation
+- ⚠ Blockers: None
+
+</details>
+
+
+---
+
+<details>
 <summary> Date: 2025-11-25</summary>
 
 ### 👤 Doyeon Kim
