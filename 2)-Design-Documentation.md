@@ -40,6 +40,7 @@
 | 3.3     | 2025-11-15 | Added Risk Mitigation & Update Architecture, ERD, WireFrame       |
 | 3.4     | 2025-11-16 | Upadate Testing Plan                                              |
 | 3.5     | 2025-11-20 | Update system architecture description & typo                     |
+| 3.6     | 2025-11-26 | Update ERD                                                        |
 
 ---
 
@@ -181,7 +182,7 @@
 
 ---
 
-[![erd-iter4](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/erd-iter4.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/erd-iter4.png)
+[![erd-iter5](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/erd-iter5.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/erd-iter5.png)
 
 The diagram above illustrates an Entity Relationship Diagram (ERD) outlining the Django models for our tutoring and AI quiz service. Each entity corresponds to a key feature in the platform, and the relationships define how classes, assignments, and personalized learning are connected.
 
