@@ -9,7 +9,6 @@
   - [3.2 Frontend Architecture & State Management](#32-frontend-architecture--state-management)
   - [3.3 DevOps, Observability & Governance](#33-devops-observability--governance)
   - [3.4 Frontend–Backend Integration Status](#34-frontendbackend-integration-status)
-  - [3.5 Development Conventions](#35-development-conventions)
 - [4. Testing Plan (Iteration 4+)](#4-testing-plan-iteration-4)
   - [4.1 Unit Testing & Integration Testing](#41-unit-testing--integration-testing)
   - [4.2 Acceptance Testing](#42-acceptance-testing)
@@ -302,10 +301,10 @@ All endpoints are served under `/api/` and return the standard envelope `{ "succ
 
 #### Tail Question Service (Implementation Notes)
 
-- Feature extraction (submissions/utils/feature_extractor/\*) converts audio to transcripts plus acoustic/semantic features.
-- Confidence scoring (submissions/utils/inference.py) uses XGBoost to predict certainty (1??).
-- Tail-question generation (submissions/utils/tail_question_generator/generate_questions_routed.py) routes planner verdicts through bucket strategies with LangGraph + GPT-4o-mini.
-- submissions/views.AnswerSubmitView orchestrates the flow synchronously; tests mock STT/LLM for deterministic coverage.
+- Feature extraction (`submissions/utils/feature_extractor/\*`) converts audio to transcripts plus acoustic/semantic features.
+- Confidence scoring (`submissions/utils/inference.py`) uses XGBoost to predict certainty.
+- Tail-question generation (`submissions/utils/tail_question_generator/generate_questions_routed.py`) routes planner verdicts through bucket strategies with LangGraph + GPT-4o-mini.
+- `submissions/views.AnswerSubmitView` orchestrates the flow synchronously; tests mock STT/LLM for deterministic coverage.
 
 ### 3.2 Frontend Architecture & State Management
 
