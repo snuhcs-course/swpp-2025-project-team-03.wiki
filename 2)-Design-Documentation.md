@@ -39,7 +39,7 @@
 | 3.3     | 2025-11-15 | Added Risk Mitigation & Update Architecture, ERD, WireFrame       |
 | 3.4     | 2025-11-16 | Upadate Testing Plan                                              |
 | 3.5     | 2025-11-20 | Update system architecture description & typo                     |
-| 3.6     | 2025-11-26 | Update ERD                                                        |
+| 3.6     | 2025-11-26 | Update ERD & API Overview                                         |
 
 ---
 
