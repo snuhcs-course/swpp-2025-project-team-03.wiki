@@ -59,7 +59,7 @@
 - **Environments**: Backend server running on a single Linux machine using Gunicorn (15 workers, 4 threads per worker; max 60 concurrent requests), with PostgreSQL database hosted on the same machine, one AWS S3 bucket.
 - **Network**: Application and database run in the same private network/VPC; ingress handled directly by Gunicorn behind Nginx.
 - **Secrets Management**: Environment variables via `.env`; migration to a managed secrets store is on the roadmap.
-- **CI/CD**: GitHub Actions for format checks; deploys triggered manually over SSH/rsync (no automated blue/green for stability).
+- **CI/CD**: GitHub Actions handles format checks and automatically triggers deployments; server code is updated over SSH/rsync and the backend is restarted.
 
 ![architecture-iter5](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/architecture-iter5.png)
 
@@ -822,7 +822,7 @@ Both frontend and backend tests are integrated into development workflows:
 - **Local testing**: Developers run unit tests before creating PRs
 - **Coverage verification**: JaCoCo enforces > 80% coverage
 - **Test groups**: Android instrumentation tests split into 5 groups (connectedDebug1-5) for optimized execution
-- **CI/CD readiness**: GitHub Actions configuration for automated format checks
+- **CI/CD readiness**: GitHub Actions configuration for automated format checks and automated deployment
 
 ### 4.1.3 AI Evaluation Testing
 
