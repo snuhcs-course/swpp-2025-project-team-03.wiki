@@ -591,7 +591,7 @@ pytest -m "not slow"
 - **Coverage goal**: > 80% coverage per component.
 - **Coverage enforcement**: JaCoCo with `jacocoTestCoverageVerification` task
 - **Testing Result**
-  [![frontend-test-iter4](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/frontend-test-iter4.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/frontend-test-iter4.png)
+  [![frontend-test-iter5](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/frontend-test-iter5.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/frontend-test-iter5.png)
 - **Test Organization**:
 
   - Unit tests: 1200+ tests covering ViewModels, Repositories, Utils, Managers
