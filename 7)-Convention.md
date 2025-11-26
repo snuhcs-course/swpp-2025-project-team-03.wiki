@@ -18,3 +18,8 @@ ex) feat: create login page
 |docs|Update documentation (e.g., README, comments, etc.)|
 |test|Add or update test code|
 |chore|Update build settings, package manager settings, etc.|
+
+
+### Code Style Guide
+- **Frontend (Kotlin)**: `ktlint`, `spotless`
+- **Backend (Python)**: `isort`, `black`, `ruff`
