@@ -27,8 +27,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: add more integration test for frontend coverage
+- 🔧 Today: fix bug on test code
 - ⚠ Blockers: None
 
 </details>
@@ -64,8 +64,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: add more android test for coverage
+- 🔧 Today: add more integration test for frontend coverage
 - ⚠ Blockers: None
 
 </details>
@@ -101,8 +101,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: create more unit test for frontend to raise coverage
+- 🔧 Today: add more android test for coverage
 - ⚠ Blockers: None
 
 </details>
@@ -138,8 +138,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: produce jacoco report & search for better testing plan
+- 🔧 Today: create more unit test for frontend to raise coverage
 - ⚠ Blockers: None
 
 </details>
@@ -175,8 +175,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: fix android test code due to ui changes, split tests into 5 groups
+- 🔧 Today: produce jacoco report & search for better testing plan
 - ⚠ Blockers: None
 
 </details>
@@ -212,8 +212,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: apply android formatter (ktlint + spotless)
+- 🔧 Today: fix android test code due to ui changes, split tests into 5 groups
 - ⚠ Blockers: None
 
 </details>
@@ -249,8 +249,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: review pr & check code quality
+- 🔧 Today: apply android formatter (ktlint + spotless)
 - ⚠ Blockers: None
 
 </details>
@@ -286,8 +286,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: review pr & manage schedule
+- 🔧 Today: review pr & check code quality
 - ⚠ Blockers: None
 
 </details>
@@ -323,8 +323,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: fix bug on cancel assignment creation
+- 🔧 Today: review pr & manage schedule
 - ⚠ Blockers: None
 
 </details>
@@ -360,8 +360,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: user friendly error message + remove visible date + fix many many ui.....
+- 🔧 Today: fix bug on cancel assignment creation
 - ⚠ Blockers: None
 
 </details>
