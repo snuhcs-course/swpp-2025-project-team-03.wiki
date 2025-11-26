@@ -195,7 +195,7 @@ Students receive personalized assignments that track progress and completion, wh
 | Table                                     | Purpose                                  | Key Columns                                                                                                                       | Notes                                                  |
 | ----------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
 | `accounts_user`                           | Stores teacher & student identities      | `id`, `email`, `role`, `display_name`, `locale`, `is_active`                                                                      | Email unique; soft-delete tracked via `is_active`      |
-| `courses_courseclass`                     | Represents a class/cohort                | `id`, `teacher_id`, `subject_id`, `name`, `description`, `start_date`, `end_date`, `created_at`                                   | Student count computed via ORM (no stored trigger)     |
+| `courses_courseclass`                     | Represents a class/cohort                | `id`, `teacher_id`, `subject_id`, `name`, `description`, `created_at`                                   | Student count computed via ORM (no stored trigger)     |
 | `assignments_assignment`                  | Assignment metadata                      | `id`, `course_class_id`, `subject_id`, `title`, `description`, `total_questions`, `due_at`, `grade`, `created_at` | S3 materials stored via related `assignments_material` |
 | `questions_question`                      | Canonical question bank entry            | `id`, `assignment_id`, `content`, `answer`, `difficulty`, `curriculum_code`                                                       | Supports multilingual content using translation table  |
 | `personal_assignments_personalassignment` | Assignment per student                   | `id`, `assignment_id`, `student_id`, `status`, `solved_num`, `started_at`, `submitted_at`, `created_at`                           | Unique constraint (`student`, `assignment`)            |
@@ -947,8 +947,8 @@ Selected User Stories
 ### Glossary
 
 - **Tail Question**: Follow-up AI question triggered when accuracy/confidence below threshold.
-- **Certainty Score**: Probability (0-1) returned by evaluation model representing confidence in correctness classification.
-- **Curriculum Code**: Identifier aligned with Korean national curriculum competency mapping (e.g., `9과12-04`).
+- **Certainty / Confidence Score**: Probability (0-1) returned by evaluation model representing confidence in correctness classification.
+- **Achievement Code**: Identifier aligned with Korean national curriculum competency mapping (e.g., `9과12-04`).
 - **Guardian Consent**: Verified authorization from legal guardian for minors, stored with versioned policy reference.
 - **Golden Set**: Curated dataset of labeled student responses used to evaluate AI performance.
 
