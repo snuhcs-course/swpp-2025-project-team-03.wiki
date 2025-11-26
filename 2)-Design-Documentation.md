@@ -498,7 +498,6 @@ Tests are organized within each Django app under a `tests/` directory:
 - `catalog/tests/`
 - `core/tests/`
 - `courses/tests/`
-- `feedbacks/tests/`
 - `questions/tests/`
 - `reports/tests/`
 - `submissions/tests/`
@@ -913,7 +912,7 @@ Selected User Stories
 | Database transaction failures           | High   | Medium     | Django `transaction.atomic()` ensures atomic operations with automatic rollback on exceptions for question generation operations                                 | `backend/questions/views.py` (line 141)                                                                                                                          |
 | Network timeout during API calls        | High   | High       | OkHttpClient timeout configuration (60s connect, 120s read, 60s write), user-friendly error messages                                                             | `frontend/app/src/main/java/com/example/voicetutor/di/NetworkModule.kt` (lines 45-47)                                                                            |
 | Partial data saves on creation failures | High   | Medium     | Try-except blocks catch exceptions before database commits; errors return user-friendly Korean messages                                                          | All backend views (e.g., `backend/assignments/views.py`, `backend/courses/views.py`) wrap operations in try-except                                               |
-| API error response inconsistency        | Medium | Medium     | Standardized `create_api_response()` helper function returns consistent error format with Korean messages                                                        | `backend/assignments/views.py` (line 27), `backend/courses/views.py` (line 31), `backend/submissions/views.py` (line 32), `backend/feedbacks/views.py` (line 18) |
+| API error response inconsistency        | Medium | Medium     | Standardized `create_api_response()` helper function returns consistent error format with Korean messages                                                        | `backend/assignments/views.py` (line 27), `backend/courses/views.py` (line 31), `backend/submissions/views.py` (line 32) |
 | Exception message exposure to users     | Low    | Medium     | Backend catches exceptions and returns user-friendly Korean messages (e.g., "과제 목록 조회 중 오류가 발생했습니다"); frontend displays server-supplied messages | All backend views wrap operations in try-except blocks                                                                                                           |
 
 **Planned Risk Mitigation Strategies:**
