@@ -84,6 +84,8 @@
 4. **Results storage**: Submission saved with `text_answer`, `state`, `eval_grade`, `started_at`, `submitted_at` → personal assignment status updated to reflect progress.
 5. **Teacher dashboards**: Query aggregated statistics on demand via Django ORM (no materialized views); endpoints include `/assignments/teacher-dashboard-stats/`, `/courses/classes/{id}/students-statistics/`, `/reports/{class_id}/{student_id}/` for curriculum analysis.
 
+![data-flow](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/data-flow.png)
+
 #### Adaptive Feedback Pipeline
 
 1. **Feature Extraction (`extract_all_features`)**: Runs Google STT, prosodic analysis (`extract_acoustic_features`), and semantic coherence metrics (`extract_features_from_script`). Acoustic cues (pause ratios, f0 slope, silence %) and semantic embeddings feed downstream models, embodying Hasan et al.’s affect perception requirements.
