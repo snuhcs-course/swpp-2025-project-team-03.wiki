@@ -28,7 +28,7 @@
 ### 👤 Suhan Jang
 
 - ✅ Yesterday: fix bug on test code
-- 🔧 Today: update documentation
+- 🔧 Today: update documentation & user acceptance criteria
 - ⚠ Blockers: None
 
 </details>
