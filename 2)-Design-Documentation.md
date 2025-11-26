@@ -54,23 +54,26 @@
 - **AI Integration**: OpenAI GPT-4o/GPT-4o-mini, Google Cloud Speech-to-Text API
 - **Pattern**: Client-Server architecture with RESTful API integration and JWT authentication
 
+#### Deployment Topology
+
+- **Environments**: Backend server running on a single Linux machine using Gunicorn (15 workers, 4 threads per worker; max 60 concurrent requests), with PostgreSQL database hosted on the same machine, one AWS S3 bucket.
+- **Network**: Application and database run in the same private network/VPC; ingress handled directly by Gunicorn behind Nginx.
+- **Secrets Management**: Environment variables via `.env`; migration to a managed secrets store is on the roadmap.
+- **CI/CD**: GitHub Actions for format checks; deploys triggered manually over SSH/rsync (no automated blue/green for stability).
+
+<img width="1110" alt="image" src="https://github.com/user-attachments/assets/7ae80eeb-f59a-41d9-893d-efacc6e394d3" />
+
 #### Runtime Components
 
 | Layer        | Component                                                                                     | Responsibility                                                                                                | Tech Stack                                                                   | Observability                                    |
 | ------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------ |
 | Presentation | Android App (Jetpack Compose)                                                                 | Render dashboards, microphone capture, file management                                                        | Kotlin, Jetpack Compose, Hilt, Retrofit                                      | Standard Android logging                         |
 | API Gateway  | Nginx + Gunicorn                                                                              | TLS termination, reverse proxy, static asset serving                                                          | Nginx, Gunicorn (15 workers, 4 threads/worker)                               | Nginx access logs, Django request logging        |
-| Application  | Django services (`accounts`, `courses`, `assignments`, `questions`, `reports`, `submissions`) | Role-based access, orchestration of AI pipelines, PDF parsing, quiz lifecycle                                 | Python 3.12, Django REST Framework                                           | Django logging, health-check endpoints           |
-| Data         | PostgreSQL 15                                                                                 | Persist transactional data (assignments, enrollments, submissions) with timezone-aware timestamps             | PostgreSQL, psycopg3                                                         | pg_stat_statements, slow-query logging           |
+| Application  | Django services (`accounts`, `courses`, `assignments`, `questions`, `reports`, `submissions`, etc) | Role-based access, orchestration of AI pipelines, PDF parsing, quiz lifecycle                                 | Python 3.12, Django REST Framework                                           | Django logging, health-check endpoints           |
+| Data         | PostgreSQL 15                                                                                 | Persist transactional data (assignments, enrollments, submissions, etc) with timezone-aware timestamps             | PostgreSQL, psycopg3                                                         | pg_stat_statements, slow-query logging           |
 | AI Worker    | In-process LLM calls (synchronous)                                                            | STT processing, prompt generation, evaluation scoring, tail-question generation executed inside request cycle | LangChain, LangGraph, OpenAI GPT-4o/GPT-4o-mini, Google Cloud Speech-to-Text | Django application logging, API latency tracking |
 | Storage      | AWS S3                                                                                        | Store PDFs, assets, etc                                                                                       | S3 Intelligent-Tiering, presigned URLs                                       | S3 object access logs, lifecycle policies        |
 
-#### Deployment Topology
-
-- **Environments**: Server running on a single Linux machine using Gunicorn (15 workers, 4 threads per worker; max 60 concurrent requests), with PostgreSQL database hosted on the same server, one AWS S3 bucket; currently validating stability in this deployment environment.
-- **Network**: Application and database run in the same private network/VPC; ingress handled directly by Gunicorn behind Nginx.
-- **Secrets Management**: Environment variables via `.env`; migration to a managed secrets store is on the roadmap.
-- **CI/CD**: GitHub Actions for format checks; deploys triggered manually over SSH/rsync (no automated blue/green for stability).
 
 #### Data Flow Overview
 
@@ -102,8 +105,6 @@
 - **OpenAI**: GPT-4o-mini/gpt-4o for quiz generation, scoring rubric alignment, and tail question creation; invoked synchronously per answer submission.
 - **Google Cloud STT**: Speech-to-text transcription (16kHz mono) for uploaded WAV files using the `latest_long` model with word confidence.
 - **AWS S3**: Storage for assignment materials and audio artifacts via presigned URL uploads/checks.
-
-<img width="1110" alt="image" src="https://github.com/user-attachments/assets/7ae80eeb-f59a-41d9-893d-efacc6e394d3" />
 
 ---
 
