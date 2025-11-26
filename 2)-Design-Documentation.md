@@ -103,6 +103,8 @@
 | C      | Incorrect       | ≥ high_thr       | Misconception diagnosis & correction     | medium           |
 | D      | Incorrect       | < high_thr       | Foundational scaffolding & guided recall | easy             |
 
+![bucket-flow](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/bucket-flow.png)
+
 #### External Integrations
 
 - **OpenAI**: GPT-4o-mini/gpt-4o for quiz generation, scoring rubric alignment, and tail question creation; invoked synchronously per answer submission.
