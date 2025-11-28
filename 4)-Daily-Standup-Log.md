@@ -1,4 +1,78 @@
 <details>
+<summary> Date: 2025-11-28</summary>
+
+### 👤 Doyeon Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+
+- ✅ Yesterday: TA meeting, final meeting, manage schedule, pr review
+- 🔧 Today: Setup deploy cd logic, pr review
+- ⚠ Blockers: None
+
+</details>
+
+---
+
+<details>
+<summary> Date: 2025-11-27</summary>
+
+### 👤 Doyeon Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+
+- ✅ Yesterday: update documentation & user acceptance criteria
+- 🔧 Today: TA meeting, final meeting, manage schedule
+- ⚠ Blockers: None
+
+</details>
+
+---
+
+<details>
 <summary> Date: 2025-11-26</summary>
 
 ### 👤 Doyeon Kim
