@@ -1,6 +1,57 @@
 # [Meeting Log]
 
 <details>
+<summary> Date: 2025-11-28 [Iteration 5 Final Meeting] </summary>
+
+## Meeting Goal
+
+- Finalize **User Acceptance Testing (UAT)** plan and address TA feedback  
+- Conduct a thorough **error-handling and functional review** of the app  
+- Prepare all deliverables for the **poster** and **final report**  
+- Review and finalize all **documentation** for submission  
+
+---
+
+## Objectives
+
+- Define and enforce **code freeze checkpoints** for frontend, backend, and testing  
+- Ensure smooth UAT experience by validating major workflows and resolving last-minute bugs  
+- Structure and populate final **poster**: motivation, UI features, system design, testing, and lessons learned  
+- Refine and complete the **Design Documentation** and **Requirements & Specifications**  
+
+---
+
+## Task Breakdown
+
+### Code Freeze
+
+- Frontend freeze after final PR is merged and verified in-app (done)  
+- Backend freeze once remaining model-related logic is applied and tested (done)  
+- Test code freeze after achieving target coverage (FE: >80%, BE: >90%) (done)  
+
+### Common Deliverables
+
+- Verify full app functionality (manual QA for regression and refactor-related issues)  
+- Prepare and finalize **project poster** with shared visual assets  
+- Review and complete **Design Documentation** and **Requirements**  
+- Integrate any final **UAT feedback** before Dec 4 testing date  
+
+### Additional Work in Progress
+
+- Prepare visual materials and validate multiple sample PDFs for poster and testing  
+- Conduct thorough end-to-end run of our app  
+
+---
+
+## Notes
+
+- This is the last coordinated review before UAT and final delivery  
+
+</details>
+
+---
+
+<details>
 <summary> Date: 2025-11-25 [Iteration 5 Checkup Meeting] </summary>
 
 ## Meeting Goal
