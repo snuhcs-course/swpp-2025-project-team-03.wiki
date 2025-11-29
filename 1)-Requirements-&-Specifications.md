@@ -11,6 +11,8 @@
     - [Teacher Flow](#c-teacher-flow)
     - [Student Flow](#d-student-flow)
 - [6. Adaptive Feedback Buckets](#6-Adaptive-Feedback-Buckets)
+  - [Why voice?](#why-voice)
+  - [Why 4 buckets?](#why-4-buckets)
 - [7. Non-Functional Requirements](#7-Non-Functional-Requirements)
 - [8. User Interface Requirements](#8-User-Interface-Requirements)
   - [Wireframes](#Wireframes)
@@ -368,6 +370,14 @@ We focus on voice-based features not only for convenience, but because speech na
 Moreover, recent findings on pausing behavior suggest that unplanned pauses—particularly within clauses—often stem from cognitive or emotional load, such as lexical retrieval difficulty, conceptual confusion, or performance anxiety. In contrast, brief clause-final pauses can be strategic and communicative. By analyzing not just what was said but how it was delivered, our system captures these subtle yet pedagogically meaningful aspects of learner state.
 
 In short, integrating prosodic and temporal speech features allows us to infer learner confidence more holistically, supporting feedback that respects both knowledge and fluency under uncertainty.
+
+### Why 4 buckets?
+
+We adopt a four-bucket framework—rather than a continuous scale or binary feedback—for both conceptual clarity and practical instructional value. This quadrant-based design allows the system to distinguish not only between correct and incorrect responses, but also between confident and unconfident delivery. These distinctions enable more targeted feedback strategies that reflect both cognitive understanding and metacognitive awareness.
+
+For example, a confident but incorrect response (C) may indicate a misconception worth addressing directly, while an unconfident but correct response (B) may call for encouragement to strengthen self-efficacy. In contrast, learners who are both unconfident and incorrect (D) often require foundational support, whereas those who are correct and confident (A) benefit more from extension or challenge.
+
+The four-category scheme also improves interpretability and actionability. Rather than relying on abstract or opaque model outputs, it provides discrete, pedagogically meaningful labels that simplify downstream decisions and make the system's behavior more transparent to both developers and educators. Educational research supports this kind of alignment between learner performance, confidence, and adaptive feedback—leading to better calibration, reflection, and long-term learning gains.
 
 ---
 
