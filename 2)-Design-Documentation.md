@@ -1051,29 +1051,28 @@ Both frontend and backend tests are integrated into development workflows:
 
 Selected User Stories
 
-1. User signs up and logs in
-
-- As a first-time user (either teacher or student),
-- I can register with my name, email, password, role and log in,
-- so that I can use VoiceTutor with my account.
-
-2. Teacher creates a new class and enrolls a new student
+1. Teacher creates a new class and enrolls a new student
 
 - As a registered teacher user,
 - I can create a new class with a title, subject, and description, and enroll students into the class,
 - so that I can organize enrolled students and assignments separately by class.
 
-3. Teacher generates a quiz from a pdf material
+2. Teacher generates a quiz from a pdf material
 
 - As a registered teacher user who manages a class,
 - I can upload a PDF learning material and generate a quiz assignment from it,
 - so that enrolled students can view and take the quiz.
 
-4. Student participates in a voice quiz session
+3. Student participates in a voice quiz session
 
 - As a registered student user enrolled in the class,
 - I can start a conversational quiz sessions and submit my spoken answers,
 - so that my submission is recorded and I can receive AI-generated follow-up questions tailored to my weak areas.
+
+4. Student reviews their assignment
+- As a registered student user enrolled in the class,
+- I can review my completed assignment and view the report.
+- so that I can understand which questions I answered correctly or incorrectly.
 
 5. Teacher accesses student's statistics and reports
 
