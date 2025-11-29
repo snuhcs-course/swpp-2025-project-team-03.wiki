@@ -557,6 +557,10 @@ More details about the dataset can be found in [Section 9.2: Curriculum-Level Su
 
 Training was performed using PyTorch and HuggingFace Transformers. The final model was serialized with `torch.save()` and exported alongside its tokenizer and code mappings.
 
+[![train_classifier_iter5](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/train_classifier_iter5.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/train_classifier_iter5.png)
+
+[![valid_classifier_iter5](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/valid_classifier_iter5.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/valid_classifier_iter5.png)
+
 #### Inference Procedure
 
 During inference, input text is tokenized and passed to the trained classifier to produce softmax probabilities over all 1,071 classes. The top-k predictions are selected and filtered to ensure consistency with codes present in the training set. Each predicted code is mapped back to its curriculum description using a lookup dictionary constructed from the CSV.
