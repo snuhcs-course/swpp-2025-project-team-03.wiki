@@ -521,7 +521,7 @@ Database operations are protected using Django's `transaction.atomic()` decorato
 ---
 
 ## 9. Data Governance & Ethics
-- **Consent Management**: Capture explicit guardian consent for minors; persist consent version, timestamp, and policy reference; re-consent triggered after substantive policy updates.
+- **Consent Management**: Planning to capture explicit guardian consent for minors; persist consent version, timestamp, and policy reference; re-consent triggered after substantive policy updates.
 - **Data Minimization**: Collect only essential PII (name, email, role); redact STT transcripts before downstream analytics to remove sensitive phrases; anonymize aggregated reports.
 - **Audit Logging**: We record key user actions such as account deletion, assignment edits, and role changes in server logs. These logs are preserved for debugging and accountability purposes.
 - **Incident Response**: If something goes wrong, we keep a record and check it manually to fix the problem. Important issues are written down for later improvement.
