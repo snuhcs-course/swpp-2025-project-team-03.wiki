@@ -10,6 +10,43 @@
 ### 👤 Jiho Chang
 
 - ✅ Yesterday: None
+- 🔧 Today: UAT Documentation
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+
+- ✅ Yesterday: TA meeting, final meeting, manage schedule, pr review
+- 🔧 Today: Setup deploy cd logic, pr review
+- ⚠ Blockers: None
+
+</details>
+
+---
+
+<details>
+<summary> Date: 2025-11-28</summary>
+
+### 👤 Doyeon Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+
+- ✅ Yesterday: CreateAssignmentPdf Function Error
 - 🔧 Today: None
 - ⚠ Blockers: None
 
@@ -46,8 +83,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Repair Navigation Error
+- 🔧 Today: CreateAssignmentPdf Function Error
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -83,8 +120,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fix bug on assignment creation with selected students
+- 🔧 Today: Repair Navigation Error
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -121,8 +158,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Refactor CreateClassScreen, export / notification logic
+- 🔧 Today: Fix bug on assignment creation with selected students
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -158,8 +195,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Refactor AppInfo / SettingsScreen
+- 🔧 Today: Refactor CreateClassScreen, export / notification logic
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -195,8 +232,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: EditAssignment dropdown — use grade instead of className
+- 🔧 Today: Refactor AppInfo / SettingsScreen
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -232,8 +269,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fix multiple reload problems
+- 🔧 Today: EditAssignment dropdown — use grade instead of className
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -269,8 +306,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Improve UI on TeacherAssignmentDetailScreen
+- 🔧 Today: Fix multiple reload problems
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -306,8 +343,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: EditAssignment — Calendar & clock UI for end date
+- 🔧 Today: Improve UI on TeacherAssignmentDetailScreen
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -343,8 +380,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fix text UI on TeacherDashboardScreen
+- 🔧 Today: EditAssignment — Calendar & clock UI for end date
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -380,8 +417,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Apply factory pattern to question logic
+- 🔧 Today: Fix text UI on TeacherDashboardScreen
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -417,8 +454,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Tutorial remodeling
+- 🔧 Today: Apply factory pattern to question logic
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
@@ -454,8 +491,8 @@
 
 ### 👤 Jiho Chang
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Finalize Iter 4 and update all documents.
+- 🔧 Today: Tutorial remodeling
 - ⚠ Blockers: None
 
 ### 👤 Junha Kim
