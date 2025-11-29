@@ -40,7 +40,7 @@ The goal is to enable research and development in:
 <body>
 <!--StartFragment--><html><head></head><body>
 
-<h1>Speech Presentation Dataset Schema</h1>
+<h2>Speech Presentation Dataset Schema</h2>
 
 Category | Field | Description | Type
 -- | -- | -- | --
@@ -96,7 +96,7 @@ Meta | info.filename | File name | String
   | date | Evaluation date | String
   | formats | Data format | String
 
-## Participated Organizations
+### Participated Organizations
 
 | Organization              | Responsibility                                      |
 | ------------------------- | --------------------------------------------------- |
@@ -108,3 +108,35 @@ Meta | info.filename | File name | String
 </body></html><!--EndFragment-->
 </body>
 </html>
+
+# Curriculum-Level Subject Dataset
+
+- **Source**: [AI Hub - Curriculum-Level Subject Dataset](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71855)
+
+- **Overview**
+  This dataset is designed to support research in curriculum-aligned natural language understanding and multimodal learning. It was constructed through the systematic collection of textual and visual data from official educational materials, such as textbooks and reference guides, across multiple educational stages. These resources were then rigorously annotated and aligned with the achievement standards defined in the 2022 Revised National Curriculum of Korea, across nine core subject domains. The resulting dataset facilitates a range of educational AI tasks, including curriculum-based content inference, standard-level classification, and subject-specific knowledge modeling.
+
+- **Subjects**:
+  Science, Korean, Mathematics, English, Social Studies, Sociology, Ethics, Technology–Home Economics, Information (9 subjects in total)
+
+- **Preprocess**:
+  The dataset is partitioned into training and validation sets, each containing 80 textual samples per achievement standard to ensure balanced representation across labels.
+
+- **Distribution**:  
+  After preprocessing, we collected a total of **1,071 achievement standards**, **each paired with 80 sample texts**—resulting in 85,680 samples overall.  
+
+  | Subject                          | Number of Standards | Total Samples |
+  |----------------------------------|----------------------|----------------|
+  | Science                          | 190                  | 15,200         |
+  | Korean                           | 209                  | 16,720         |
+  | Technology and Home Economics   | 86                   | 6,880          |
+  | Ethics                           | 21                   | 1,680          |
+  | Social Studies                   | 173                  | 13,840         |
+  | Society and Culture              | 13                   | 1,040          |
+  | Math                             | 241                  | 19,280         |
+  | English                          | 84                   | 6,720          |
+  | Informatics                      | 54                   | 4,320          |
+  | **Total**                        | **1071**             | **85,680**     |
+
+- **Contributors**:
+  Media Group Sarangwasup Co., Ltd.
