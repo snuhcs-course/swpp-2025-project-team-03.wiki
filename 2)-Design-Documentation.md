@@ -529,7 +529,36 @@ To align generated questions with the Korean 2022 national curriculum standards 
 
 ### 4.7 Training the RoBERTa Achievement Classifier
 
-_(This section describes the dataset collection (achievement code → text mappings), data augmentation strategies, fine-tuning procedure, hyperparameter selection, and evaluation metrics for the RoBERTa multi-class classifier. Details to be added.)_
+To infer Korean national curriculum achievement standards from input text (e.g., PDF summaries), we fine-tuned a supervised multiclass classifier based on `klue/roberta-large`, a Korean-language transformer model. The training dataset was built from [AI Hub - Curriculum-Level Subject Dataset](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71855).  
+
+#### Dataset Construction
+
+The training dataset was built from a labeled corpus where each input is either sentence or paragraph-level text aligned with a single achievement standard code (e.g., `9과12-04`). Each code is associated with a natural language description (`content`) derived from the official 2022 Ministry of Education achievement standard document.
+
+- **Input**: Summary-level educational text (from teacher materials, textbook paragraphs, etc.)
+- **Label**: Single achievement standard code (1,071 unique labels across subjects and grade levels)
+
+Total 1071 achievement standards each paired with 80 sample texts are used for training.  
+More details about the dataset can be found in [Section 9.2: Curriculum-Level Subject Dataset](#92-curriculum-level-subject-dataset).
+
+#### Model Architecture & Training Pipeline
+
+- **Base Model**: `klue/roberta-large` (355M parameters)
+- **Classification Head**: Linear projection over the `[CLS]` token for 1,071 classes (softmax output)
+- **Input Length**: Truncated or padded to 256 tokens
+- **Loss Function**: Cross-entropy loss (standard for multiclass classification)
+- **Optimizer**: AdamW
+- **Training Epochs**: 5
+- **Learning Rate**: 2e-5 with linear warm-up (10%) and decay
+- **Batch Size**: 32 (gradient accumulation used if GPU memory limited)
+- **Early Stopping**: Based on validation loss (patience = 2 epochs)
+- **Evaluation Metric**: Top-k accuracy (k = 1, 5, 10)
+
+Training was performed using PyTorch and HuggingFace Transformers. The final model was serialized with `torch.save()` and exported alongside its tokenizer and code mappings.
+
+#### Inference Procedure
+
+During inference, input text is tokenized and passed to the trained classifier to produce softmax probabilities over all 1,071 classes. The top-k predictions are selected and filtered to ensure consistency with codes present in the training set. Each predicted code is mapped back to its curriculum description using a lookup dictionary constructed from the CSV.
 
 ---
 
