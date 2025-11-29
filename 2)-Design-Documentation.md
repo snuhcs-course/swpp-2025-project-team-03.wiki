@@ -406,7 +406,57 @@ The model exploits gradient-boosted decision trees to capture nonlinear interact
 
 ### 4.3 Training the Confidence Scoring Model
 
-_(This section describes the supervised learning protocol, dataset construction, hyperparameter tuning, and cross-validation methodology used to train the XGBoost regressor. Details to be added.)_  
+The supervised learning pipeline trains an XGBoost gradient boosting regressor to predict numerical grade scores from the 25-dimensional feature vector. The model formulates confidence scoring as a regression problem, mapping feature vectors to a continuous 1–8 scale that is subsequently discretized into letter grades.
+
+**Dataset Construction**
+
+Training data is collected from annotated presentation recordings stored as JSON label files (*_presentation.json) containing both extracted features and human-assigned grades. The dataset is partitioned into training and validation splits via directory structure (train/ and valid/). Each sample is filtered to exclude recordings with word_cnt = 0 (preventing division-by-zero in ratio computations) and samples with any missing feature values, ensuring data quality. Human evaluators assigned grades on an 8-point scale: {A+: 8, A0: 7, B+: 6, B0: 5, C+: 4, C0: 3, D+: 2, D0: 1}, which serve as continuous regression targets.
+
+**Model Architecture**
+
+We employ XGBoost (XGBRegressor) with histogram-based tree construction (tree_method='hist') for computational efficiency. The regression objective minimizes squared error (reg:squarederror), with RMSE as the evaluation metric. The architecture balances model capacity against overfitting through depth constraints and regularization.
+
+**Class Imbalance Handling**
+
+Presentation grade distributions are typically skewed toward middle grades (B, C), with fewer samples at extremes (A, D). To prevent the model from biasing toward majority classes, we apply inverse-frequency sample weighting with power-law smoothing:
+
+$$w_c = \left(\frac{\max_k n_k}{n_c}\right)^\alpha$$
+
+where $n_c$ denotes the count of grade $c$, and $\alpha = 0.5$ provides square-root smoothing to prevent over-correction. Weights are normalized to unit mean and clipped to $[0.5, 3.0]$ to bound the influence of extreme minority classes. These per-sample weights are passed to XGBRegressor.fit() via the sample_weight parameter.
+
+**Feature Importance**
+
+The trained XGBoost model reveals which features contribute most to confidence score prediction. The top 10 features by gain-based importance are:
+
+```
+Top feature importances:
+                   voc_speed: 0.2167
+                  word_speed: 0.1133
+            repeat_cnt_ratio: 0.0863
+      filler_words_cnt_ratio: 0.0630
+            avg_sentence_len: 0.0351
+                   min_f0_hz: 0.0328
+                   intra_coh: 0.0308
+             pause_cnt_ratio: 0.0306
+            adj_sim_frac_low: 0.0287
+        dist_to_centroid_std: 0.0275
+```
+
+The feature importance ranking reveals that speech fluency is the dominant predictor of confidence. The top four features—voc_speed, word_speed, repeat_cnt_ratio, and filler_words_cnt_ratio—collectively account for approximately 50% of the model's predictive power, all of which measure how smoothly and continuously a student speaks rather than what they say. This suggests that confident students maintain steady speech pacing with minimal repetitions and filler words, while hesitant or uncertain students exhibit slower, fragmented speech patterns with frequent disfluencies.
+Linguistic structure features (avg_sentence_len, pause_cnt_ratio) and the acoustic feature min_f0_hz contribute moderately, indicating that sentence completeness, pause frequency, and vocal pitch stability provide additional discriminative signals. The presence of semantic coherence features (intra_coh, adj_sim_frac_low, dist_to_centroid_std) in the top 10 demonstrates that logical organization and topical consistency also matter—students who stay on-topic and maintain coherent reasoning tend to score higher.
+
+Overall, the model effectively captures the intuition that confident responses are characterized by fluent delivery, well-formed sentences, and coherent content structure, while uncertain responses manifest through speech disfluencies, fragmented phrasing, and disjointed topic flow.
+
+**Inference and Confidence Threshold**
+
+At inference time, the model outputs a continuous prediction. 
+For robustness, invalid or failed STT transcripts (detected via marker strings such as "음성 인식 실패" or empty content) trigger an automatic minimum score of 1 (grade D), bypassing model inference entirely.
+
+The continuous confidence score (pred_cont) is used in the application layer (backend/submissions/views.py) to determine whether a student's response requires follow-up questioning. A configurable threshold high_thr (default: 3.45 on the 1–8 scale) serves as the decision boundary:
+Score ≥ high_thr: The response is considered sufficiently confident. Depending on correctness, the system either moves to the next base question (ONLY_CORRECT) or generates an easier clarification question.
+Score < high_thr: The response indicates low confidence, triggering the tail question generator to probe the student's understanding with a follow-up question (ASK).
+This threshold-based routing enables adaptive questioning: students demonstrating high confidence proceed efficiently through the material, while those showing uncertainty receive additional scaffolding questions to reinforce learning.
+
 More details about the dataset can be found in [9.1 Public Speech Dataset](#91-public-speech-dataset).
 
 ### 4.4 Base Question Generation
