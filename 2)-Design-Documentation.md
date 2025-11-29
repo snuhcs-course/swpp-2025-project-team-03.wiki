@@ -406,6 +406,7 @@ The model exploits gradient-boosted decision trees to capture nonlinear interact
 ### 4.3 Training the Confidence Scoring Model
 
 _(This section describes the supervised learning protocol, dataset construction, hyperparameter tuning, and cross-validation methodology used to train the XGBoost regressor. Details to be added.)_
+More details about the dataset can be found in [9.1 Public Speech Dataset](#91-public-speech-dataset).
 
 ### 4.4 Base Question Generation
 
