@@ -9,15 +9,23 @@
   - [3.2 Frontend Architecture & State Management](#32-frontend-architecture--state-management)
   - [3.3 DevOps, Observability & Governance](#33-devops-observability--governance)
   - [3.4 Frontend–Backend Integration Status](#34-frontendbackend-integration-status)
-- [4. Testing Plan (Iteration 4+)](#4-testing-plan-iteration-4)
-  - [4.1 Unit Testing & Integration Testing](#41-unit-testing--integration-testing)
-  - [4.2 Acceptance Testing](#42-acceptance-testing)
-- [5. External Libraries](#5-external-libraries)
-- [6. Risk Management & Mitigation](#6-risk-management--mitigation)
-- [7. Glossary & References](#7-glossary--references)
-- [8. Dataset & Research](#8-dataset--research)
-  - [8.1 Public Speech Dataset](#81-public-speech-dataset)
-  - [8.2 Research Papers](#82-research-papers)
+- [4. AI Feature Pipeline](#4-ai-feature-pipeline)
+  - [4.1 Multimodal Feature Extraction](#41-multimodal-feature-extraction)
+  - [4.2 Confidence Scoring via XGBoost Regression](#42-confidence-scoring-via-xgboost-regression)
+  - [4.3 Training the Confidence Scoring Model](#43-training-the-confidence-scoring-model)
+  - [4.4 Base Question Generation](#44-base-question-generation)
+  - [4.5 Tail Question Generation](#45-tail-question-generation)
+  - [4.6 Achievement Standard Inference via RoBERTa-GPT Hybrid](#46-achievement-standard-inference-via-robertagpt-hybrid)
+  - [4.7 Training the RoBERTa Achievement Classifier](#47-training-the-roberta-achievement-classifier)
+- [5. Testing Plan (Iteration 4+)](#5-testing-plan-iteration-4)
+  - [5.1 Unit Testing & Integration Testing](#51-unit-testing--integration-testing)
+  - [5.2 Acceptance Testing](#52-acceptance-testing)
+- [6. External Libraries](#6-external-libraries)
+- [7. Risk Management & Mitigation](#7-risk-management--mitigation)
+- [8. Glossary & References](#8-glossary--references)
+- [9. Dataset & Research](#9-dataset--research)
+  - [9.1 Public Speech Dataset](#91-public-speech-dataset)
+  - [9.2 Research Papers](#92-research-papers)
 
 ## 1. Document Revision History
 
@@ -74,7 +82,6 @@
 | AI Worker (External) | In-process external API calls (synchronous)                                                        | STT processing, prompt generation, semantic evaluation, tail-question generation executed inside request cycle                          | LangChain, LangGraph, OpenAI GPT-4o/GPT-4o-mini, Google Cloud Speech-to-Text | Django application logging, API latency tracking       |
 | ML Worker (Internal) | In-process model inference (synchronous)                                                           | Confidence scoring via XGBoost regression on acoustic and semantic features extracted from student responses                            | XGBoost 3.0.5, joblib, scikit-learn                                          | Django application logging, inference latency tracking |
 | Storage              | AWS S3                                                                                             | Store PDFs, assets, etc                                                                                                                 | S3 Intelligent-Tiering, presigned URLs                                       | S3 object access logs, lifecycle policies              |
-
 
 #### Data Flow Overview
 
@@ -195,14 +202,14 @@ Students receive personalized assignments that track progress and completion, wh
 
 #### Data Dictionary Highlights
 
-| Table                                     | Purpose                                  | Key Columns                                                                                                                       | Notes                                                  |
-| ----------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `accounts_user`                           | Stores teacher & student identities      | `id`, `email`, `role`, `display_name`, `locale`, `is_active`                                                                      | Email unique; soft-delete tracked via `is_active`      |
-| `courses_courseclass`                     | Represents a class/cohort                | `id`, `teacher_id`, `subject_id`, `name`, `description`, `created_at`                                   | Student count computed via ORM (no stored trigger)     |
-| `assignments_assignment`                  | Assignment metadata                      | `id`, `course_class_id`, `subject_id`, `title`, `description`, `total_questions`, `due_at`, `grade`, `created_at` | S3 materials stored via related `assignments_material` |
-| `questions_question`                      | Canonical question bank entry            | `id`, `assignment_id`, `content`, `answer`, `difficulty`, `curriculum_code`                                                       | Supports multilingual content using translation table  |
-| `personal_assignments_personalassignment` | Assignment per student                   | `id`, `assignment_id`, `student_id`, `status`, `solved_num`, `started_at`, `submitted_at`, `created_at`                           | Unique constraint (`student`, `assignment`)            |
-| `submissions_submission`                  | Individual answer attempt (Answer model) | `id`, `question_id`, `student_id`, `text_answer`, `state`, `eval_grade`, `started_at`, `submitted_at`, `created_at`               | Correctness + confidence stored on each answer         |
+| Table                                     | Purpose                                  | Key Columns                                                                                                         | Notes                                                  |
+| ----------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `accounts_user`                           | Stores teacher & student identities      | `id`, `email`, `role`, `display_name`, `locale`, `is_active`                                                        | Email unique; soft-delete tracked via `is_active`      |
+| `courses_courseclass`                     | Represents a class/cohort                | `id`, `teacher_id`, `subject_id`, `name`, `description`, `created_at`                                               | Student count computed via ORM (no stored trigger)     |
+| `assignments_assignment`                  | Assignment metadata                      | `id`, `course_class_id`, `subject_id`, `title`, `description`, `total_questions`, `due_at`, `grade`, `created_at`   | S3 materials stored via related `assignments_material` |
+| `questions_question`                      | Canonical question bank entry            | `id`, `assignment_id`, `content`, `answer`, `difficulty`, `curriculum_code`                                         | Supports multilingual content using translation table  |
+| `personal_assignments_personalassignment` | Assignment per student                   | `id`, `assignment_id`, `student_id`, `status`, `solved_num`, `started_at`, `submitted_at`, `created_at`             | Unique constraint (`student`, `assignment`)            |
+| `submissions_submission`                  | Individual answer attempt (Answer model) | `id`, `question_id`, `student_id`, `text_answer`, `state`, `eval_grade`, `started_at`, `submitted_at`, `created_at` | Correctness + confidence stored on each answer         |
 
 > Reports are generated on demand via `reports.utils.analyze_achievement.parse_curriculum`. The module identifies a student’s weaknesses by mapping their performance to the Korean curriculum achievement standards.
 
@@ -220,7 +227,7 @@ Currently there is no external event bus. Key state transitions occur inside the
 
 ### 3.1 Backend API Overview
 
-All endpoints are served under `/api/` and return the standard envelope `{ "success": bool, "data": ?? "message": str | null, "error": str | null }`.   Detailed API documentation and test interface are available at `/swagger/`.
+All endpoints are served under `/api/` and return the standard envelope `{ "success": bool, "data": ?? "message": str | null, "error": str | null }`. Detailed API documentation and test interface are available at `/swagger/`.
 
 **Core**
 
@@ -232,12 +239,12 @@ All endpoints are served under `/api/` and return the standard envelope `{ "succ
 
 **Authentication**
 
-| Method | Path            | Description                                       |
-| ------ | --------------- | ------------------------------------------------- |
-| POST   | `/auth/signup/` | Create teacher/student account and issue JWT pair |
-| POST   | `/auth/login/`  | Authenticate and obtain JWT pair                  |
-| POST   | `/auth/logout/` | Client-initiated logout (stateless)               |
-| DELETE | `/auth/account/`| Delete user account and all associated data       |
+| Method | Path             | Description                                       |
+| ------ | ---------------- | ------------------------------------------------- |
+| POST   | `/auth/signup/`  | Create teacher/student account and issue JWT pair |
+| POST   | `/auth/login/`   | Authenticate and obtain JWT pair                  |
+| POST   | `/auth/logout/`  | Client-initiated logout (stateless)               |
+| DELETE | `/auth/account/` | Delete user account and all associated data       |
 
 **Assignments**
 
@@ -353,11 +360,183 @@ All endpoints are served under `/api/` and return the standard envelope `{ "succ
 
 ---
 
-## 4. Testing Plan (Iteration 4+)
+## 4. AI Feature Pipeline
+
+The VoiceTutor system employs a multi-stage AI pipeline to extract meaningful signals from student responses, generating adaptive questions and optimize curriculum alignment. This section details the feature extraction, ML inference, question generation and achievement standard inference workflows.
+
+### 4.1 Multimodal Feature Extraction
+
+When a student submits a spoken answer via WAV audio file, the system extracts a 25-dimensional feature vector across three complementary modalities: acoustic, linguistic, and semantic. The orchestration is performed by `extract_all_features()` in `backend/submissions/utils/feature_extractor/extract_all_features.py`, which sequentially invokes Google Cloud Speech-to-Text API for transcription, followed by feature extractors operating on both the audio signal and the resulting transcript.
+
+**Acoustic Features (7 dimensions)** are extracted from the raw audio waveform using `extract_acoustic_features.py`:
+
+- **Prosodic features**: Fundamental frequency (f0) statistics computed via PyWorld's DIO + StoneMask algorithm, including `min_f0_hz`, `max_f0_hz`, `range_f0_hz`, and linear slope measures (`tot_slope_f0_st_per_s`, `end_slope_f0_st_per_s`) in semitones per second. These capture pitch variation patterns correlated with speaker confidence and affective state.
+- **Temporal features**: Speech rate (`voc_speed` in words/sec) and silence distribution (`percent_silence`), derived from energy-based voice activity detection with morphological filtering to remove short spurious segments.
+- **Pause features**: `pause_cnt_ratio` computed as the ratio of detected pauses (silent intervals ≥ 0.5s) to word count.
+
+**Linguistic Features (5 dimensions)** are extracted from the STT transcript using `extract_features_from_script.py`:
+
+- **Disfluency markers**: `repeat_cnt_ratio` (repetition count ratio), `filler_words_cnt_ratio` (frequency of Korean filler words such as "어", "음", "그니까" detected via rule-based lexicon matching with fuzzy tolerance), and `pause_cnt_ratio` (normalized by word count).
+- **Lexical metrics**: `word_speed` (words per sentence), `avg_sentence_len` (average sentence length in words).
+
+**Semantic Features (13 dimensions)** are computed by encoding the transcript into sentence embeddings using a locally cached Korean SBERT model (`snunlp/KR-SBERT-V40K-klueNLI-augSTS`, a Sentence-BERT variant fine-tuned on Korean NLI and STS datasets):
+
+- **Adjacent sentence similarity**: Distribution statistics (`adj_sim_mean`, `adj_sim_std`, `adj_sim_p10`, `adj_sim_p50`, `adj_sim_p90`) of cosine similarities between consecutive sentence embeddings, capturing local coherence.
+- **Similarity thresholding**: `adj_sim_frac_high` and `adj_sim_frac_low` measure the fraction of adjacent pairs exceeding or falling below predefined similarity thresholds (0.85 and 0.50 respectively), indicating redundancy vs. topic shifts.
+- **Global coherence**: `topic_path_len` computes the cumulative Euclidean distance along the sentence embedding trajectory, reflecting semantic drift. `dist_to_centroid_mean` and `dist_to_centroid_std` measure dispersion from the response centroid (mean embedding vector), with `coherence_score` defined as `1.0 - dist_to_centroid_mean`.
+- **Segmented coherence/diversity**: The response is divided into three equal temporal segments. `intra_coh` averages within-segment cosine similarities (intra-segment coherence), while `inter_div` computes `1.0 - mean cross-segment similarity` (inter-segment diversity).
+
+The pipeline gracefully handles STT failures by substituting a fallback string ("음성 인식 실패") and propagating default feature values (0.0), ensuring robustness to noisy or unintelligible audio inputs.
+
+### 4.2 Confidence Scoring via XGBoost Regression
+
+The extracted 25-dimensional feature vector is fed into a pre-trained XGBoost (v3.0.5) regression model to produce a continuous confidence score. The model, stored as `backend/submissions/machine/model.joblib`, was trained on an annotated dataset of student speech with human-labeled scoring. Details are described in **4.3**.
+
+**Inference Pipeline** (`backend/submissions/utils/inference.py`):
+
+1. **Feature preprocessing**: Ratio-based features (`repeat_cnt_ratio`, `filler_words_cnt_ratio`, `pause_cnt_ratio`) are computed on-the-fly by dividing raw counts by `word_cnt`. Missing or `None` values are imputed to 0.0 to prevent null propagation.
+2. **Feature alignment**: The 25 features are arranged into a pandas DataFrame with columns ordered according to `FEATURE_COLUMNS` (the exact sequence used during training), ensuring input schema consistency.
+3. **Regression prediction**: XGBoost predicts a continuous score `pred_cont` ∈ [1, 8], which is rounded to the nearest integer `pred_rounded` and clipped to the valid range.
+4. **Grade mapping**: The rounded score is mapped to a letter grade via the rule: A (7-8), B (5-6), C (3-4), D (1-2).
+5. **Output**: A dictionary `{pred_cont, pred_rounded, pred_letter}` is returned for downstream routing decisions.
+
+The model exploits gradient-boosted decision trees to capture nonlinear interactions among acoustic, linguistic, and semantic features, achieving inference latency < TODO (excluding feature extraction). The joblib-serialized model is loaded once per server lifetime and cached in memory for efficiency.
+
+### 4.3 Training the Confidence Scoring Model
+
+_(This section describes the supervised learning protocol, dataset construction, hyperparameter tuning, and cross-validation methodology used to train the XGBoost regressor. Details to be added.)_
+
+### 4.4 Base Question Generation
+
+Base questions are generated from PDF learning materials via a multi-stage pipeline orchestrated in `backend/questions/views.QuestionCreateView.post`:
+
+1. **PDF summarization**: The uploaded PDF is first converted to text via OCR/extraction, then summarized using GPT-4o to produce a concise abstract capturing key concepts.
+2. **Achievement code inference**: The summary is passed to `infer_relevant_achievement_codes_from_summary()` (detailed in §4.6), which returns 1-5 curriculum achievement standard codes aligned with the material content.
+3. **Question generation**: The summary and inferred achievement codes are provided as context to GPT-4o via a structured prompt template (`multi_quiz_prompt` in `backend/questions/utils/base_question_generator.py`).
+
+**Prompt Engineering**:
+
+- **System role**: "Expert educational quiz designer" who creates review questions aligned with learning materials.
+- **Few-shot examples**: Three hand-crafted exemplars demonstrating high-quality questions with clear educational intent (e.g., conceptual reasoning rather than rote recall).
+- **Task specification**: Generate `n` distinct questions (typically 3-5 per material), each focusing on a different topic within the summary.
+- **Quality constraints**:
+  - Each question must assess understanding or reasoning, not mere factual recall.
+  - Avoid generic phrasing (e.g., "Why is X important?").
+  - Questions should be suitable for elementary/middle school Korean students.
+  - Difficulty levels (easy/medium/hard) are explicitly labeled.
+  - No LaTeX notation; math is written in plain text (e.g., "x > 4").
+- **Achievement alignment**: Questions should reflect the goals represented by the inferred achievement codes.
+- **Output format**: JSON array of objects, each containing `{question, model_answer, explanation, difficulty}`.
+
+**Model configuration**: GPT-4o with temperature=0.5 (moderate creativity) and 90-second timeout. The system retries up to 3 times on API failures or malformed JSON outputs.
+
+**Factory instantiation**: Generated questions are persisted via `BaseQuestionFactory.create_question()`, which sets `recalled_num=0` and `base_question=None` to mark them as root nodes in the question chain.
+
+### 4.5 Tail Question Generation
+
+Tail (follow-up) questions are dynamically generated in response to student answers using a LangGraph workflow (`backend/submissions/utils/tail_question_generator/generate_questions_routed.py`). The workflow implements a **planner-actor architecture** with rule-based routing to adapt question difficulty and focus based on student performance.
+
+**Workflow Architecture**:
+
+The LangGraph state machine consists of four nodes:
+
+1. **Planner node**: A GPT-4o-mini agent (temperature=0, JSON mode) evaluates the student's transcribed answer against the model answer using chain-of-thought reasoning. It outputs:
+
+   - `is_correct`: Binary correctness judgment.
+   - `reasoning`: Step-by-step justification of the assessment.
+
+2. **Derive & route node**: Deterministic Python function that:
+
+   - Combines `is_correct` (from planner) with the ML-inferred confidence score (`eval_grade`) to assign the student to one of four **buckets** via a correctness × confidence matrix:
+     - **Bucket A**: Correct + High confidence (≥4) → "ONLY_CORRECT" (no follow-up).
+     - **Bucket B**: Correct + Low confidence (<4) → "ASK" (reinforcement question).
+     - **Bucket C**: Incorrect + High confidence → "ASK" (misconception correction).
+     - **Bucket D**: Incorrect + Low confidence → "ASK" (scaffolding/hint question).
+   - Selects a **strategy** and **few-shot example** tailored to the bucket (e.g., "Ask a slightly harder conceptual extension" for B, "Identify the specific misconception and provide a contrasting example" for C).
+   - Decides the **plan**: "ASK" (generate tail question) vs. "ONLY_CORRECT" (skip generation if `recalled_time ≥ 4` or bucket A).
+
+3. **Actor node** (conditional on `plan == "ASK"`): A GPT-4o-mini agent (temperature=0.7, JSON mode) generates the tail question. The prompt includes:
+
+   - The original question, model answer, and student answer.
+   - The selected strategy and few-shot example.
+   - **Student learning context**: A formatted summary of the student's recent performance across the assignment, including:
+     - `question_chain`: Previous attempts on this question number (base + prior tails) with correctness, confidence, and difficulty.
+     - `overall_accuracy`: Assignment-wide accuracy rate.
+     - `avg_confidence`: Mean confidence score.
+     - `recent_trend`: Sequence of recent correctness outcomes (newest first).
+     - `weak_concepts`: Optionally provided list of concepts where the student struggles.
+   - **Personalization instructions**: The actor is instructed to:
+     - Avoid repeating questions the student has already answered correctly.
+     - Address recurring misconceptions with contrasting examples.
+     - Adjust difficulty based on the student's accuracy trend (increase if improving, simplify if struggling).
+     - Tailor the question's scaffolding level to the student's confidence patterns.
+   - **Output format**: JSON object with `{topic, question, model_answer, explanation, difficulty}`.
+
+4. **Only_correct node** (conditional on `plan == "ONLY_CORRECT"`): Returns a minimal result with no generated question, incrementing `recalled_time` to track progress.
+
+**Routing Logic**: After the derive node, the graph conditionally routes to either `actor` (if ASK) or `only_correct` (if ONLY_CORRECT), then terminates.
+
+**Return Value**: The final state contains:
+
+- `is_correct`, `confidence`, `bucket`, `plan`: Metadata about the student's performance.
+- `recalled_time`: Incremented count of follow-ups on this question chain (capped at 4).
+- `tail_question`: The generated question object (or empty dict if skipped).
+
+**Factory instantiation**: Tail questions are stored via `TailQuestionFactory.create_question()`, which inherits `personal_assignment`, `number`, `topic`, and `achievement_code` from the base question, automatically computes the next `recalled_num`, and links via `base_question` foreign key.
+
+### 4.6 Achievement Standard Inference via RoBERTa-GPT Hybrid
+
+To align generated questions with the Korean 2022 national curriculum standards (1,071 unique achievement codes spanning subjects and grade levels), the system employs a two-stage filtering pipeline that balances accuracy with computational efficiency.
+
+**Problem Formulation**: Given a PDF summary and metadata (subject, grade), the goal is to identify a small subset (≈20) of achievement codes that best represent the learning objectives. Direct GPT API calls with the full standard list (50-100 codes per subject/school level) would incur prohibitive token costs and latency.
+
+**Stage 1: RoBERTa Pre-filtering** (`backend/reports/utils/achievement_inference.py`):
+
+- **Model architecture**: A multi-class classifier based on `klue/roberta-large` (Korean language understanding model, ~355M parameters) with a custom classification head:
+  - RoBERTa encoder produces contextualized token embeddings.
+  - CLS token pooling extracts a fixed-size sentence representation.
+  - Dropout (p=0.1) for regularization.
+  - Linear classifier projects to 1,071 logits (one per achievement code).
+- **Inference process**:
+  1. The PDF summary is tokenized (max length 256 tokens).
+  2. The RoBERTa model computes softmax probabilities over all 1,071 codes.
+  3. Only codes corresponding to the current subject/school level (pre-filtered from CSV, typically 50-200 candidates) are retained.
+  4. Top-k=20 codes with highest probabilities are selected.
+- **Caching**: The model and tokenizer are loaded once and cached in `_model_cache` (thread-safe with lock) to amortize loading overhead across requests.
+- **Fallback**: If RoBERTa returns <3 results or fails, the system falls back to all subject/school-filtered standards (graceful degradation).
+
+**Stage 2: GPT-4o Final Selection** (`backend/questions/utils/achievement_mapper.py`):
+
+- **Input**: PDF summary + ≤20 RoBERTa-filtered standards (code, content, grade).
+- **Prompt engineering**:
+  - System message: "Expert in analyzing curriculum achievement standards."
+  - User prompt specifies:
+    - The summary text.
+    - The filtered standards list (formatted as `Code: <code>\nContent: <content>\nGrade: <grade>`).
+    - Selection rules: Return up to `max_codes=5` codes that are **most directly relevant** to the summary. Allow 1-2 codes if only those are clearly relevant. Return empty array `[]` if none match.
+  - Output format: JSON array of achievement codes (e.g., `["2과03-01", "2과03-02"]`).
+- **Model configuration**: GPT-4o with temperature=0.1 for consistent, low-variance selection.
+- **Post-processing**: The returned codes are validated against the filtered set (to prevent hallucinated codes) and mapped to their content strings for storage.
+
+**Performance Improvements**:
+
+- **Token reduction**: Sending ≤20 standards instead of 50-200 reduces prompt size by TODO~TODO %, directly cutting API costs.
+- **Latency reduction**: Smaller context windows enable faster GPT inference (TODO vs. TODO).
+- **Accuracy preservation**: RoBERTa's high recall (trained on curriculum text) ensures relevant codes remain in the top-20, while GPT's reasoning refines precision.
+
+**Integration**: Achievement codes are inferred in `QuestionCreateView.post` before calling `generate_base_quizzes()`, and the codes are passed as context to the question generation prompt. The final codes are stored in the `Question.achievement_code` field for reporting and analytics (enabling teachers to track student performance by curriculum standard).
+
+### 4.7 Training the RoBERTa Achievement Classifier
+
+_(This section describes the dataset collection (achievement code → text mappings), data augmentation strategies, fine-tuning procedure, hyperparameter selection, and evaluation metrics for the RoBERTa multi-class classifier. Details to be added.)_
+
+---
+
+## 5. Testing Plan (Iteration 4+)
 
 - We use pre-commit to automatically enforce code quality before each commit.
 
-### 4.1 Unit Testing & Integration Testing
+### 5.1 Unit Testing & Integration Testing
 
 **Schedule & Frequency**
 
@@ -382,7 +561,7 @@ All endpoints are served under `/api/` and return the standard envelope `{ "succ
   - Reviews PRs and enforces testing compliance.
   - Execute weekly integration tests.
 
-#### 4.1.1 Backend Testing
+#### 5.1.1 Backend Testing
 
 - **Frameworks**: Pytest
 
@@ -584,7 +763,7 @@ pytest --cov=. --cov-report=html
 pytest -m "not slow"
 ```
 
-#### 4.1.2 Frontend Testing
+#### 5.1.2 Frontend Testing
 
 - **Frameworks**: JUnit 4, Mockito (5.11.0), Mockito-Kotlin (5.4.0), Turbine (1.0.0), Compose UI Test, Hilt Testing
 - **Architecture**: MVVM (ViewModel + Repository pattern)
@@ -824,14 +1003,14 @@ Both frontend and backend tests are integrated into development workflows:
 - **Test groups**: Android instrumentation tests split into 5 groups (connectedDebug1-5) for optimized execution
 - **CI/CD readiness**: GitHub Actions configuration for automated format checks and automated deployment
 
-### 4.1.3 AI Evaluation Testing
+### 5.1.3 AI Evaluation Testing
 
 - **Golden Set**: Curated dataset of 200 annotated responses (science, math, language) with human rubrics; baseline agreement ≥ 85%.
 - **Regression Guardrails**: Each AI prompt/template change triggers automated comparison against the golden set with statistical significance check (McNemar’s test).
 - **Stress Scenarios**: Evaluate STT + scoring pipeline with noisy audio, code-switching, and long pauses; ensure graceful degradation and clear feedback to users.
 - **Explainability Review**: Random sample of AI feedback audited weekly by pedagogy lead; flagged feedback enters retraining backlog.
 
-### 4.2 Acceptance Testing
+### 5.2 Acceptance Testing
 
 Selected User Stories
 
@@ -843,26 +1022,26 @@ Selected User Stories
 
 2. Teacher creates a new class and enrolls a new student
 
-- As a registered teacher user, 
-- I can create a new class with a title, subject, and description, and enroll students into the class, 
+- As a registered teacher user,
+- I can create a new class with a title, subject, and description, and enroll students into the class,
 - so that I can organize enrolled students and assignments separately by class.
 
 3. Teacher generates a quiz from a pdf material
 
-- As a registered teacher user who manages a class, 
-- I can upload a PDF learning material and generate a quiz assignment from it, 
+- As a registered teacher user who manages a class,
+- I can upload a PDF learning material and generate a quiz assignment from it,
 - so that enrolled students can view and take the quiz.
 
 4. Student participates in a voice quiz session
 
-- As a registered student user enrolled in the class, 
-- I can start a conversational quiz sessions and submit my spoken answers, 
+- As a registered student user enrolled in the class,
+- I can start a conversational quiz sessions and submit my spoken answers,
 - so that my submission is recorded and I can receive AI-generated follow-up questions tailored to my weak areas.
 
 5. Teacher accesses student's statistics and reports
 
-- As a registered teacher user who manages the class, 
-- I can access each enrolled student's statistics and reports based on Korean curriculum standards, 
+- As a registered teacher user who manages the class,
+- I can access each enrolled student's statistics and reports based on Korean curriculum standards,
 - so that I can assess their understandings and identify weak areas
 
 **Schedule & Frequency**
@@ -883,7 +1062,7 @@ Selected User Stories
 
 ---
 
-## 5. External Libraries
+## 6. External Libraries
 
 **Frontend:**
 
@@ -907,17 +1086,17 @@ Selected User Stories
 - **Cloud Storage**: AWS S3 for PDFs, audio files, and generated reports
 - **Web Server**: Nginx + Gunicorn (15 workers, 4 threads per worker)
 
-## 6. Risk Management & Mitigation
+## 7. Risk Management & Mitigation
 
 **Implemented Risk Mitigation Strategies:**
 
-| Risk                                    | Impact | Likelihood | Mitigation Strategy (Implemented)                                                                                                                                | Implementation Location                                                                                                                                          |
-| --------------------------------------- | ------ | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Database transaction failures           | High   | Medium     | Django `transaction.atomic()` ensures atomic operations with automatic rollback on exceptions for question generation operations                                 | `backend/questions/views.py` (line 141)                                                                                                                          |
-| Network timeout during API calls        | High   | High       | OkHttpClient timeout configuration (60s connect, 120s read, 60s write), user-friendly error messages                                                             | `frontend/app/src/main/java/com/example/voicetutor/di/NetworkModule.kt` (lines 45-47)                                                                            |
-| Partial data saves on creation failures | High   | Medium     | Try-except blocks catch exceptions before database commits; errors return user-friendly Korean messages                                                          | All backend views (e.g., `backend/assignments/views.py`, `backend/courses/views.py`) wrap operations in try-except                                               |
+| Risk                                    | Impact | Likelihood | Mitigation Strategy (Implemented)                                                                                                                                | Implementation Location                                                                                                  |
+| --------------------------------------- | ------ | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Database transaction failures           | High   | Medium     | Django `transaction.atomic()` ensures atomic operations with automatic rollback on exceptions for question generation operations                                 | `backend/questions/views.py` (line 141)                                                                                  |
+| Network timeout during API calls        | High   | High       | OkHttpClient timeout configuration (60s connect, 120s read, 60s write), user-friendly error messages                                                             | `frontend/app/src/main/java/com/example/voicetutor/di/NetworkModule.kt` (lines 45-47)                                    |
+| Partial data saves on creation failures | High   | Medium     | Try-except blocks catch exceptions before database commits; errors return user-friendly Korean messages                                                          | All backend views (e.g., `backend/assignments/views.py`, `backend/courses/views.py`) wrap operations in try-except       |
 | API error response inconsistency        | Medium | Medium     | Standardized `create_api_response()` helper function returns consistent error format with Korean messages                                                        | `backend/assignments/views.py` (line 27), `backend/courses/views.py` (line 31), `backend/submissions/views.py` (line 32) |
-| Exception message exposure to users     | Low    | Medium     | Backend catches exceptions and returns user-friendly Korean messages (e.g., "과제 목록 조회 중 오류가 발생했습니다"); frontend displays server-supplied messages | All backend views wrap operations in try-except blocks                                                                                                           |
+| Exception message exposure to users     | Low    | Medium     | Backend catches exceptions and returns user-friendly Korean messages (e.g., "과제 목록 조회 중 오류가 발생했습니다"); frontend displays server-supplied messages | All backend views wrap operations in try-except blocks                                                                   |
 
 **Planned Risk Mitigation Strategies:**
 
@@ -929,7 +1108,7 @@ Selected User Stories
 | PDF parsing failure on complex documents  | Medium   | Medium     | Graceful fallback to manual question creation, PDF preprocessing heuristics, validation before publish                                                            |
 | Data breach of stored audio files         | Critical | Low        | Encryption at rest, signed URL expiry (5 min), access logging, quarterly security audit                                                                           |
 
-## 7. Glossary & References
+## 8. Glossary & References
 
 ### Glossary
 
@@ -946,9 +1125,9 @@ Selected User Stories
 - WCAG 2.1 AA Guidelines
 - ISO/IEC 27001 Control Mapping for Education Technology
 
-## 8. Dataset & Research
+## 9. Dataset & Research
 
-### 8.1 Public Speech Dataset
+### 9.1 Public Speech Dataset
 
 **Link:** [AI Hub — Public Speaking Practice & Assessment Data](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71663)
 
@@ -1046,7 +1225,7 @@ The goal is to enable research and development in:
 
 ---
 
-### 8.2 Research Papers
+### 9.2 Research Papers
 
 <details>
 <summary><b>Recognizing Uncertainty in Speech</b></summary>
