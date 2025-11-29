@@ -345,9 +345,21 @@ As a registered student, I can continue an assignment that I previously started,
 
 
 ## 6. Adaptive Feedback Buckets
-- We classify every verbal response along two axes—semantic correctness and confidence score—to produce four rule-based feedback buckets (`A`: correct/high confidence, `B`: correct/low confidence, `C`: incorrect/high confidence, `D`: incorrect/low confidence). This structure operationalizes Hasan et al. (2020) Affective Tutoring System (ATS) by combining knowledge state with affective cues, and Pelánek & Jarušek’s recommendation to incorporate paralinguistic signals (pauses, prosody) alongside semantic meaning.
-- Confidence is inferred by an XGBoost regression model trained on acoustic (pause ratios, f0 slopes, silence %) and semantic coherence features (adjacent sentence similarity, topic drift) extracted during feature processing. Semantic correctness is judged by an LLM “planner” prompted to return a minimal JSON verdict while tolerating STT noise and paraphrases.
-- The four buckets enable differentiated scaffolding consistent with Abar et al. (2025): `A` routes to enrichment prompts, `B` reinforces concepts to build self-efficacy, `C` targets misconception repair, and `D` re-teaches foundational ideas. Each bucket maps to tailored follow-up strategies, difficulty levels, and tone so learners receive feedback that matches their zone of proximal development.
+To provide more meaningful and pedagogically grounded feedback, we classify each student response using a two-dimensional rubric: semantic correctness and predicted confidence. This results in four rule-based feedback buckets:
+- `A`: correct & confident
+- `B`: correct but unconfident
+- `C`: incorrect but confident
+- `D`: incorrect & unconfident
+
+This design acknowledges that binary correctness alone is insufficient to capture a learner’s actual understanding or affective state. Confidence is inferred from acoustic and semantic features—such as silence ratio, pitch dynamics, and topic coherence—using a lightweight regression model. Correctness is evaluated via a robust LLM-based judgment function.
+
+Each of the four cases triggers a distinct follow-up strategy:
+- `A` encourages deeper or more challenging extensions,
+- `B` focuses on affirming knowledge and reinforcing self-efficacy,
+- `C` addresses potential misconceptions through guided reflection,
+- `D` offers gentle re-teaching of foundational ideas.
+
+By structuring feedback in this way, the system aligns more closely with principles from affective tutoring and scaffolding theory—without overengineering complexity. This helps ensure that learners receive not only reactive corrections, but adaptive, confidence-aware prompts that are sensitive to both what they know and how sure they are about their understanding.
 
 ---
 
