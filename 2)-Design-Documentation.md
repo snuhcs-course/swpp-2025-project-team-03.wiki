@@ -597,7 +597,7 @@ During inference, input text is tokenized and passed to the trained classifier t
   - Excluded manage.py, migrations, commands for dummy db, test files in tests.
 
 ```
----------- coverage: platform win32, python 3.13.7-final-0 -----------
+---------- coverage: platform win32, python 3.13.5-final-0 -----------
 Name                                                                     Stmts   Miss  Cover
 --------------------------------------------------------------------------------------------
 accounts\admin.py                                                           12      0   100%
@@ -606,7 +606,7 @@ accounts\models.py                                                          32  
 accounts\request_serializers.py                                             13      0   100%
 accounts\serializers.py                                                     31      0   100%
 accounts\urls.py                                                             3      0   100%
-accounts\views.py                                                           67      0   100%
+accounts\views.py                                                          102     23    77%
 assignments\admin.py                                                         4      0   100%
 assignments\apps.py                                                          4      0   100%
 assignments\models.py                                                       31      0   100%
@@ -623,56 +623,53 @@ catalog\urls.py                                                              4  
 catalog\views.py                                                            15      0   100%
 core\admin.py                                                                0      0   100%
 core\apps.py                                                                 4      0   100%
+core\authentication.py                                                      26      4    85%
 core\models.py                                                               0      0   100%
 core\urls.py                                                                 4      0   100%
 core\views.py                                                               13      0   100%
 courses\admin.py                                                             4      0   100%
 courses\apps.py                                                              4      0   100%
-courses\models.py                                                           27      0   100%
-courses\request_serializers.py                                              22      0   100%
-courses\serializers.py                                                      69      0   100%
+courses\models.py                                                           25      0   100%
+courses\request_serializers.py                                              20      0   100%
+courses\serializers.py                                                      64      0   100%
 courses\urls.py                                                              3      0   100%
-courses\views.py                                                           303     11    96%
-feedbacks\admin.py                                                           3      0   100%
-feedbacks\apps.py                                                            4      0   100%
-feedbacks\models.py                                                         13      1    92%
-feedbacks\request_serializers.py                                             3      0   100%
-feedbacks\serializers.py                                                    24      0   100%
-feedbacks\urls.py                                                            3      0   100%
-feedbacks\views.py                                                          52     19    63%
+courses\views.py                                                           285     11    96%
 questions\admin.py                                                           3      0   100%
 questions\apps.py                                                            4      0   100%
+questions\factories.py                                                      25      5    80%
 questions\models.py                                                         23      0   100%
 questions\request_serializers.py                                            11      0   100%
 questions\serializers.py                                                    23      0   100%
 questions\urls.py                                                            3      0   100%
-questions\utils\base_question_generator.py                                  71      2    97%
+questions\utils\achievement_mapper.py                                      107      0   100%
+questions\utils\base_question_generator.py                                  79      8    90%
 questions\utils\pdf_to_text.py                                              35      1    97%
-questions\views.py                                                         108      0   100%
+questions\views.py                                                         125      3    98%
 reports\admin.py                                                             0      0   100%
 reports\apps.py                                                              4      0   100%
 reports\models.py                                                            0      0   100%
 reports\serializers.py                                                      17      0   100%
 reports\urls.py                                                              4      0   100%
-reports\utils\analyze_achievement.py                                       133      0   100%
-reports\views.py                                                            27      0   100%
+reports\utils\achievement_inference.py                                     160     15    91%
+reports\utils\analyze_achievement.py                                       199     23    88%
+reports\views.py                                                            31      0   100%
 submissions\admin.py                                                         4      0   100%
 submissions\apps.py                                                          4      0   100%
-submissions\models.py                                                       36      0   100%
-submissions\serializers.py                                                  33      0   100%
+submissions\models.py                                                       37      0   100%
+submissions\serializers.py                                                  37      0   100%
 submissions\urls.py                                                          3      0   100%
 submissions\utils\feature_extractor\extract_acoustic_features.py           189     22    88%
 submissions\utils\feature_extractor\extract_all_features.py                 36      2    94%
 submissions\utils\feature_extractor\extract_features_from_script.py        285     67    76%
 submissions\utils\feature_extractor\extract_semantic_features.py            76      0   100%
 submissions\utils\inference.py                                              36      3    92%
-submissions\utils\tail_question_generator\generate_questions_routed.py     103     47    54%
+submissions\utils\tail_question_generator\generate_questions_routed.py     153      1    99%
 submissions\utils\wave_to_text.py                                           41      4    90%
-submissions\views.py                                                       328      7    98%
+submissions\views.py                                                       414     40    90%
 voicetutor\settings.py                                                      48      0   100%
 voicetutor\urls.py                                                           7      0   100%
-------------------------------------------------------------------------------------------------------
-TOTAL                                                                     2743    186    93%
+--------------------------------------------------------------------------------------------
+TOTAL                                                                     3203    232    93%
 
 =================================== 532 passed, 416 warnings in 217.01s (0:03:37) ===================================
 ```
