@@ -4,15 +4,15 @@
 - [2. Project Abstract](#2-Project-Abstract)
 - [3. Customer](#3-Customer)
 - [4. Competitive Landscape](#4-Competitive-Landscape)
-- [5. Functional Requirements](#5-Functional-Requirements)
+- [5. Adaptive Feedback Buckets](#5-Adaptive-Feedback-Buckets)
+  - [Why voice?](#why-voice)
+  - [Why 4 buckets?](#why-4-buckets)
+- [6. Functional Requirements](#6-Functional-Requirements)
   - [User Stories & Acceptance Criteria](#user-stories--acceptance-criteria)
     - [Key Stories](#a-key-stories)
     - [Common](#b-common)
     - [Teacher Flow](#c-teacher-flow)
     - [Student Flow](#d-student-flow)
-- [6. Adaptive Feedback Buckets](#6-Adaptive-Feedback-Buckets)
-  - [Why voice?](#why-voice)
-  - [Why 4 buckets?](#why-4-buckets)
 - [7. Non-Functional Requirements](#7-Non-Functional-Requirements)
 - [8. User Interface Requirements](#8-User-Interface-Requirements)
   - [Wireframes](#Wireframes)
@@ -91,11 +91,44 @@ Users (students and teachers) can register with role-based accounts, manage cour
   Unlike Kahoot! and Quizlet, it goes beyond memorization and competition, focusing on students’ verbal explanations to measure true comprehension.  
   Unlike Vocal Image, it doesn’t stop at voice analytics. It connects voice responses directly to curriculum content, generating AI-based follow-up questions.
 
+---
 
+## 5. Adaptive Feedback Buckets
+To provide more meaningful and pedagogically grounded feedback, we classify each student response using a two-dimensional rubric: semantic correctness and predicted confidence. This results in four rule-based feedback buckets:
+- `A`: correct & confident
+- `B`: correct but unconfident
+- `C`: incorrect but confident
+- `D`: incorrect & unconfident
+
+This design acknowledges that binary correctness alone is insufficient to capture a learner’s actual understanding or affective state. Confidence is inferred from acoustic and semantic features—such as silence ratio, pitch dynamics, and topic coherence—using a lightweight regression model. Correctness is evaluated via a robust LLM-based judgment function.
+
+Each of the four cases triggers a distinct follow-up strategy:
+- `A` encourages deeper or more challenging extensions,
+- `B` focuses on affirming knowledge and reinforcing self-efficacy,
+- `C` addresses potential misconceptions through guided reflection,
+- `D` offers gentle re-teaching of foundational ideas.
+
+By structuring feedback in this way, the system aligns with principles from affective tutoring and scaffolding theory—without overengineering complexity. This helps ensure that learners receive not only reactive corrections, but adaptive, confidence-aware prompts that are sensitive to both what they know and how sure they are about their understanding.
+
+### Why voice?
+
+We focus on voice-based features not only for convenience, but because speech naturally encodes metacognitive signals. A body of research—including work on prosodic markers of confidence and uncertainty (e.g., `pitch slope`, `silence ratio`, `RMS intensity`)—shows that hesitation, final intonation, and timing patterns reliably correlate with a speaker's internal confidence state. For example, rising terminal contours or extended silent pauses often reflect uncertainty, while clear falling intonation and steady pacing indicate stronger conviction. Such signals are especially salient around key content words and sentence endings, providing fine-grained cues that surface-level correctness cannot reveal.
+
+Moreover, recent findings on pausing behavior suggest that unplanned pauses—particularly within clauses—often stem from cognitive or emotional load, such as lexical retrieval difficulty, conceptual confusion, or performance anxiety. In contrast, brief clause-final pauses can be strategic and communicative. By analyzing not just what was said but how it was delivered, our system captures these subtle yet pedagogically meaningful aspects of learner state.
+
+In short, integrating prosodic and temporal speech features allows us to infer learner confidence more holistically, supporting feedback that respects both knowledge and fluency under uncertainty.
+
+### Why 4 buckets?
+
+We adopt a four-bucket framework—rather than a continuous scale or binary feedback—for both conceptual clarity and practical instructional value. This quadrant-based design allows the system to distinguish not only between correct and incorrect responses, but also between confident and unconfident delivery. These distinctions enable more targeted feedback strategies that reflect both cognitive understanding and metacognitive awareness.
+
+For example, a confident but incorrect response (`C`) may indicate a misconception worth addressing directly, while an unconfident but correct response (`B`) may call for encouragement to strengthen self-efficacy. In contrast, learners who are both unconfident and incorrect (`D`) often require foundational support, whereas those who are correct and confident (`A`) benefit more from extension or challenge.
+
+The four-category scheme also improves interpretability and actionability. Rather than relying on abstract or opaque model outputs, it provides discrete, pedagogically meaningful labels that simplify downstream decisions and make the system's behavior more transparent to both developers and educators. Educational research supports this kind of alignment between learner performance, confidence, and adaptive feedback—leading to better calibration, reflection, and long-term learning gains.
 
 ---
 
-## 5. Functional Requirements
+## 6. Functional Requirements
 ### User Stories & Acceptance Criteria
 
 ### A. Key Stories
@@ -344,40 +377,6 @@ As a registered student, I can continue an assignment that I previously started,
 - When the student taps the "Start Assignment" button
 - Then the student is redirected to the assignment screen
 - And the assignment resumes from where the student left off, preserving all previous progress
-
-
-## 6. Adaptive Feedback Buckets
-To provide more meaningful and pedagogically grounded feedback, we classify each student response using a two-dimensional rubric: semantic correctness and predicted confidence. This results in four rule-based feedback buckets:
-- `A`: correct & confident
-- `B`: correct but unconfident
-- `C`: incorrect but confident
-- `D`: incorrect & unconfident
-
-This design acknowledges that binary correctness alone is insufficient to capture a learner’s actual understanding or affective state. Confidence is inferred from acoustic and semantic features—such as silence ratio, pitch dynamics, and topic coherence—using a lightweight regression model. Correctness is evaluated via a robust LLM-based judgment function.
-
-Each of the four cases triggers a distinct follow-up strategy:
-- `A` encourages deeper or more challenging extensions,
-- `B` focuses on affirming knowledge and reinforcing self-efficacy,
-- `C` addresses potential misconceptions through guided reflection,
-- `D` offers gentle re-teaching of foundational ideas.
-
-By structuring feedback in this way, the system aligns with principles from affective tutoring and scaffolding theory—without overengineering complexity. This helps ensure that learners receive not only reactive corrections, but adaptive, confidence-aware prompts that are sensitive to both what they know and how sure they are about their understanding.
-
-### Why voice?
-
-We focus on voice-based features not only for convenience, but because speech naturally encodes metacognitive signals. A body of research—including work on prosodic markers of confidence and uncertainty (e.g., `pitch slope`, `silence ratio`, `RMS intensity`)—shows that hesitation, final intonation, and timing patterns reliably correlate with a speaker's internal confidence state. For example, rising terminal contours or extended silent pauses often reflect uncertainty, while clear falling intonation and steady pacing indicate stronger conviction. Such signals are especially salient around key content words and sentence endings, providing fine-grained cues that surface-level correctness cannot reveal.
-
-Moreover, recent findings on pausing behavior suggest that unplanned pauses—particularly within clauses—often stem from cognitive or emotional load, such as lexical retrieval difficulty, conceptual confusion, or performance anxiety. In contrast, brief clause-final pauses can be strategic and communicative. By analyzing not just what was said but how it was delivered, our system captures these subtle yet pedagogically meaningful aspects of learner state.
-
-In short, integrating prosodic and temporal speech features allows us to infer learner confidence more holistically, supporting feedback that respects both knowledge and fluency under uncertainty.
-
-### Why 4 buckets?
-
-We adopt a four-bucket framework—rather than a continuous scale or binary feedback—for both conceptual clarity and practical instructional value. This quadrant-based design allows the system to distinguish not only between correct and incorrect responses, but also between confident and unconfident delivery. These distinctions enable more targeted feedback strategies that reflect both cognitive understanding and metacognitive awareness.
-
-For example, a confident but incorrect response (`C`) may indicate a misconception worth addressing directly, while an unconfident but correct response (`B`) may call for encouragement to strengthen self-efficacy. In contrast, learners who are both unconfident and incorrect (`D`) often require foundational support, whereas those who are correct and confident (`A`) benefit more from extension or challenge.
-
-The four-category scheme also improves interpretability and actionability. Rather than relying on abstract or opaque model outputs, it provides discrete, pedagogically meaningful labels that simplify downstream decisions and make the system's behavior more transparent to both developers and educators. Educational research supports this kind of alignment between learner performance, confidence, and adaptive feedback—leading to better calibration, reflection, and long-term learning gains.
 
 ---
 
