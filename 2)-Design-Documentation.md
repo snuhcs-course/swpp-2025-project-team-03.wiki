@@ -25,7 +25,8 @@
 - [8. Glossary & References](#8-glossary--references)
 - [9. Dataset & Research](#9-dataset--research)
   - [9.1 Public Speech Dataset](#91-public-speech-dataset)
-  - [9.2 Research Papers](#92-research-papers)
+  - [9.2 Curriculum-Level Subject Dataset](#92-curriculumlevel-subject-dataset)
+  - [9.3 Research Papers](#93-research-papers)
 
 ## 1. Document Revision History
 
@@ -1216,7 +1217,25 @@ The goal is to enable research and development in:
 
 ---
 
-### 9.2 Research Papers
+### 9.2 Curriculum-Level Subject Dataset
+
+- **Source**: [AI Hub - Curriculum-Level Subject Dataset](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71855)
+
+- **Overview**
+  This dataset is designed to support research in curriculum-aligned natural language understanding and multimodal learning. It was constructed through the systematic collection of textual and visual data from official educational materials, such as textbooks and reference guides, across multiple educational stages. These resources were then rigorously annotated and aligned with the achievement standards defined in the 2022 Revised National Curriculum of Korea, across nine core subject domains. The resulting dataset facilitates a range of educational AI tasks, including curriculum-based content inference, standard-level classification, and subject-specific knowledge modeling.
+
+- **Subjects**:
+  Science, Korean, Mathematics, English, Social Studies, Sociology, Ethics, Technology–Home Economics, Information (9 subjects in total)
+
+- **Preprocess**:
+  The dataset is partitioned into training and validation sets, each containing 80 textual samples per achievement standard to ensure balanced representation across labels.
+
+- **Contributors**:
+  Media Group Sarangwasup Co., Ltd.
+
+---
+
+### 9.3 Research Papers
 
 <details>
 <summary><b>Recognizing Uncertainty in Speech</b></summary>
