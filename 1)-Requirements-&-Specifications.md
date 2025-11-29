@@ -359,7 +359,15 @@ Each of the four cases triggers a distinct follow-up strategy:
 - `C` addresses potential misconceptions through guided reflection,
 - `D` offers gentle re-teaching of foundational ideas.
 
-By structuring feedback in this way, the system aligns more closely with principles from affective tutoring and scaffolding theory—without overengineering complexity. This helps ensure that learners receive not only reactive corrections, but adaptive, confidence-aware prompts that are sensitive to both what they know and how sure they are about their understanding.
+By structuring feedback in this way, the system aligns with principles from affective tutoring and scaffolding theory—without overengineering complexity. This helps ensure that learners receive not only reactive corrections, but adaptive, confidence-aware prompts that are sensitive to both what they know and how sure they are about their understanding.
+
+### Why voice?
+
+We focus on voice-based features not only for convenience, but because speech naturally encodes metacognitive signals. A body of research—including work on prosodic markers of confidence and uncertainty (e.g., pitch slope, silence ratio, RMS intensity)—shows that hesitation, final intonation, and timing patterns reliably correlate with a speaker's internal confidence state. For example, rising terminal contours or extended silent pauses often reflect uncertainty, while clear falling intonation and steady pacing indicate stronger conviction. Such signals are especially salient around key content words and sentence endings, providing fine-grained cues that surface-level correctness cannot reveal.
+
+Moreover, recent findings on pausing behavior suggest that unplanned pauses—particularly within clauses—often stem from cognitive or emotional load, such as lexical retrieval difficulty, conceptual confusion, or performance anxiety. In contrast, brief clause-final pauses can be strategic and communicative. By analyzing not just what was said but how it was delivered, our system captures these subtle yet pedagogically meaningful aspects of learner state.
+
+In short, integrating prosodic and temporal speech features allows us to infer learner confidence more holistically, supporting feedback that respects both knowledge and fluency under uncertainty.
 
 ---
 
