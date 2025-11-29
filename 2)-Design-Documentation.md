@@ -555,7 +555,14 @@ More details about the dataset can be found in [Section 9.2: Curriculum-Level Su
 - **Early Stopping**: Based on validation loss (patience = 2 epochs)
 - **Evaluation Metric**: Top-k accuracy (k = 1, 5, 10, 20)
 
-Training was performed using PyTorch and HuggingFace Transformers. The final model was serialized with `torch.save()` and exported alongside its tokenizer and code mappings.
+Training was performed using PyTorch and HuggingFace Transformers. The final model was serialized with `torch.save()` and exported alongside its tokenizer and code mappings.  
+
+**Overall, the top-20 accuracy reached approximately 96–97%. Most of the remaining misclassifications were on cases that are also difficult for humans to label accurately, like below.**
+```
+Input Text: 한글 맞춤법은 '표준어를 소리대로 적되, 어법에 맞도록 함'을 원칙으로 삼습니다.
+True Code: [9국04-06] 한글 맞춤법의 기본 원리와 내용을 이해하고 국어생활에 적용한다.
+Pred Code: [10국04-04] 한글 맞춤법의 기본 원리와 내용을 이해한다.
+```
 
 [![train_classifier_iter5](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/train_classifier_iter5.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/train_classifier_iter5.png)
 
