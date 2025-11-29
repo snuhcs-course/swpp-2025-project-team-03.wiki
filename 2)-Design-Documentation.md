@@ -25,7 +25,7 @@
 - [8. Glossary & References](#8-glossary--references)
 - [9. Dataset & Research](#9-dataset--research)
   - [9.1 Public Speech Dataset](#91-public-speech-dataset)
-  - [9.2 Curriculum-Level Subject Dataset](#92-curriculumlevel-subject-dataset)
+  - [9.2 Curriculum-Level Subject Dataset](#92-curriculum-level-subject-dataset)
   - [9.3 Research Papers](#93-research-papers)
 
 ## 1. Document Revision History
