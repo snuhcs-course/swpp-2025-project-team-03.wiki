@@ -552,7 +552,7 @@ More details about the dataset can be found in [Section 9.2: Curriculum-Level Su
 - **Learning Rate**: 2e-5 with linear warm-up (10%) and decay
 - **Batch Size**: 32 (gradient accumulation used if GPU memory limited)
 - **Early Stopping**: Based on validation loss (patience = 2 epochs)
-- **Evaluation Metric**: Top-k accuracy (k = 1, 5, 10)
+- **Evaluation Metric**: Top-k accuracy (k = 1, 5, 10, 20)
 
 Training was performed using PyTorch and HuggingFace Transformers. The final model was serialized with `torch.save()` and exported alongside its tokenizer and code mappings.
 
