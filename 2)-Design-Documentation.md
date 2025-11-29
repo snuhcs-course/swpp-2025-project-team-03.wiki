@@ -15,7 +15,7 @@
   - [4.3 Training the Confidence Scoring Model](#43-training-the-confidence-scoring-model)
   - [4.4 Base Question Generation](#44-base-question-generation)
   - [4.5 Tail Question Generation](#45-tail-question-generation)
-  - [4.6 Achievement Standard Inference via RoBERTa-GPT Hybrid](#46-achievement-standard-inference-via-robertagpt-hybrid)
+  - [4.6 Achievement Standard Inference via RoBERTa-GPT Hybrid](#46-achievement-standard-inference-via-roberta-gpt-hybrid)
   - [4.7 Training the RoBERTa Achievement Classifier](#47-training-the-roberta-achievement-classifier)
 - [5. Testing Plan (Iteration 4+)](#5-testing-plan-iteration-4)
   - [5.1 Unit Testing & Integration Testing](#51-unit-testing--integration-testing)
@@ -528,6 +528,8 @@ To align generated questions with the Korean 2022 national curriculum standards 
 - **Accuracy preservation**: RoBERTa's high recall (trained on curriculum text) ensures relevant codes remain in the top-20, while GPT's reasoning refines precision.
 
 **Integration**: Achievement codes are inferred in `QuestionCreateView.post` before calling `generate_base_quizzes()`, and the codes are passed as context to the question generation prompt. The final codes are stored in the `Question.achievement_code` field for reporting and analytics (enabling teachers to track student performance by curriculum standard).
+
+<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/achievement-pipeline.png" width="1200"/>
 
 ### 4.7 Training the RoBERTa Achievement Classifier
 
