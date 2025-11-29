@@ -133,10 +133,6 @@ The four-category scheme also improves interpretability and actionability. Rathe
 ### User Stories & Acceptance Criteria
 
 ### A. Key Stories
-**As a first-time user (either teacher or student), I can register with my name, email, password, role and log in, so that I can use VoiceTutor with my account.**
-<details>
-<summary>Acceptance Criteria</summary>
-</details>
 
 **As a registered teacher user, I can create a new class with a title, subject, and description, and enroll students into the class, so that I can organize enrolled students and assignments separately by class.**
 <details>
@@ -149,6 +145,11 @@ The four-category scheme also improves interpretability and actionability. Rathe
 </details>
 
 **As a registered student user enrolled in the class, I can start a conversational quiz sessions and submit my spoken answers, so that my submission is recorded and I can receive AI-generated follow-up questions tailored to my weak areas.**
+<details>
+<summary>Acceptance Criteria</summary>
+</details>
+
+**As a registered student user enrolled in the class, I can review my completed assignment and view the report, so that I can understand which questions I answered correctly or incorrectly.**
 <details>
 <summary>Acceptance Criteria</summary>
 </details>
