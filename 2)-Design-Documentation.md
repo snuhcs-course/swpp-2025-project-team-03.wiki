@@ -569,7 +569,7 @@ Pred Code: [10국04-04] 한글 맞춤법의 기본 원리와 내용을 이해한
   <img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/valid_classifier_iter5.png" width="45%">
 </p>
 
-<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/classifier-bar-plot-iter5.png" width="600"/>
+<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/classifier-bar-plot-iter5.png?v=1" width="600"/>
 
 #### Inference Procedure
 
