@@ -557,7 +557,10 @@ More details about the dataset can be found in [Section 9.2: Curriculum-Level Su
 
 Training was performed using PyTorch and HuggingFace Transformers. The final model was serialized with `torch.save()` and exported alongside its tokenizer and code mappings.  
 
-**Overall, the top-20 accuracy reached approximately 96–97%. Most of the remaining misclassifications were on cases that are also difficult for humans to label accurately, like below.**
+**Overall, the top-20 accuracy reached approximately 96–97%. Most of the remaining misclassifications were on cases that are also difficult for humans to label accurately, like below.**  
+
+Upon manual inspection, we found that even when the model's prediction differed from the ground truth, it often produced a reasonable and semantically valid result.
+
 ```
 Input Text: 한글 맞춤법은 '표준어를 소리대로 적되, 어법에 맞도록 함'을 원칙으로 삼습니다.
 True Code: [9국04-06] 한글 맞춤법의 기본 원리와 내용을 이해하고 국어생활에 적용한다.
