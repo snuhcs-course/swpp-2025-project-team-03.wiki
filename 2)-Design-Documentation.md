@@ -1230,6 +1230,22 @@ The goal is to enable research and development in:
 - **Preprocess**:
   The dataset is partitioned into training and validation sets, each containing 80 textual samples per achievement standard to ensure balanced representation across labels.
 
+- **Distribution**:  
+  After preprocessing, we collected a total of **1,071 achievement standards**, **each paired with 80 sample texts**—resulting in 85,680 samples overall.  
+
+  | Subject                          | Number of Standards | Total Samples |
+  |----------------------------------|----------------------|----------------|
+  | Science                          | 190                  | 15,200         |
+  | Korean                           | 209                  | 16,720         |
+  | Technology and Home Economics   | 86                   | 6,880          |
+  | Ethics                           | 21                   | 1,680          |
+  | Social Studies                   | 173                  | 13,840         |
+  | Society and Culture              | 13                   | 1,040          |
+  | Math                             | 241                  | 19,280         |
+  | English                          | 84                   | 6,720          |
+  | Informatics                      | 54                   | 4,320          |
+  | **Total**                        | **1071**             | **85,680**     |
+
 - **Contributors**:
   Media Group Sarangwasup Co., Ltd.
 
