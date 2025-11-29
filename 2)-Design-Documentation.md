@@ -564,9 +564,12 @@ True Code: [9국04-06] 한글 맞춤법의 기본 원리와 내용을 이해하�
 Pred Code: [10국04-04] 한글 맞춤법의 기본 원리와 내용을 이해한다.
 ```
 
-[![train_classifier_iter5](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/train_classifier_iter5.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/train_classifier_iter5.png)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/train_classifier_iter5.png" width="50%">
+  <img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/valid_classifier_iter5.png" width="45%">
+</p>
 
-[![valid_classifier_iter5](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/valid_classifier_iter5.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/valid_classifier_iter5.png)
+<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/classifier-bar-plot-iter5.png" width="600"/>
 
 #### Inference Procedure
 
