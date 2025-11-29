@@ -539,24 +539,18 @@ _(This section describes the dataset collection (achievement code → text mappi
 ### 5.1 Unit Testing & Integration Testing
 
 **Schedule & Frequency**
-
 - **When**:
-
   - Conducted continuously during feature development.
   - Each developer must run unit tests before creating a PR to develop.
   - Integration tests are executed every weekend.
-
 - **Frequency**:
   - Unit Tests → Daily (local development)
   - Integration Tests → Weekly (managed by PM)
 
 **Responsibilities**
-
 - **Developers**:
-
   - Write and maintain unit tests for their assigned modules.
   - Ensure tests pass before opening PRs.
-
 - **PM**:
   - Reviews PRs and enforces testing compliance.
   - Execute weekly integration tests.
@@ -564,11 +558,8 @@ _(This section describes the dataset collection (achievement code → text mappi
 #### 5.1.1 Backend Testing
 
 - **Frameworks**: Pytest
-
 - **Architecture**: MTV, but templates are not used on backend (API-only).
-
 - **Coverage goal**: > 90% coverage per component.
-
 - **Testing Result**
   - Passed 532 tests and achieved total 93% total coverage.
   - Per component coverage: Models: 100%, Views: 97.7%
