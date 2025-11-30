@@ -1032,7 +1032,9 @@ Test configuration is defined in `frontend/app/build.gradle.kts`:
 # Run all Android instrumentation tests (requires connected device/emulator)
 ./gradlew connectedDebugAndroidTest
 
+# Alternative
 # Run specific test groups (faster execution, make sure not to override coverage.ec file)
+# You should manually copy and store coverage.ec files not to lose previous test results!
 ./gradlew connectedDebug1  # UI components and basic navigation
 ./gradlew connectedDebug2  # Screen tests
 ./gradlew connectedDebug3  # Additional screen tests
