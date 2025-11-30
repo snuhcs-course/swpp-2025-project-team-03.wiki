@@ -364,106 +364,14 @@ All endpoints are served under `/api/` and return the standard envelope `{ "succ
 
 ## 4. AI Feature Pipeline
 
-The VoiceTutor system employs a multi-stage AI pipeline to extract meaningful signals from student responses, generating adaptive questions and optimize curriculum alignment. This section details the feature extraction, ML inference, question generation and achievement standard inference workflows.
+The VoiceTutor system employs a multi-stage AI pipeline to extract meaningful signals from student responses, generating adaptive questions and optimize curriculum alignment. This section details the question generation workflows, confidence analysis, and achievement standard inference.
 
-### 4.1 Multimodal Feature Extraction
-
-When a student submits a spoken answer via WAV audio file, the system extracts a 25-dimensional feature vector across three complementary modalities: acoustic, linguistic, and semantic. The orchestration is performed by `extract_all_features()` in `backend/submissions/utils/feature_extractor/extract_all_features.py`, which sequentially invokes Google Cloud Speech-to-Text API for transcription, followed by feature extractors operating on both the audio signal and the resulting transcript.
-
-**Acoustic Features (7 dimensions)** are extracted from the raw audio waveform using `extract_acoustic_features.py`:
-
-- **Prosodic features**: Fundamental frequency (f0) statistics computed via PyWorld's DIO + StoneMask algorithm, including `min_f0_hz`, `max_f0_hz`, `range_f0_hz`, and linear slope measures (`tot_slope_f0_st_per_s`, `end_slope_f0_st_per_s`) in semitones per second. These capture pitch variation patterns correlated with speaker confidence and affective state.
-- **Temporal features**: Speech rate (`voc_speed` in words/sec) and silence distribution (`percent_silence`), derived from energy-based voice activity detection with morphological filtering to remove short spurious segments.
-- **Pause features**: `pause_cnt_ratio` computed as the ratio of detected pauses (silent intervals ≥ 0.5s) to word count.
-
-**Linguistic Features (5 dimensions)** are extracted from the STT transcript using `extract_features_from_script.py`:
-
-- **Disfluency markers**: `repeat_cnt_ratio` (repetition count ratio), `filler_words_cnt_ratio` (frequency of Korean filler words such as "어", "음", "그니까" detected via rule-based lexicon matching with fuzzy tolerance), and `pause_cnt_ratio` (normalized by word count).
-- **Lexical metrics**: `word_speed` (words per sentence), `avg_sentence_len` (average sentence length in words).
-
-**Semantic Features (13 dimensions)** are computed by encoding the transcript into sentence embeddings using a locally cached Korean SBERT model (`snunlp/KR-SBERT-V40K-klueNLI-augSTS`, a Sentence-BERT variant fine-tuned on Korean NLI and STS datasets):
-
-- **Adjacent sentence similarity**: Distribution statistics (`adj_sim_mean`, `adj_sim_std`, `adj_sim_p10`, `adj_sim_p50`, `adj_sim_p90`) of cosine similarities between consecutive sentence embeddings, capturing local coherence.
-- **Similarity thresholding**: `adj_sim_frac_high` and `adj_sim_frac_low` measure the fraction of adjacent pairs exceeding or falling below predefined similarity thresholds (0.85 and 0.50 respectively), indicating redundancy vs. topic shifts.
-- **Global coherence**: `topic_path_len` computes the cumulative Euclidean distance along the sentence embedding trajectory, reflecting semantic drift. `dist_to_centroid_mean` and `dist_to_centroid_std` measure dispersion from the response centroid (mean embedding vector), with `coherence_score` defined as `1.0 - dist_to_centroid_mean`.
-- **Segmented coherence/diversity**: The response is divided into three equal temporal segments. `intra_coh` averages within-segment cosine similarities (intra-segment coherence), while `inter_div` computes `1.0 - mean cross-segment similarity` (inter-segment diversity).
-
-The pipeline gracefully handles STT failures by substituting a fallback string ("음성 인식 실패") and propagating default feature values (0.0), ensuring robustness to noisy or unintelligible audio inputs.
-
-### 4.2 Confidence Scoring via XGBoost Regression
-
-The extracted 25-dimensional feature vector is fed into a pre-trained XGBoost (v3.0.5) regression model to produce a continuous confidence score. The model, stored as `backend/submissions/machine/model.joblib`, was trained on an annotated dataset of student speech with human-labeled scoring. Details are described in **4.3**.
-
-**Inference Pipeline** (`backend/submissions/utils/inference.py`):
-
-1. **Feature preprocessing**: Ratio-based features (`repeat_cnt_ratio`, `filler_words_cnt_ratio`, `pause_cnt_ratio`) are computed on-the-fly by dividing raw counts by `word_cnt`. Missing or `None` values are imputed to 0.0 to prevent null propagation.
-2. **Feature alignment**: The 25 features are arranged into a pandas DataFrame with columns ordered according to `FEATURE_COLUMNS` (the exact sequence used during training), ensuring input schema consistency.
-3. **Regression prediction**: XGBoost predicts a continuous score `pred_cont` ∈ [1, 8], which is rounded to the nearest integer `pred_rounded` and clipped to the valid range.
-4. **Grade mapping**: The rounded score is mapped to a letter grade via the rule: A (7-8), B (5-6), C (3-4), D (1-2).
-5. **Output**: A dictionary `{pred_cont, pred_rounded, pred_letter}` is returned for downstream routing decisions.
-
-The model exploits gradient-boosted decision trees to capture nonlinear interactions among acoustic, linguistic, and semantic features, achieving inference latency < 0.4 seconds (excluding feature extraction). The joblib-serialized model is loaded once per server lifetime and cached in memory for efficiency.
-
-### 4.3 Training the Confidence Scoring Model
-
-The supervised learning pipeline trains an XGBoost gradient boosting regressor to predict numerical grade scores from the 25-dimensional feature vector. The model formulates confidence scoring as a regression problem, mapping feature vectors to a continuous 1–8 scale that is subsequently discretized into letter grades.
-
-**Dataset Construction**
-
-Training data is collected from annotated presentation recordings stored as JSON label files (*_presentation.json) containing both extracted features and human-assigned grades. The dataset is partitioned into training and validation splits via directory structure (train/ and valid/). Each sample is filtered to exclude recordings with word_cnt = 0 (preventing division-by-zero in ratio computations) and samples with any missing feature values, ensuring data quality. Human evaluators assigned grades on an 8-point scale: {A+: 8, A0: 7, B+: 6, B0: 5, C+: 4, C0: 3, D+: 2, D0: 1}, which serve as continuous regression targets.  
-More details about the original dataset can be found in [9.1 Public Speech Dataset](#91-public-speech-dataset).
-
-**Model Architecture**
-
-We employ XGBoost (XGBRegressor) with histogram-based tree construction (tree_method='hist') for computational efficiency. The regression objective minimizes squared error (reg:squarederror), with RMSE as the evaluation metric. The architecture balances model capacity against overfitting through depth constraints and regularization.
-
-**Class Imbalance Handling**
-
-Presentation grade distributions are typically skewed toward middle grades (B, C), with fewer samples at extremes (A, D). To prevent the model from biasing toward majority classes, we apply inverse-frequency sample weighting with power-law smoothing:
-
-$$w_c = \left(\frac{\max_k n_k}{n_c}\right)^\alpha$$
-
-where $n_c$ denotes the count of grade $c$, and $\alpha = 0.5$ provides square-root smoothing to prevent over-correction. Weights are normalized to unit mean and clipped to $[0.5, 3.0]$ to bound the influence of extreme minority classes. These per-sample weights are passed to XGBRegressor.fit() via the sample_weight parameter.
-
-**Feature Importance**
-
-The trained XGBoost model reveals which features contribute most to confidence score prediction. The top 10 features by gain-based importance are:
-
-```
-Top feature importances:
-                   voc_speed: 0.2167
-                  word_speed: 0.1133
-            repeat_cnt_ratio: 0.0863
-      filler_words_cnt_ratio: 0.0630
-            avg_sentence_len: 0.0351
-                   min_f0_hz: 0.0328
-                   intra_coh: 0.0308
-             pause_cnt_ratio: 0.0306
-            adj_sim_frac_low: 0.0287
-        dist_to_centroid_std: 0.0275
-```
-
-The feature importance ranking reveals that speech fluency is the dominant predictor of confidence. The top four features—voc_speed, word_speed, repeat_cnt_ratio, and filler_words_cnt_ratio—collectively account for approximately 50% of the model's predictive power, all of which measure how smoothly and continuously a student speaks rather than what they say. This suggests that confident students maintain steady speech pacing with minimal repetitions and filler words, while hesitant or uncertain students exhibit slower, fragmented speech patterns with frequent disfluencies.
-Linguistic structure features (avg_sentence_len, pause_cnt_ratio) and the acoustic feature min_f0_hz contribute moderately, indicating that sentence completeness, pause frequency, and vocal pitch stability provide additional discriminative signals. The presence of semantic coherence features (intra_coh, adj_sim_frac_low, dist_to_centroid_std) in the top 10 demonstrates that logical organization and topical consistency also matter—students who stay on-topic and maintain coherent reasoning tend to score higher.
-
-Overall, the model effectively captures the intuition that confident responses are characterized by fluent delivery, well-formed sentences, and coherent content structure, while uncertain responses manifest through speech disfluencies, fragmented phrasing, and disjointed topic flow.
-
-**Inference and Confidence Threshold**
-
-At inference time, the model outputs a continuous prediction. 
-For robustness, invalid or failed STT transcripts (detected via marker strings such as "음성 인식 실패" or empty content) trigger an automatic minimum score of 1 (grade D), bypassing model inference entirely.
-
-The continuous confidence score (pred_cont) is used in the application layer (backend/submissions/views.py) to determine whether a student's response requires follow-up questioning. A configurable threshold high_thr (default: 3.45 on the 1–8 scale) serves as the decision boundary:
-Score ≥ high_thr: The response is considered sufficiently confident. Depending on correctness, the system either moves to the next base question (ONLY_CORRECT) or generates an easier clarification question.
-Score < high_thr: The response indicates low confidence, triggering the tail question generator to probe the student's understanding with a follow-up question (ASK).
-This threshold-based routing enables adaptive questioning: students demonstrating high confidence proceed efficiently through the material, while those showing uncertainty receive additional scaffolding questions to reinforce learning.
-
-### 4.4 Base Question Generation
+### 4.1 Base Question Generation
 
 Base questions are generated from PDF learning materials via a multi-stage pipeline orchestrated in `backend/questions/views.QuestionCreateView.post`:
 
 1. **PDF summarization**: The uploaded PDF is first converted to text via OCR/extraction, then summarized using GPT-4o to produce a concise abstract capturing key concepts.
-2. **Achievement code inference**: The summary is passed to `infer_relevant_achievement_codes_from_summary()` (detailed in §4.6), which returns 1-5 curriculum achievement standard codes aligned with the material content.
+2. **Achievement code inference**: The summary is passed to `infer_relevant_achievement_codes_from_summary()` (detailed in §4.3), which returns 1-5 curriculum achievement standard codes aligned with the material content.
 3. **Question generation**: The summary and inferred achievement codes are provided as context to GPT-4o via a structured prompt template (`multi_quiz_prompt` in `backend/questions/utils/base_question_generator.py`).
 
 **Prompt Engineering**:
@@ -484,7 +392,7 @@ Base questions are generated from PDF learning materials via a multi-stage pipel
 
 **Factory instantiation**: Generated questions are persisted via `BaseQuestionFactory.create_question()`, which sets `recalled_num=0` and `base_question=None` to mark them as root nodes in the question chain.
 
-### 4.5 Tail Question Generation
+### 4.2 Tail Question Generation
 
 Tail (follow-up) questions are dynamically generated in response to student answers using a LangGraph workflow (`backend/submissions/utils/tail_question_generator/generate_questions_routed.py`). The workflow implements a **planner-actor architecture** with rule-based routing to adapt question difficulty and focus based on student performance.
 
@@ -536,7 +444,105 @@ The LangGraph state machine consists of four nodes:
 
 **Factory instantiation**: Tail questions are stored via `TailQuestionFactory.create_question()`, which inherits `personal_assignment`, `number`, `topic`, and `achievement_code` from the base question, automatically computes the next `recalled_num`, and links via `base_question` foreign key.
 
-### 4.6 Achievement Standard Inference via RoBERTa-GPT Hybrid
+#### 4.2.1 Multimodal Feature Extraction
+
+When a student submits a spoken answer via WAV audio file, the system extracts a 25-dimensional feature vector across three complementary modalities: acoustic, linguistic, and semantic. The orchestration is performed by `extract_all_features()` in `backend/submissions/utils/feature_extractor/extract_all_features.py`, which sequentially invokes Google Cloud Speech-to-Text API for transcription, followed by feature extractors operating on both the audio signal and the resulting transcript.
+
+**Acoustic Features (7 dimensions)** are extracted from the raw audio waveform using `extract_acoustic_features.py`:
+
+- **Prosodic features**: Fundamental frequency (f0) statistics computed via PyWorld's DIO + StoneMask algorithm, including `min_f0_hz`, `max_f0_hz`, `range_f0_hz`, and linear slope measures (`tot_slope_f0_st_per_s`, `end_slope_f0_st_per_s`) in semitones per second. These capture pitch variation patterns correlated with speaker confidence and affective state.
+- **Temporal features**: Speech rate (`voc_speed` in words/sec) and silence distribution (`percent_silence`), derived from energy-based voice activity detection with morphological filtering to remove short spurious segments.
+- **Pause features**: `pause_cnt_ratio` computed as the ratio of detected pauses (silent intervals ≥ 0.5s) to word count.
+
+**Linguistic Features (5 dimensions)** are extracted from the STT transcript using `extract_features_from_script.py`:
+
+- **Disfluency markers**: `repeat_cnt_ratio` (repetition count ratio), `filler_words_cnt_ratio` (frequency of Korean filler words such as "어", "음", "그니까" detected via rule-based lexicon matching with fuzzy tolerance), and `pause_cnt_ratio` (normalized by word count).
+- **Lexical metrics**: `word_speed` (words per sentence), `avg_sentence_len` (average sentence length in words).
+
+**Semantic Features (13 dimensions)** are computed by encoding the transcript into sentence embeddings using a locally cached Korean SBERT model (`snunlp/KR-SBERT-V40K-klueNLI-augSTS`, a Sentence-BERT variant fine-tuned on Korean NLI and STS datasets):
+
+- **Adjacent sentence similarity**: Distribution statistics (`adj_sim_mean`, `adj_sim_std`, `adj_sim_p10`, `adj_sim_p50`, `adj_sim_p90`) of cosine similarities between consecutive sentence embeddings, capturing local coherence.
+- **Similarity thresholding**: `adj_sim_frac_high` and `adj_sim_frac_low` measure the fraction of adjacent pairs exceeding or falling below predefined similarity thresholds (0.85 and 0.50 respectively), indicating redundancy vs. topic shifts.
+- **Global coherence**: `topic_path_len` computes the cumulative Euclidean distance along the sentence embedding trajectory, reflecting semantic drift. `dist_to_centroid_mean` and `dist_to_centroid_std` measure dispersion from the response centroid (mean embedding vector), with `coherence_score` defined as `1.0 - dist_to_centroid_mean`.
+- **Segmented coherence/diversity**: The response is divided into three equal temporal segments. `intra_coh` averages within-segment cosine similarities (intra-segment coherence), while `inter_div` computes `1.0 - mean cross-segment similarity` (inter-segment diversity).
+
+The pipeline gracefully handles STT failures by substituting a fallback string ("음성 인식 실패") and propagating default feature values (0.0), ensuring robustness to noisy or unintelligible audio inputs.
+
+#### 4.2.2 Confidence Scoring via XGBoost Regression
+
+The extracted 25-dimensional feature vector is fed into a pre-trained XGBoost (v3.0.5) regression model to produce a continuous confidence score. The model, stored as `backend/submissions/machine/model.joblib`, was trained on an annotated dataset of student speech with human-labeled scoring. Details are described in **4.2.3**.
+
+**Inference Pipeline** (`backend/submissions/utils/inference.py`):
+
+1. **Feature preprocessing**: Ratio-based features (`repeat_cnt_ratio`, `filler_words_cnt_ratio`, `pause_cnt_ratio`) are computed on-the-fly by dividing raw counts by `word_cnt`. Missing or `None` values are imputed to 0.0 to prevent null propagation.
+2. **Feature alignment**: The 25 features are arranged into a pandas DataFrame with columns ordered according to `FEATURE_COLUMNS` (the exact sequence used during training), ensuring input schema consistency.
+3. **Regression prediction**: XGBoost predicts a continuous score `pred_cont` ∈ [1, 8], which is rounded to the nearest integer `pred_rounded` and clipped to the valid range.
+4. **Grade mapping**: The rounded score is mapped to a letter grade via the rule: `A` (7-8), `B` (5-6), `C` (3-4), `D` (1-2).
+5. **Output**: A dictionary `{pred_cont, pred_rounded, pred_letter}` is returned for downstream routing decisions.
+
+The model exploits gradient-boosted decision trees to capture nonlinear interactions among acoustic, linguistic, and semantic features, achieving inference **latency < 0.4 seconds** (excluding feature extraction). The joblib-serialized model is loaded once per server lifetime and cached in memory for efficiency.
+
+**Inference and Confidence Threshold**
+
+At inference time, the model outputs a continuous prediction.
+For robustness, invalid or failed STT transcripts (detected via marker strings such as "음성 인식 실패" or empty content) trigger an automatic minimum score of 1 (grade `D`), bypassing model inference entirely.
+
+The continuous confidence score (pred_cont) is used in the application layer (`backend/submissions/views.py`) to determine whether a student's response requires follow-up questioning. A configurable threshold high_thr (default: 3.45 on the 1–8 scale) serves as the decision boundary:  
+
+`Score ≥ high_thr`: The response is considered sufficiently confident. Depending on correctness, the system either moves to the next base question (ONLY_CORRECT) or generates an easier clarification question.  
+
+`Score < high_thr`: The response indicates low confidence, triggering the tail question generator to probe the student's understanding with a follow-up question (ASK).  
+
+This threshold-based routing enables adaptive questioning: students demonstrating high confidence proceed efficiently through the material, while those showing uncertainty receive additional scaffolding questions to reinforce learning.
+
+#### 4.2.3 Training the Confidence Scoring Model
+
+The supervised learning pipeline trains an **XGBoost gradient boosting regressor** to predict numerical grade scores from the 25-dimensional feature vector. The model formulates confidence scoring as a regression problem, mapping feature vectors to a continuous 1–8 scale that is subsequently discretized into letter grades.
+
+**Dataset Construction**
+
+Training data is collected from annotated presentation recordings stored as JSON label files (`*_presentation.json`) containing both extracted features and human-assigned grades. The dataset is partitioned into training and validation splits via directory structure (`train/` and `valid/`). Each sample is filtered to exclude recordings with word_cnt = 0 (preventing division-by-zero in ratio computations) and samples with any missing feature values, ensuring data quality. Human evaluators assigned grades on an 8-point scale: `{ A+: 8, A0: 7, B+: 6, B0: 5, C+: 4, C0: 3, D+: 2, D0: 1 }`, which serve as continuous regression targets.  
+More details about the original dataset can be found in [9.1 Public Speech Dataset](#91-public-speech-dataset).
+
+**Model Architecture**
+
+We employ XGBoost (XGBRegressor) with histogram-based tree construction (tree_method='hist') for computational efficiency. The regression objective minimizes squared error (reg:squarederror), with RMSE as the evaluation metric. The architecture balances model capacity against overfitting through depth constraints and regularization.
+
+**Class Imbalance Handling**
+
+Presentation grade distributions are typically skewed toward middle grades (B, C), with fewer samples at extremes (A, D). To prevent the model from biasing toward majority classes, we apply inverse-frequency sample weighting with power-law smoothing:
+
+$$w_c = \left(\frac{\max_k n_k}{n_c}\right)^\alpha$$
+
+where $n_c$ denotes the count of grade $c$, and $\alpha = 0.5$ provides square-root smoothing to prevent over-correction. Weights are normalized to unit mean and clipped to $[0.5, 3.0]$ to bound the influence of extreme minority classes. These per-sample weights are passed to XGBRegressor.fit() via the sample_weight parameter.
+
+**Feature Importance**
+
+The trained XGBoost model reveals which features contribute most to confidence score prediction. The top 10 features by gain-based importance are:
+
+```
+Top feature importances:
+                   voc_speed: 0.2167
+                  word_speed: 0.1133
+            repeat_cnt_ratio: 0.0863
+      filler_words_cnt_ratio: 0.0630
+            avg_sentence_len: 0.0351
+                   min_f0_hz: 0.0328
+                   intra_coh: 0.0308
+             pause_cnt_ratio: 0.0306
+            adj_sim_frac_low: 0.0287
+        dist_to_centroid_std: 0.0275
+```
+
+The feature importance ranking reveals that speech fluency is the dominant predictor of confidence. The top four features—`voc_speed`, `word_speed`, `repeat_cnt_ratio`, and `filler_words_cnt_ratio`—collectively account for approximately 50% of the model's predictive power, all of which measure how smoothly and continuously a student speaks rather than what they say. This suggests that confident students maintain steady speech pacing with minimal repetitions and filler words, while hesitant or uncertain students exhibit slower, fragmented speech patterns with frequent disfluencies.  
+
+Linguistic structure features (`avg_sentence_len`, `pause_cnt_ratio`) and the acoustic feature `min_f0_hz` contribute moderately, indicating that sentence completeness, pause frequency, and vocal pitch stability provide additional discriminative signals. The presence of semantic coherence features (`intra_coh`, `adj_sim_frac_low`, `dist_to_centroid_std`) in the top 10 demonstrates that logical organization and topical consistency also matter—students who stay on-topic and maintain coherent reasoning tend to score higher.
+
+Overall, the model effectively captures the intuition that confident responses are characterized by fluent delivery, well-formed sentences, and coherent content structure, while uncertain responses manifest through speech disfluencies, fragmented phrasing, and disjointed topic flow.
+
+### 4.3 Report Generation
+
+#### 4.3.1 Achievement Standard Inference via RoBERTa-GPT Hybrid
 
 To align generated questions with the Korean 2022 national curriculum standards (1,071 unique achievement codes spanning subjects and grade levels), the system employs a two-stage filtering pipeline that balances accuracy with computational efficiency.
 
@@ -580,11 +586,11 @@ To align generated questions with the Korean 2022 national curriculum standards 
 
 <img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/achievement-pipeline.png" width="1200"/>
 
-### 4.7 Training the RoBERTa Achievement Classifier
+#### 4.3.2 Training the RoBERTa Achievement Classifier
 
-To infer Korean national curriculum achievement standards from input text (e.g., PDF summaries), we fine-tuned a supervised multiclass classifier based on `klue/roberta-large`, a Korean-language transformer model. The training dataset was built from [AI Hub - Curriculum-Level Subject Dataset](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71855).  
+To infer Korean national curriculum achievement standards from input text (e.g., PDF summaries), we fine-tuned a supervised multiclass classifier based on `klue/roberta-large`, a Korean-language transformer model. The training dataset was built from [AI Hub - Curriculum-Level Subject Dataset](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71855).
 
-#### Dataset Construction
+**Dataset Construction**
 
 The training dataset was built from a labeled corpus where each input is either sentence or paragraph-level text aligned with a single achievement standard code (e.g., `9과12-04`). Each code is associated with a natural language description (`content`) derived from the official 2022 Ministry of Education achievement standard document.
 
@@ -594,7 +600,7 @@ The training dataset was built from a labeled corpus where each input is either 
 Total 1071 achievement standards each paired with 80 sample texts are used for training.  
 More details about the dataset can be found in [Section 9.2: Curriculum-Level Subject Dataset](#92-curriculum-level-subject-dataset).
 
-#### Model Architecture & Training Pipeline
+**Model Architecture & Training Pipeline**
 
 - **Base Model**: `klue/roberta-large` (355M parameters)
 - **Classification Head**: Linear projection over the `[CLS]` token for 1,071 classes (softmax output)
@@ -607,9 +613,9 @@ More details about the dataset can be found in [Section 9.2: Curriculum-Level Su
 - **Early Stopping**: Based on validation loss (patience = 2 epochs)
 - **Evaluation Metric**: Top-k accuracy (k = 1, 5, 10, 20)
 
-Training was performed using PyTorch and HuggingFace Transformers. The final model was serialized with `torch.save()` and exported alongside its tokenizer and code mappings.  
+Training was performed using PyTorch and HuggingFace Transformers. The final model was serialized with `torch.save()` and exported alongside its tokenizer and code mappings.
 
-**Overall, the top-20 accuracy reached approximately 96–97%. Most of the remaining misclassifications were on cases that are also difficult for humans to label accurately, like below.**  
+**Overall, the top-20 accuracy reached approximately 96–97%. Most of the remaining misclassifications were on cases that are also difficult for humans to label accurately, like below.**
 
 Upon manual inspection, we found that even when the model's prediction differed from the ground truth, it often produced a reasonable and semantically valid result.
 
@@ -626,7 +632,7 @@ Pred Code: [10국04-04] 한글 맞춤법의 기본 원리와 내용을 이해한
 
 <img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/classifier-bar-plot-iter5.png?v=1" width="600"/>
 
-#### Inference Procedure
+**Inference Procedure**
 
 During inference, input text is tokenized and passed to the trained classifier to produce softmax probabilities over all 1,071 classes. The top-k predictions are selected and filtered to ensure consistency with codes present in the training set. Each predicted code is mapped back to its curriculum description using a lookup dictionary constructed from the CSV.
 
