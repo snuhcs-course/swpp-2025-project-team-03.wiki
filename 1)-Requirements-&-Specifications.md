@@ -15,7 +15,7 @@
     - [Student Flow](#d-student-flow)
 - [7. Non-Functional Requirements](#7-Non-Functional-Requirements)
 - [8. User Interface Requirements](#8-User-Interface-Requirements)
-  - [Key Screens](#Key-Screens-Overview)
+  - [Key Screens](#Key-Screens)
   - [Wireframes](#Wireframes)
   - [Failure Cases](#Failure-cases)
 - [9. Data Governance & Ethics](#9-data-governance--ethics)
@@ -435,88 +435,85 @@ As a registered student, I can continue an assignment that I previously started,
 
 ---
 
-### Risk Management & Dealing Failure Cases 
-The application provides user-friendly messages in all error scenarios. Backend APIs return structured error responses with Korean messages (e.g., "과제 목록 조회 중 오류가 발생했습니다" for assignment list fetch failures). Frontend ViewModels catch exceptions from Repository layers and display error messages to users. When network errors occur (timeout, connection failure), the frontend displays guidance such as "네트워크 연결을 확인하고 다시 시도해주세요" (Please check your network connection and try again).
+### Risk Management & Dealing Failure Cases
 
-Database operations are protected using Django's `transaction.atomic()` decorator/context manager (implemented in `backend/questions/views.py`). This ensures that multi-step operations either complete entirely or roll back completely, preventing partial saves or inconsistent database states. For example, question generation operations are wrapped in atomic transactions to maintain data integrity.
+The application provides user-friendly messages in all error scenarios. Backend APIs return structured error responses with Korean messages. Frontend ViewModels catch exceptions from Repository layers and display error messages to users. When network errors occur, the frontend generally displays "네트워크가 불안정합니다" (Network is unstable) either as a Toast or an in-screen message, distinct from generic error states.
+
+**Note that backend error messages are written in clear, user-friendly language to help users understand the situation in a reassuring and helpful manner. They are not raw terminal or stacktrace logs**
+
+Database operations are protected using Django's `transaction.atomic()` decorator/context manager (implemented in `backend/questions/views.py`). This ensures that multi-step operations either complete entirely or roll back completely, preventing partial saves or inconsistent database states.
+
 
 **Authentication**
 
-| Trigger | Displayed copy (original string → English meaning) | Location |
-| --- | --- | --- |
-| Email field submitted empty | “이메일을 입력해주세요” → “Please enter your email.” | `LoginScreen`, email field support text |
-| Password field submitted empty | “비밀번호를 입력해주세요” → “Please enter your password.” | `LoginScreen`, password field support text |
-| Invalid credentials from API | “이메일 또는 비밀번호가 올바르지 않습니다. 다시 확인해주세요.” → “The email or password is incorrect. Please check again.” | `LoginScreen`, general error card |
-| Account email not found | “해당 이메일로 등록된 계정을 찾을 수 없습니다. 회원가입을 진행하거나 이메일을 다시 확인해주세요.” | `LoginScreen`, general error card |
-| Account locked by admin | “보안상의 이유로 계정이 잠겨 있습니다. 관리자에게 문의해주세요.” | `LoginScreen`, general error card |
-| Server-side failure during login | “서버에서 오류가 발생했습니다. 잠시 후 다시 시도해주세요.” | `LoginScreen`, general error card |
-| Network failure during login | “네트워크 연결을 확인하고 다시 시도해주세요.” | `LoginScreen`, general error card |
-| Unknown login failure | “로그인 중 알 수 없는 오류가 발생했습니다.” | `LoginScreen`, general error card |
-| Name field submitted empty | “이름을 입력해주세요” → “Please enter your name.” | `SignupScreen`, name field support text |
-| Email field submitted empty (sign-up) | “이메일을 입력해주세요” | `SignupScreen`, email field support text |
-| Password field submitted empty (sign-up) | “비밀번호를 입력해주세요” | `SignupScreen`, password field support text |
-| Confirm password field empty | “비밀번호 확인을 입력해주세요” | `SignupScreen`, confirm password field support text |
-| Passwords do not match | “비밀번호가 일치하지 않습니다” | `SignupScreen`, confirm password field support text |
-| Password shorter than six characters | “비밀번호는 최소 6자 이상이어야 합니다” | `SignupScreen`, password field support text |
-| Duplicate email response | “이미 사용 중인 이메일입니다. 다른 이메일을 사용하거나 로그인하세요.” | `SignupScreen`, general error card |
-| Server-side failure during sign-up | “서버에서 오류가 발생했습니다. 잠시 후 다시 시도해주세요.” | `SignupScreen`, general error card |
-| Network failure during sign-up | “네트워크 연결을 확인하고 다시 시도해주세요.” | `SignupScreen`, general error card |
-| Unknown sign-up failure | “회원가입 중 알 수 없는 오류가 발생했습니다.” | `SignupScreen`, general error card |
+| Trigger                             | Displayed copy (original string → English meaning)                                  | Location                                                 |
+| ----------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Email field submitted empty         | “이메일을 입력해주세요” → “Please enter your email.”                                | `LoginScreen`, `SignupScreen`, email field error text    |
+| Password field submitted empty      | “비밀번호를 입력해주세요” → “Please enter your password.”                           | `LoginScreen`, `SignupScreen`, password field error text |
+| Name field submitted empty          | “이름을 입력해주세요” → “Please enter your name.”                                   | `SignupScreen`, name field error text                    |
+| Confirm password field empty        | “비밀번호 확인을 입력해주세요” → “Please confirm your password.”                    | `SignupScreen`, confirm password field error text        |
+| Passwords do not match              | “비밀번호가 일치하지 않습니다” → “Passwords do not match.”                          | `SignupScreen`, confirm password field error text        |
+| Password shorter than 6 chars       | “비밀번호는 최소 6자 이상이어야 합니다” → “Password must be at least 6 characters.” | `SignupScreen`, password field error text                |
+| Invalid credentials / General error | Backend message (e.g., "이메일 또는 비밀번호가 올바르지 않습니다")                  | `LoginScreen`, error card                                |
+| Network failure during auth         | “네트워크 연결을 확인하고 다시 시도해주세요” (or similar backend msg)               | `LoginScreen`, `SignupScreen`, error card                |
 
 **Teacher Flow**
 
-| Trigger | Displayed copy (original string → English meaning) | Location |
-| --- | --- | --- |
-| Assignment detail fetch fails or returns null | “과제 정보를 찾을 수 없습니다” → “Assignment information cannot be found.” | `TeacherAssignmentDetailScreen`, empty state |
-| Assignment results list is empty | “제출된 과제가 없습니다” → “No submissions yet.” | `TeacherAssignmentResultsScreen`, empty state |
-| Assignment report fetch fails (`error` non-null) | “오류가 발생했습니다” + backend message or “알 수 없는 오류” → “An error occurred / Unknown error.” | `AssignmentDetailedResultsScreen`, error state card |
-| Assignment report has zero entries | “결과가 없습니다” → “No results available.” | `AssignmentDetailedResultsScreen`, empty state |
-| Teacher student report API failure | “리포트를 불러올 수 없습니다” and fallback “알 수 없는 오류가 발생했습니다” | `TeacherStudentReportScreen`, error card |
-| Teacher student report has no submissions | “제출한 과제가 없습니다” → “No submitted assignments.” | `TeacherStudentReportScreen`, empty state |
-| Teacher student report has no analytics data | “리포트 데이터가 없습니다” → “No report data available.” | `TeacherStudentReportScreen`, empty state |
-| Student assignment detail missing | “학생 결과를 찾을 수 없습니다” → “Student results cannot be found.” | `TeacherStudentAssignmentDetailScreen`, empty state |
-| Class creation API returns an error | Server-supplied message (e.g., “Student not found”) displayed verbatim | `CreateClassScreen`, error banner under submit button |
-| Assignment detail API returns an error string | Server-supplied message rendered in red text | `AssignmentDetailScreen`, error card |
-| Edit-assignment validation: invalid date | “날짜 형식이 올바르지 않습니다.” → “Please use a valid date format.” | `EditAssignmentScreen`, “입력 오류” dialog |
-| Edit-assignment validation: unknown assignment id | “수정할 과제 ID를 찾을 수 없습니다.” → “Unable to locate the assignment ID to edit.” | `EditAssignmentScreen`, “입력 오류” dialog |
-| Edit-assignment validation: missing required fields | “필수 항목을 모두 입력하고 올바른 형식인지 확인해주세요.” → “Fill out all required fields in the correct format.” | `EditAssignmentScreen`, “입력 오류” dialog |
-| Teacher dashboards with no data | “과제가 없습니다” / “반이 없습니다” / “학생이 없습니다” → “No assignments / No classes / No students.” | `TeacherDashboardScreen`, `TeacherClassesScreen`, `TeacherStudentsScreen`, `AllAssignmentsScreen`, `AllStudentsScreen`, `TeacherClassDetailScreen` empty states |
-| Teacher student lists with no matches | “등록 가능한 학생이 없습니다.”, “삭제할 학생이 없습니다.”, “검색 결과가 없습니다.” | `TeacherStudentsScreen`, `TeacherClassDetailScreen` empty states |
-| Network timeout during API call | “네트워크 연결 시간이 초과되었습니다. 다시 시도해주세요.” → “Network connection timed out. Please try again.” | Various screens, error state |
-| Network connection failure (UnknownHostException, ConnectException) | “네트워크 연결을 확인하고 다시 시도해주세요.” → “Please check your network connection and try again.” | Various screens, error state |
-| Assignment creation API failure | Server-supplied error message displayed | `CreateAssignmentScreen`, error banner |
-| Assignment update API failure | Server-supplied error message displayed | `EditAssignmentScreen`, error banner |
-| Assignment deletion API failure | Server-supplied error message displayed | `EditAssignmentScreen`, deletion confirmation dialog |
-| Student enrollment API failure | Server-supplied error message displayed | `TeacherClassDetailScreen`, enrollment error |
-| Student removal API failure | Server-supplied error message displayed | `TeacherClassDetailScreen`, removal error |
-| Message sending API failure | Server-supplied error message or “메시지 전송에 실패했습니다” → “Failed to send message.” | `ClassMessageScreen`, error state |
-| PDF upload to S3 failure | “파일 업로드에 실패했습니다. 네트워크 연결을 확인하고 다시 시도해주세요.” → “File upload failed. Please check your network connection and try again.” | `CreateAssignmentScreen`, upload error |
-| Question generation API failure | Server-supplied error message displayed | `CreateAssignmentScreen`, question generation error |
-| Assignment statistics API failure | Server-supplied error message or fallback error | `TeacherAssignmentDetailScreen`, statistics error |
-| Class list fetch failure | Server-supplied error message displayed | `TeacherClassesScreen`, error state |
-| Student list fetch failure | Server-supplied error message displayed | `TeacherStudentsScreen`, error state |
+| Trigger                               | Displayed copy (original string → English meaning)                         | Location                                                |
+| ------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Class list fetch fails (Network)      | “네트워크가 불안정합니다” → “Network is unstable.”                         | `TeacherClassesScreen`, empty state                     |
+| Class list is empty                   | “반이 없습니다” → “No classes found.”                                      | `TeacherClassesScreen`, empty state                     |
+| Assignment list fetch fails (Network) | “네트워크가 불안정합니다” → “Network is unstable.”                         | `TeacherAssignmentResultsScreen`, empty state           |
+| Assignment results list is empty      | “제출된 과제가 없습니다” → “No submissions yet.”                           | `TeacherAssignmentResultsScreen`, empty state           |
+| Detailed report fetch fails (Network) | “네트워크가 불안정합니다” → “Network is unstable.”                         | `AssignmentDetailedResultsScreen`, empty state          |
+| Detailed report fetch fails (General) | “오류가 발생했습니다” + backend message                                    | `AssignmentDetailedResultsScreen`, error state card     |
+| Student report fetch fails (Network)  | “네트워크가 불안정합니다” → “Network is unstable.”                         | `TeacherStudentReportScreen`, empty state               |
+| Student report fetch fails (General)  | “리포트를 불러올 수 없습니다” + backend message                            | `TeacherStudentReportScreen`, error state card          |
+| Student report has no data            | “리포트 데이터가 없습니다” → “No report data found.”                       | `TeacherStudentReportScreen`, empty state               |
+| Student report has no submissions     | “제출한 과제가 없습니다” → “No submitted assignments.”                     | `TeacherStudentReportScreen`, empty state               |
+| Student result fetch fails (Network)  | “네트워크가 불안정합니다” → “Network is unstable.”                         | `TeacherStudentAssignmentDetailScreen`, empty state     |
+| Student result not found              | “학생 결과를 찾을 수 없습니다” → “Student result not found.”               | `TeacherStudentAssignmentDetailScreen`, empty state     |
+| Class creation success                | “수업이 생성되었습니다.” → “Class created.”                                | `TeacherClassesScreen`, Toast                           |
+| Class deletion success                | “{ClassName} 수업이 삭제되었어요” → “{ClassName} class deleted.”           | `TeacherClassesScreen`, Toast                           |
+| Class deletion failure                | “수업 삭제에 실패했어요” → “Failed to delete class.”                       | `TeacherClassesScreen`, Toast                           |
+| PDF upload failure                    | “PDF 업로드 실패: {message}”                                               | `CreateAssignmentScreen`, error banner                  |
+| Assignment creation failure           | “과제 생성 실패: {message}”                                                | `CreateAssignmentScreen`, error banner                  |
+| PDF file too large (>10MB)            | “파일 용량이 너무 큽니다. 최대 10MB까지 업로드 가능합니다.”                | `CreateAssignmentScreen`, file selection error          |
+| Assignment title invalid char         | “'/' 문자는 사용할 수 없어요.” → “'/' character is not allowed.”           | `CreateAssignmentScreen`, title field error             |
+| Invalid question count                | “문제 개수는 1 이상이어야 합니다” → “Question count must be at least 1.”   | `CreateAssignmentScreen`, question count error          |
+| Class not selected warning            | “⚠️ 반을 먼저 선택해주세요” → “Please select a class first.”               | `CreateAssignmentScreen`, student selection area        |
+| No students in selected class         | “해당 반에 학생이 등록되지 않았습니다.” → “No students enrolled in class.” | `CreateAssignmentScreen`, student selection area        |
+| Edit assignment validation fail       | “필수 항목을 모두 입력하고 올바른 형식인지 확인해주세요.”                  | `EditAssignmentScreen`, Alert Dialog                    |
+| Edit assignment missing ID            | “수정할 과제 ID를 찾을 수 없습니다.” → “Assignment ID not found.”          | `EditAssignmentScreen`, Alert Dialog                    |
+| Edit assignment update success        | “과제가 성공적으로 수정되었습니다.”                                        | `EditAssignmentScreen`, Toast                           |
+| Edit assignment update failure        | “과제 수정에 실패했습니다. 인터넷 연결을 확인하세요.”                      | `EditAssignmentScreen`, Toast                           |
+| Assignment deletion success           | “과제가 성공적으로 삭제되었습니다.”                                        | `EditAssignmentScreen`, Toast                           |
+| Assignment deletion failure           | “과제 삭제에 실패했습니다. 인터넷 연결을 확인하세요.”                      | `EditAssignmentScreen`, Toast                           |
+| Network error (general)               | “네트워크가 불안정합니다.”                                                 | `EditAssignmentScreen`, `AssignmentDetailScreen`, Toast |
 
 
 **Student Flow**
 
+| Trigger                                     | Displayed copy (original string → English meaning)                       | Location                                          |
+| ------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------- |
+| Dashboard fetch fails (Network)             | “네트워크가 불안정합니다” → “Network is unstable.”                       | `StudentDashboardScreen`, empty state             |
+| Dashboard has no assignments                | “과제가 없습니다” → “No assignments available.”                          | `StudentDashboardScreen`, empty state             |
+| Recent assignment fetch fails (Network)     | “네트워크가 불안정합니다” → “Network is unstable.”                       | `NoRecentAssignmentScreen`, empty state           |
+| No recent assignment                        | “이어할 과제가 없습니다” → “Nothing to continue.”                        | `NoRecentAssignmentScreen`, empty state           |
+| Completed assignments fetch fails (Network) | “네트워크가 불안정합니다” → “Network is unstable.”                       | `ReportScreen`, empty state                       |
+| No completed assignments                    | “완료한 과제가 없습니다” → “No completed assignments.”                   | `ReportScreen`, empty state                       |
+| Assignment detail fetch fails (Network)     | “네트워크가 불안정합니다.” (Toast)                                       | `AssignmentDetailScreen`, Toast                   |
+| Assignment detail fetch fails (General)     | Backend error message                                                    | `AssignmentDetailScreen`, error card (if no data) |
+| Assignment statistics fetch fails           | “통계를 확인할 수 없습니다” → “Cannot verify statistics.”                | `AssignmentDetailScreen`, error card/Toast        |
+| Incomplete assignment check                 | “아직 모든 문제를 완료하지 못했습니다.” → “All questions not completed.” | `AssignmentDetailScreen`, error card/Toast        |
+| Submission/Recording error                  | Backend error message or “오류가 발생했습니다”                           | `AssignmentDetailScreen`, error card              |
 
-| Trigger | Displayed copy (original string → English meaning) | Location |
-| --- | --- | --- |
-| Student dashboard has no assigned work | “과제가 없습니다” → “No assignments available.” | `StudentDashboardScreen`, empty state |
-| No recent assignment to resume | “이어할 과제가 없습니다” → “Nothing to continue.” | `NoRecentAssignmentScreen`, empty state |
-| Student report has no completed work | “완료한 과제가 없습니다” → “No completed assignments.” | `ReportScreen`, empty state |
-| Assignment detailed report fetch fails | Same messaging as teacher flow: “오류가 발생했습니다” / “알 수 없는 오류” | `AssignmentDetailedResultsScreen`, when accessed by students |
-| Assignment detailed report is empty | “결과가 없습니다” → “No results available.” | `AssignmentDetailedResultsScreen`, empty state |
-| Assignment list fetch failure | Server-supplied error message or fallback error | `StudentDashboardScreen`, `PendingAssignmentsScreen`, error state |
-| Personal assignment questions fetch failure | Server-supplied error message displayed | `AssignmentDetailScreen`, error state |
-| Next question fetch failure (all questions completed) | “모든 문제를 완료했습니다.” → “All questions completed.” | `AssignmentDetailScreen`, completion message |
-| Answer submission API failure | Server-supplied error message or “답변 제출에 실패했습니다.” → “Failed to submit answer.” | `AssignmentDetailScreen`, submission error |
-| Audio recording failure | “음성 녹음에 실패했습니다. 마이크 권한을 확인해주세요.” → “Audio recording failed. Please check microphone permissions.” | `AssignmentDetailScreen`, recording error |
-| Assignment completion API failure | Server-supplied error message or “과제 완료 처리에 실패했습니다.” → “Failed to complete assignment.” | `AssignmentDetailScreen`, completion error |
-| Personal assignment statistics fetch failure | Server-supplied error message or fallback error | `AssignmentDetailScreen`, statistics error |
-| Completed assignments fetch failure | Server-supplied error message displayed | `ReportScreen`, error state |
-| Network timeout during assignment operations | “네트워크 연결 시간이 초과되었습니다. 다시 시도해주세요.” → “Network connection timed out. Please try again.” | Various student screens, error state |
-| Network connection failure during assignment operations | “네트워크 연결을 확인하고 다시 시도해주세요.” → “Please check your network connection and try again.” | Various student screens, error state |
+**Notes**
+
+- The application uses `ErrorMessageMapper` to detect network-related exceptions (timeouts, connection refused, etc.).
+- When a network error is detected, the UI consistently presents "네트워크가 불안정합니다" (Network is unstable) to the user, distinguishing it from logical or server-side errors.
+- For lists (dashboards, results), this message appears in the empty state area.
+- For actions (saving, updating), it typically appears as a Toast message.
 
 ---
 
