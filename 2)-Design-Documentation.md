@@ -393,6 +393,8 @@ Base questions are generated from PDF learning materials via a multi-stage pipel
 
 **Factory instantiation**: Generated questions are persisted via `BaseQuestionFactory.create_question()`, which sets `recalled_num=0` and `base_question=None` to mark them as root nodes in the question chain.
 
+<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/base-flow-iter5.png" width="1000"/>
+
 ### 4.2 Tail Question Generation
 
 Tail (follow-up) questions are dynamically generated in response to student answers using a LangGraph workflow (`backend/submissions/utils/tail_question_generator/generate_questions_routed.py`). The workflow implements a **planner-actor architecture** with rule-based routing to adapt question difficulty and focus based on student performance.
@@ -445,6 +447,9 @@ The LangGraph state machine consists of four nodes:
 
 **Factory instantiation**: Tail questions are stored via `TailQuestionFactory.create_question()`, which inherits `personal_assignment`, `number`, `topic`, and `achievement_code` from the base question, automatically computes the next `recalled_num`, and links via `base_question` foreign key.
 
+<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/tail-flow-iter5.png" width="1000"/>
+
+
 #### 4.2.1 Multimodal Feature Extraction
 
 When a student submits a spoken answer via WAV audio file, the system extracts a 25-dimensional feature vector across three complementary modalities: acoustic, linguistic, and semantic. The orchestration is performed by `extract_all_features()` in `backend/submissions/utils/feature_extractor/extract_all_features.py`, which sequentially invokes Google Cloud Speech-to-Text API for transcription, followed by feature extractors operating on both the audio signal and the resulting transcript.
@@ -495,6 +500,8 @@ The continuous confidence score (pred_cont) is used in the application layer (`b
 `Score < high_thr`: The response indicates low confidence, triggering the tail question generator to probe the student's understanding with a follow-up question (ASK).  
 
 This threshold-based routing enables adaptive questioning: students demonstrating high confidence proceed efficiently through the material, while those showing uncertainty receive additional scaffolding questions to reinforce learning.
+
+<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/inference-flow-iter5.png" width="1000"/>
 
 #### 4.2.3 Training the Confidence Scoring Model
 
@@ -585,7 +592,7 @@ To align generated questions with the Korean 2022 national curriculum standards 
 
 **Integration**: Achievement codes are inferred in `QuestionCreateView.post` before calling `generate_base_quizzes()`, and the codes are passed as context to the question generation prompt. The final codes are stored in the `Question.achievement_code` field for reporting and analytics (enabling teachers to track student performance by curriculum standard).
 
-<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/achievement-pipeline.png" width="1200"/>
+<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/achievement-inference-flow-iter5.png" width="1000"/>
 
 #### 4.3.2 Training the RoBERTa Achievement Classifier
 
