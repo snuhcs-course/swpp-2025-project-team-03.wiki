@@ -410,7 +410,8 @@ The supervised learning pipeline trains an XGBoost gradient boosting regressor t
 
 **Dataset Construction**
 
-Training data is collected from annotated presentation recordings stored as JSON label files (*_presentation.json) containing both extracted features and human-assigned grades. The dataset is partitioned into training and validation splits via directory structure (train/ and valid/). Each sample is filtered to exclude recordings with word_cnt = 0 (preventing division-by-zero in ratio computations) and samples with any missing feature values, ensuring data quality. Human evaluators assigned grades on an 8-point scale: {A+: 8, A0: 7, B+: 6, B0: 5, C+: 4, C0: 3, D+: 2, D0: 1}, which serve as continuous regression targets.
+Training data is collected from annotated presentation recordings stored as JSON label files (*_presentation.json) containing both extracted features and human-assigned grades. The dataset is partitioned into training and validation splits via directory structure (train/ and valid/). Each sample is filtered to exclude recordings with word_cnt = 0 (preventing division-by-zero in ratio computations) and samples with any missing feature values, ensuring data quality. Human evaluators assigned grades on an 8-point scale: {A+: 8, A0: 7, B+: 6, B0: 5, C+: 4, C0: 3, D+: 2, D0: 1}, which serve as continuous regression targets.  
+More details about the original dataset can be found in [9.1 Public Speech Dataset](#91-public-speech-dataset).
 
 **Model Architecture**
 
@@ -456,8 +457,6 @@ The continuous confidence score (pred_cont) is used in the application layer (ba
 Score ≥ high_thr: The response is considered sufficiently confident. Depending on correctness, the system either moves to the next base question (ONLY_CORRECT) or generates an easier clarification question.
 Score < high_thr: The response indicates low confidence, triggering the tail question generator to probe the student's understanding with a follow-up question (ASK).
 This threshold-based routing enables adaptive questioning: students demonstrating high confidence proceed efficiently through the material, while those showing uncertainty receive additional scaffolding questions to reinforce learning.
-
-More details about the dataset can be found in [9.1 Public Speech Dataset](#91-public-speech-dataset).
 
 ### 4.4 Base Question Generation
 
