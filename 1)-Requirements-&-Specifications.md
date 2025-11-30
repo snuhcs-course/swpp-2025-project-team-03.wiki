@@ -787,9 +787,9 @@ As a registered student, I can continue an assignment that I previously started,
 
 **Operational Metrics**
 - Track request latency and error rates via Django logs (exported weekly).
-- STT transcription quality reviewed on sampled submissions; manual regrading for disputes.
+- STT transcription quality reviewed on sampled submissions.
 - Tail-question latency monitored per request to keep total answer submission under 15 seconds.
-- Incident log maintained in project wiki (includes root-cause notes and follow-up tasks).
+- Bug reports maintained in Github Issues.
 
 ---
 
