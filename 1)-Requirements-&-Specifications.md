@@ -16,8 +16,8 @@
 - [7. Non-Functional Requirements](#7-Non-Functional-Requirements)
 - [8. User Interface Requirements](#8-User-Interface-Requirements)
   - [Wireframes](#Wireframes)
-  - [Failure Cases](#Failure-cases)
   - [Key Screens Overview](#Key-Screens-Overview)
+  - [Failure Cases](#Failure-cases)
 - [9. Data Governance & Ethics](#9-data-governance--ethics)
 - [10. Release & QA Checklist](#10-release--qa-checklist)
 
@@ -416,8 +416,25 @@ As a registered student, I can continue an assignment that I previously started,
 **Student Wireframe**
 [![student wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/student-wireframe.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/student-wireframe.png)
 
+---
 
+### Key Screens Overview
+- **Onboarding**: Role selection (student/teacher), sign-up/login.  
+- **Settings**: Notifications, language, help, app info.  
+- **Teacher**:  
+  - **Landing & Sign-Up**: Teachers register and access their dashboard.
+  - **Dashboard**: Overview of classes, quizzes, and student progress.
+  - **Quiz Management**: Create, edit, or delete quizzes.
+  - **Student Monitoring**: View student details, performance.
+  - **Reports**: Check class-wide insights and learning trends.
+- **Student**:  
+  - **Landing & Sign-Up**: Users enter the app and create an account as a student.
+  - **Dashboard**: Main hub showing quizzes, progress, and quick navigation.
+  - **Quiz Details & Start**: View quiz info and begin solving.
+  - **Recording & Results**: Answers are recorded and results shown with basic analytics.
+  - **Reports & Profile**: Students can track performance trends and edit personal settings.  
 
+---
 
 ### Risk Management & Dealing Failure Cases 
 The application provides user-friendly messages in all error scenarios. Backend APIs return structured error responses with Korean messages (e.g., "과제 목록 조회 중 오류가 발생했습니다" for assignment list fetch failures). Frontend ViewModels catch exceptions from Repository layers and display error messages to users. When network errors occur (timeout, connection failure), the frontend displays guidance such as "네트워크 연결을 확인하고 다시 시도해주세요" (Please check your network connection and try again).
@@ -501,24 +518,6 @@ Database operations are protected using Django's `transaction.atomic()` decorato
 | Completed assignments fetch failure | Server-supplied error message displayed | `ReportScreen`, error state |
 | Network timeout during assignment operations | “네트워크 연결 시간이 초과되었습니다. 다시 시도해주세요.” → “Network connection timed out. Please try again.” | Various student screens, error state |
 | Network connection failure during assignment operations | “네트워크 연결을 확인하고 다시 시도해주세요.” → “Please check your network connection and try again.” | Various student screens, error state |
-
----
-
-### Key Screens Overview
-- **Onboarding**: Role selection (student/teacher), sign-up/login.  
-- **Settings**: Notifications, language, help, app info.  
-- **Teacher**:  
-  - **Landing & Sign-Up**: Teachers register and access their dashboard.
-  - **Dashboard**: Overview of classes, quizzes, and student progress.
-  - **Quiz Management**: Create, edit, or delete quizzes.
-  - **Student Monitoring**: View student details, performance.
-  - **Reports**: Check class-wide insights and learning trends.
-- **Student**:  
-  - **Landing & Sign-Up**: Users enter the app and create an account as a student.
-  - **Dashboard**: Main hub showing quizzes, progress, and quick navigation.
-  - **Quiz Details & Start**: View quiz info and begin solving.
-  - **Recording & Results**: Answers are recorded and results shown with basic analytics.
-  - **Reports & Profile**: Students can track performance trends and edit personal settings.  
 
 ---
 
