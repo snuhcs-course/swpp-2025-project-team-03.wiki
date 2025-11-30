@@ -47,11 +47,11 @@
 | 3.1     | 2025-11-09 | Added detailed architecture, data flow, and DevOps specifications |
 | 3.2     | 2025-11-11 | Added Testing Plan                                                |
 | 3.3     | 2025-11-15 | Added Risk Mitigation & Update Architecture, ERD, WireFrame       |
-| 3.4     | 2025-11-16 | Upadate Testing Plan                                              |
-| 3.5     | 2025-11-20 | Update system architecture description & typo                     |
-| 3.6     | 2025-11-26 | Update ERD & API Overview                                         |
-| 3.7     | 2025-11-29 | Added AI Feature Pipeline                                         |
-
+| 4.1     | 2025-11-16 | Upadate Testing Plan                                              |
+| 4.2     | 2025-11-20 | Update system architecture description & typo                     |
+| 4.3     | 2025-11-26 | Update ERD & API Overview                                         |
+| 4.4     | 2025-11-29 | Added AI Feature Pipeline                                         |
+| 4.5     | 2025-11-30 | Restructure AI Feature Pipeline & update test results             |
 ---
 
 ## 2. System Design
