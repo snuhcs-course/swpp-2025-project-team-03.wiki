@@ -1,5 +1,3 @@
-# Setup Guide
-
 ### Environment Requirements
 
 - **Backend**: Django (Python 3.8+)
