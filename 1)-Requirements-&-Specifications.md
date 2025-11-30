@@ -779,12 +779,11 @@ As a registered student, I can continue an assignment that I previously started,
 - **Privacy & Compliance**: Voice and transcript data stored in PostgreSQL/S3; retention window configurable via admin scripts with S3 policy.
 - **Observability**: Django structured logging to stdout; log aggregation/alerting TBD (currently manual tail and Sentry backlog item).
 - **Accessibility**: UI follows Material accessibility guidelines; backend returns localized error messages (KR) where applicable.
-- **Internationalization**: Current locale support KR/en-US; additional locales planned through resource bundles.
 - **Device Support**: Android API 26+ (phones/tablets); handles intermittent connectivity with local caching of assignments.
 - **Load Capacity**: Increase concurrency by running Gunicorn with multiple worker processes.
 - **Resilience**: S3 interactions wrapped in try/except with user-facing fallbacks; no circuit breaker yet.
-- **Maintainability**: Django ORM migrations; OpenAPI (drf-yasg) generated docs; API versioning policy to be formalized before next major release.
-- **Data Store**: PostgreSQL 15 for transactional data; AWS S3 for PDFs/audio; Redis not yet in use.
+- **Maintainability**: Django ORM migrations; OpenAPI (drf-yasg) generated docs.
+- **Data Store**: PostgreSQL 15 for transactional data; AWS S3 for PDFs; Redis not yet in use.
 
 **Operational Metrics**
 - Track request latency and error rates via Django logs (exported weekly).
