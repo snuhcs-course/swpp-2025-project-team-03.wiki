@@ -21,8 +21,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Feat network error handling logic in all frontend codes
+- 🔧 Today: Upgrade network error handling logic & fix handling logic error
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -58,8 +58,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Update UAT steps
+- 🔧 Today: Feat network error handling logic in all frontend codes
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -95,8 +95,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Set UAT steps for "Teacher accesses student's statistics and reports"
+- 🔧 Today: Update UAT steps 
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -133,7 +133,7 @@
 ### 👤 Junyoung An
 
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Set UAT steps for "Teacher accesses student's statistics and reports"
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -170,7 +170,7 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
+- ✅ Yesterday: Apply factory pattern on backend code
 - 🔧 Today: None
 - ⚠ Blockers: None
 
@@ -207,8 +207,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fix special character problem issue
+- 🔧 Today: Apply factory pattern on backend code
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -244,8 +244,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Apply builder pattern in frontend code
+- 🔧 Today: Fix special character problem issue
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -281,8 +281,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fix teacherDashboardScreen ui (re-design)
+- 🔧 Today: Apply builder pattern in frontend code
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -318,8 +318,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Feat delete class api & delete UI on class Card
+- 🔧 Today: Fix teacherDashboardScreen ui (re-design)
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -355,8 +355,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fix bug on bottom layout & Refactor network settings
+- 🔧 Today: Feat delete class api & delete UI on class Card
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -392,8 +392,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Refactor Teacher side Screens
+- 🔧 Today: Fix bug on bottom layout & Refactor network settings
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -429,8 +429,8 @@
 
 ### 👤 Junyoung An
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Refactor frontend un using models & delete feedbacks app in backend
+- 🔧 Today: Refactor Teacher side Screens
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
@@ -467,7 +467,7 @@
 ### 👤 Junyoung An
 
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Refactor frontend un using models & delete feedbacks app in backend
 - ⚠ Blockers: None
 
 ### 👤 Suhan Jang
