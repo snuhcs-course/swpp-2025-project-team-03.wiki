@@ -72,7 +72,7 @@
 - **Secrets Management**: Environment variables via `.env`; migration to a managed secrets store is on the roadmap.
 - **CI/CD**: GitHub Actions handles format checks and automatically triggers deployments; server code is updated over SSH/rsync and the backend is restarted.
 
-![architecture-iter5](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/architecture-iter5.png)
+![architecture-iter5-2](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/architecture-iter5-2.png)
 
 #### Runtime Components
 
