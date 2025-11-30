@@ -484,11 +484,11 @@ The extracted 25-dimensional feature vector is fed into a pre-trained XGBoost (v
 2. **Feature alignment**: The 25 features are arranged into a pandas DataFrame with columns ordered according to `FEATURE_COLUMNS` (the exact sequence used during training), ensuring input schema consistency.
 3. **Regression prediction**: XGBoost predicts a continuous score `pred_cont` ∈ [1, 8], which is rounded to the nearest integer `pred_rounded` and clipped to the valid range.
 4. **Grade mapping**: The rounded score is mapped to a letter grade via the rule: `A` (7-8), `B` (5-6), `C` (3-4), `D` (1-2).
-5. **Output**: A dictionary `{pred_cont, pred_rounded, pred_letter}` is returned for downstream routing decisions.
+5. **Output**: A predicted confidence score is returned for downstream routing decisions.
 
 The model exploits gradient-boosted decision trees to capture nonlinear interactions among acoustic, linguistic, and semantic features, achieving inference **latency < 0.4 seconds** (excluding feature extraction). The joblib-serialized model is loaded once per server lifetime and cached in memory for efficiency.
 
-<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/inference-flow-iter5.png" width="1000"/>
+<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/inference-flow-iter5.png" width="800"/>
 
 **Inference and Confidence Threshold**
 
