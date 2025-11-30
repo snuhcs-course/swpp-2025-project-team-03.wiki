@@ -136,28 +136,392 @@ The four-category scheme also improves interpretability and actionability. Rathe
 ### A. Key Stories
 
 **As a registered teacher user, I can create a new class with a title, subject, and description, and enroll students into the class, so that I can organize enrolled students and assignments separately by class.**
+
 <details>
 <summary>Acceptance Criteria</summary>
+
+**Step 1: Navigate to class creation screen**
+
+- **Given:** Teacher is on home screen or class screen (수업 탭)
+- **When:** Teacher touches "+수업 생성하기" or "+수업 생성" button
+- **Then:** Teacher moves to "수업 생성" screen
+
+**Step 2: Fill in class information**
+
+- **Given:** Teacher is on "수업 생성" screen
+- **When:** Required fields (class name, subject) are empty
+- **Then:** "수업 생성" button is disabled
+
+- **Given:** Teacher is on "수업 생성" screen
+- **When:** All required fields (class name and subject) are filled in properly (description field is optional)
+- **Then:** "수업 생성" button is enabled
+
+**Step 3: Create the class**
+
+- **Given:** Teacher is on "수업 생성" screen and "수업 생성" button is enabled
+- **When:** Teacher clicks "수업 생성" button
+- **Then:** Teacher moves to class screen (수업 탭) and a new class card matching the entered information is displayed
+
+**Step 4: Access student management**
+
+- **Given:** Teacher is on class screen (수업 탭)
+- **When:** Teacher touches "학생 상세" button on the newly created class card
+- **Then:** Teacher moves to "학생 관리" screen, "학생 등록" and "학생 삭제" buttons are displayed
+
+**Step 5: Open student enrollment**
+
+- **Given:** Teacher is on "학생 관리" screen
+- **When:** Teacher touches "학생 등록" button
+- **Then:** Bottom sheet appears and it shows student users not yet enrolled in that class
+
+- **Given:** Teacher is on bottom sheet
+- **When:** Teacher enters non-existent student name or email on the search field
+- **Then:** No student matches, list is empty
+
+- **Given:** Teacher is on bottom sheet
+- **When:** Teacher enters existing student name or email (or part of that string) on the search field
+- **Then:** Student matches, list showing matched student(s)
+
+**Step 6: Enroll students**
+
+- **Given:** Teacher is on the bottom sheet, list is not empty
+- **When:** Teacher clicks one of the checkboxes to the right of the student name and touches "등록" button
+- **Then:** Bottom sheet is closed and student card with the selected name appears, the number of students displayed on the screen increases by one
+
+- **Given:** Teacher is on the bottom sheet, at least two students are on the list
+- **When:** Teacher clicks multiple checkboxes and touches "등록" button
+- **Then:** Bottom sheet is closed and student cards with selected names appear, the number of students displayed on the screen increases by number of selected students
+
+- **Given:** Teacher is on the bottom sheet
+- **When:** Teacher touches "취소" button
+- **Then:** Bottom sheet is closed and nothing changes
+
+- **Given:** Teacher is on the bottom sheet
+- **When:** Teacher selects no students on the list
+- **Then:** "등록" button is disabled
+
 </details>
 
 **As a registered teacher user who manages a class, I can upload a PDF learning material and generate a quiz assignment from it, so that enrolled students can view and take the quiz.**
+
 <details>
 <summary>Acceptance Criteria</summary>
+
+**Step 1: Fill in assignment basic information**
+
+- **Given:** Teacher is on the "과제 생성" screen. At least one class with enrolled students exists.
+- **When:** Teacher selects a class with enrolled students, chooses a valid grade and subject, and enters a non-empty title and description.
+- **Then:** Selected class, grade, and subject are displayed in their fields. The title and description are displayed as entered. No error messages are shown for these fields.
+
+- **Given:** Teacher is on the "과제 생성" screen.
+- **When:** Teacher types an assignment title that includes the character "/" in the "과제 제목" field.
+- **Then:** An error message "'/' 문자는 사용할 수 없어요." appears below the "과제 제목" field, and the "/" character is automatically removed from the input.
+
+**Step 2: Set due date**
+
+- **Given:** Teacher is on the "과제 생성" screen. Due date field is empty. Other required fields (title, class, grade, subject, description, PDF, question count, assignment target) are already valid.
+- **When:** Teacher taps the "마감일" field, selects valid date in the date picker, then selects valid time in the time picker and taps "확인". Note that "마감일" should be future.
+- **Then:** The date/time pickers close. The "마감일" field shows the selected value in YYYY-MM-DD HH:MM format.
+
+- **Given:** Teacher has opened the due date picker (date picker and/or time picker).
+- **When:** Teacher tries to select a past date (e.g., yesterday) or selects a time earlier than the current time for today and taps "확인".
+- **Then:** Past dates (e.g., yesterday) are disabled and cannot be selected. Past times are not accepted: the value is not saved and either the confirm action is blocked or an error is shown so that only a future time can be set.
+
+- **Given:** All other required fields (title, class, grade, subject, description, PDF, question count, assignment target) are valid. The due date field is still empty.
+- **When:** Teacher closes the date/time picker without selecting a valid date and time, leaving the "마감일" field empty.
+- **Then:** The "마감일" field continues to show the placeholder "날짜와 시간을 선택하세요." The "과제 생성" button remains disabled, and the assignment cannot be created until a due date is set.
+
+**Step 3: Upload PDF material**
+
+- **Given:** Teacher is on the "과제 생성" screen. No PDF is selected yet.
+- **When:** Teacher taps the "파일 선택" button in the "PDF 자료 업로드 (필수)" section and selects a valid PDF from the file picker.
+- **Then:** The file picker closes. Under "선택된 파일 (1개)" the file name and size are displayed. This file is stored as the PDF to upload for the assignment.
+
+- **Given:** Teacher has opened the file picker from the "파일 선택" button.
+- **When:** Teacher selects a PDF file whose size exceeds the maximum allowed upload limit (10MB).
+- **Then:** The file picker closes. A red warning box appears under the button with the message "파일 용량이 너무 큽니다. 최대 10MB까지 업로드 가능합니다." The file is not selected, and the PDF field remains empty/invalid.
+
+- **Given:** Teacher has opened the file picker.
+- **When:** Teacher selects a file that is not in PDF format (e.g., a Word document, image file) from the file picker.
+- **Then:** The non-PDF file either does not appear as a selectable PDF option or, if selected, does not get added to the "선택된 파일" list. Only PDF files are effectively accepted.
+
+- **Given:** Title, class, grade, subject, description, due date, question count, assignment target are all valid. No PDF is selected.
+- **When:** Teacher leaves the PDF upload section without choosing any file, or removes any previously selected file so that no file remains selected.
+- **Then:** The "PDF 자료 업로드 (필수)" section shows only the "파일 선택" button and no "선택된 파일" entry. The "과제 생성" button stays disabled because the required PDF has not been selected.
+
+**Step 4: Set question count**
+
+- **Given:** A valid PDF is selected. The "문제 개수" field currently contains a valid positive integer (e.g., 5).
+- **When:** Teacher keeps the default value or edits the "문제 개수" field so that it contains a positive integer.
+- **Then:** The "문제 개수" field shows a positive integer (e.g., 5).
+
+- **Given:** A valid PDF is selected. The "문제 개수" field has a default value or is empty.
+- **When:** Teacher enters 0 or a negative number, or attempts to enter non-numeric characters into the "문제 개수" field.
+- **Then:** Non-numeric characters are blocked or ignored so that only digits remain. If the resulting value is 0 or negative and the teacher tries to create the assignment, validation fails and an error such as "문제 개수는 1 이상이어야 합니다" is shown.
+
+**Step 5: Assign to students**
+
+- **Given:** All required fields (title, class, grade, subject, description, due date, PDF, question count) are valid, and the selected class has enrolled students.
+- **When:** Teacher leaves the assignment target as "전체 학생에게 배정" without changing the radio button selection.
+- **Then:** "전체 학생에게 배정" remains selected. The assignment will be given to all students in the selected class.
+
+- **Given:** All required fields are valid and the selected class has multiple enrolled students. The current selection is "전체 학생에게 배정".
+- **When:** Teacher switches the radio button to "선택한 학생에게만 배정", then uses the student list to toggle "전체 선택" and to check or uncheck individual students.
+- **Then:** When "선택한 학생에게만 배정" is selected, a student list for the class is displayed with an "전체 선택" checkbox and individual student checkboxes. "전체 선택" toggles all students; individual checkboxes reflect the teacher's final selection.
+
+- **Given:** All required fields are valid. The selected class has no enrolled students. The "선택한 학생에게만 배정" radio button is selected.
+- **When:** Teacher opens or views the student selection section for the selected class.
+- **Then:** A message "해당 반에 학생이 등록되지 않았습니다." is displayed. No student checkbox list is rendered.
+
+**Step 6: Create assignment**
+
+- **Given:** All required fields listed in Test Data are filled correctly. The PDF content is consistent with the selected grade and subject. The "과제 생성" button is enabled.
+- **When:** Teacher submits the form by tapping the "과제 생성" button.
+- **Then:** The "과제 생성" button enters a loading state or becomes disabled. A loading indicator and a progress UI such as "PDF 업로드 중..." are shown. A valid request is sent to the server. On success, the teacher is taken to the assignment detail screen and sees a success message.
+
+- **Given:** Class, grade, subject, description, due date, question count, assignment target, and PDF are all valid. Only the title field is empty.
+- **When:** Teacher attempts to submit the assignment while the title field is empty.
+- **Then:** The "과제 생성" button stays disabled and cannot be tapped.
+
 </details>
 
 **As a registered student user enrolled in the class, I can start a conversational quiz sessions and submit my spoken answers, so that my submission is recorded and I can receive AI-generated follow-up questions tailored to my weak areas.**
+
 <details>
 <summary>Acceptance Criteria</summary>
+
+**Step 1: View assignment**
+
+- **Given:** The user logged in as student, and is on main activity. Unstarted assignment with 2 base questions is assigned to the student.
+- **When:** Student touches unstarted assignment.
+- **Then:** Student moves to detailed assignment screen, showing title and corresponding subject, class, end date, and content.
+
+**Step 2: Start assignment**
+
+- **Given:** The user is on detailed assignment screen.
+- **When:** Student touches "과제 시작" button.
+- **Then:** Student moves to assignment screen, showing "질문 1" and the question's content.
+
+**Step 3: Attempt to submit before recording**
+
+- **Given:** The user is on first base question assignment screen.
+- **When:** Student touches grey colored "음성 답안 제출하기" button.
+- **Then:** Nothing happens, as the button is disabled.
+
+**Step 4: Start recording**
+
+- **Given:** The user is on first base question assignment screen. The device's microphone (audio recording) permission is enabled.
+- **When:** Student touches "녹음 시작" button.
+- **Then:** "녹음 시작", "건너뛰기" buttons disappear. "녹음 중지" button and "녹음 중... {time}/01:00" text are shown. {time} is showing the time passed since clicking button.
+
+**Step 5: Attempt to submit during recording**
+
+- **Given:** The user is on first base question assignment screen, and the "녹음 시작" button is pressed.
+- **When:** Student touches grey colored icon&text "음성 답안 제출하기" button.
+- **Then:** Nothing happens, as the button is disabled.
+
+**Step 6: Stop recording**
+
+- **Given:** The user is on first base question assignment screen, and the "녹음 시작" button is pressed.
+- **When:** Student speaks the test data (speech shorter than 1 min speaking wrong answer, ex "잘 모르겠습니다"), and presses "녹음 중지".
+- **Then:** "녹음 중지" button and "녹음 중... {time}/01:00" text disappear. "다시 녹음하기" button, "다시 듣기" icon and "녹음 완료 {time}" text are shown. "음성 답안 제출하기" button's color is changed to black icon, white text. {time} shows the length of test data speech.
+
+**Step 7: Playback recording**
+
+- **Given:** The user is on first base question assignment screen, and the "녹음 중지" button is pressed. Device's media volume is not muted.
+- **When:** Student touches "다시 듣기" icon.
+- **Then:** Recorded speech is played.
+
+**Step 8: Submit answer**
+
+- **Given:** The user is on first base question assignment screen, and the "녹음 중지" button is pressed.
+- **When:** Student touches "음성 답안 제출하기" button.
+- **Then:** "채점 중" loading overlay is enabled. After few seconds, it moves to "틀렸습니다" result screen with "꼬리질문으로 넘어가기" button.
+
+**Step 9: Move to tail question**
+
+- **Given:** The user is on first base question assignment result screen.
+- **When:** Student touches "꼬리질문으로 넘어가기" button.
+- **Then:** Student moves to assignment screen, showing "꼬리 질문 1-1" and the generated tail question's content.
+
+**Step 10: Recording timeout**
+
+- **Given:** The user is on 1-1 tail question assignment screen.
+- **When:** Student touches "녹음 시작" button and waits for 1 minute.
+- **Then:** When 1 minute is passed, the "녹음 중지" button and "녹음 중... {time}/01:00" text disappear. "다시 녹음하기" button, "다시 듣기" icon and "녹음 완료 {time}" text are shown. "음성 답안 제출하기" button's color is changed to black icon, white text. {time} shows the length of test data speech.
+
+**Step 11: Skip question**
+
+- **Given:** The user is on 1-1 tail question assignment screen.
+- **When:** Student touches "건너뛰기" button.
+- **Then:** "채점 중" loading overlay is enabled. After few seconds, it moves to "문제를 건너뛰었습니다" result screen with "꼬리질문으로 넘어가기" button.
+
+**Step 12: Navigate to home**
+
+- **Given:** The user is on 1-1 tail question assignment result screen.
+- **When:** Student touches "홈" Navigation.
+- **Then:** Student moves to main activity.
+
+**Step 13: Resume assignment**
+
+- **Given:** The user is on main activity.
+- **When:** Student touches "이어하기" Navigation.
+- **Then:** Student moves to most recently submitted assignment's detailed assignment screen, which is assignment submitted in this UAT.
+
+**Step 14: Continue assignment**
+
+- **Given:** The user is on detailed assignment screen.
+- **When:** Student touches "과제 시작" button.
+- **Then:** Student moves to assignment screen, showing "꼬리 질문 1-2" and the generated tail question's content.
+
+**Step 15: Progress through questions**
+
+- **Given:** The user is on 1-2 tail question assignment screen.
+- **When:** Student touches "건너뛰기" button, "꼬리질문으로 넘어가기" button, and "건너뛰기" button again.
+- **Then:** Student moves to "문제를 건너뛰었습니다" result screen with "다음 문제" button. "진행률" progress bar's UI and text is changed to 50%.
+
+**Step 16: Move to next base question**
+
+- **Given:** The user is on tail question assignment "문제를 건너뛰었습니다" result screen with "다음 문제" button.
+- **When:** Student touches "다음 문제" button.
+- **Then:** Student moves to assignment screen, showing "질문 2" and the second base question's content. "진행률" progress bar's UI and text is changed to 50%.
+
 </details>
 
 **As a registered student user enrolled in the class, I can review my completed assignment and view the report, so that I can understand which questions I answered correctly or incorrectly.**
+
 <details>
 <summary>Acceptance Criteria</summary>
+
+**Step 1: View learning report**
+
+- **Given:** Student is logged in but has no completed assignments.
+- **When:** Student taps the "학습 리포트" tab at the bottom.
+- **Then:** The "학습 리포트" screen is displayed. "완료한 과제가 없습니다" message and icon are displayed. Assignment list is empty.
+
+- **Given:** Student is logged in and at least one completed assignment exists.
+- **When:** Student launches the app, logs in, and taps the "학습 리포트" tab in the bottom navigation bar.
+- **Then:** The "학습 리포트" screen is displayed. Completed assignment list is loaded. Each assignment card displays assignment title, submission date, and number of questions.
+
+**Step 2: View detailed results**
+
+- **Given:** On "학습 리포트" screen, there is a completed assignment in the list.
+- **When:** Student taps the "리포트 보기" button on the assignment card.
+- **Then:** Student navigates to the detailed results screen. Assignment title and "리포트" text are displayed in the header.
+
+**Step 3: Navigate back and view loading**
+
+- **Given:** From Step 2, the detailed results screen is displayed.
+- **When:** Student taps the back button.
+- **Then:** Student returns to the "학습 리포트" screen. Previous screen state is maintained.
+
+- **Given:** From Step 2, the detailed results screen is displayed.
+- **When:** Student waits until the screen loads.
+- **Then:** Loading indicator is displayed, and after data loading completes, the following information is shown: "총 문제" card displays the actual number of questions, "점수" card displays the actual score, "문제별 상세 결과" section is displayed.
+
+**Step 4: Review question details**
+
+- **Given:** From Step 3, the detailed results by question are displayed.
+- **When:** Student checks each question card.
+- **Then:** Each question card displays the following information: Question number (e.g., "문제 1"), Correct/Incorrect badge (correct: green, incorrect: red), Question content, "내 답변" section (answer entered by student), "정답" section (correct answer content), "해설" section (explanation content, if available).
+
+**Step 5: Expand tail questions**
+
+- **Given:** From Step 4, when Question 1 has follow-up questions.
+- **When:** Student taps the "꼬리질문 펼치기" button on Question 1 card.
+- **Then:** Follow-up questions are expanded and displayed. Each follow-up question displays question number, correct/incorrect badge, question content, student answer, correct answer, and explanation. Button text changes to "꼬리질문 접기".
+
+**Step 6: Collapse tail questions**
+
+- **Given:** From Step 5, when follow-up questions are expanded.
+- **When:** Student taps the "꼬리질문 접기" button.
+- **Then:** Follow-up questions are collapsed and hidden. Button text changes to "꼬리질문 펼치기".
+
 </details>
 
 **As a registered teacher user who manages the class, I can access each enrolled student's statistics and reports based on Korean curriculum standards, so that I can assess their understandings and identify weak areas.**
+
 <details>
 <summary>Acceptance Criteria</summary>
+
+**Step 1: Navigate to report screen**
+
+- **Given:** A registered teacher account exists. The user is logged in as teacher. Main(TeacherDashboard) screen is displayed.
+- **When:** Teacher touches the "리포트" button on the bottom navigation bar.
+- **Then:** Teacher moves to report screen. Loading indicator is displayed. The "성취기준 리포트" screen is displayed.
+
+**Step 2: View class and student list**
+
+- **Given:** Students are enrolled in the class. The user is on "성취기준 리포트" screen.
+- **When:** Teacher waits until the loading completes on "성취기준 리포트" screen.
+- **Then:** After successful loading, the class dropdown and student list are visible on "성취기준 리포트" screen.
+
+**Step 3: View student report**
+
+- **Given:** A student did the assignment of the class. The student is on the student list.
+- **When:** Teacher touches the "리포트 보기" button on student's card.
+- **Then:** Teacher moves to "리포트" screen. Loading indicator is displayed. The summary stats are displayed correctly.
+
+**Step 4: View achievement standard analysis**
+
+- **Given:** Teacher is on student's "리포트" screen, who did the assignment of the class. An analysis of the student's assignment performance by achievement standard is performed.
+- **When:** Teacher scrolls down to the "성취기준별 분석" section.
+- **Then:** The specific standard (e.g., 6수02-01) card is displayed with its description, accuracy graph (0.0%), and question count (10). The report count is displayed next to the right of the "성취기준 별 분석" section.
+
+**Step 5: Navigate back**
+
+- **Given:** Teacher is on student's "리포트" screen, who did the assignment of the class.
+- **When:** Teacher touches the arrow pointing to the left at the top left of the screen.
+- **Then:** After successful loading, the class dropdown and student list are visible on "성취기준 리포트" screen.
+
+**Step 6: View report for student without submissions**
+
+- **Given:** A student is on the student list. The student didn't do the assignment of the class.
+- **When:** Teacher touches the "리포트 보기" button on the student's card.
+- **Then:** Teacher moves to "리포트" screen. Loading indicator is displayed. The summary stats are displayed correctly. The summary stats are all 0. And the message "제출한 과제가 없습니다" is displayed under the "성취기준 별 분석" section.
+
+**Step 7: View assignment detail - completed and unstarted**
+
+- **Given:** A registered teacher account exists. The user logged in as teacher. Main(TeacherDashboard) screen is displayed. An assignment card is displayed under the "모든 과제" section. One student did an assignment. Another one didn't do the assignment.
+- **When:** Teacher touches the assignment card.
+- **Then:** Teacher moves to "과제 상세" screen. Loading indicator is displayed under the "학생별 결과" section. After successful loading the student status cards are displayed. On the status card of the student who did the assignment, The status is clearly marked as "완료"(in green). And the submitted time and score are displayed. On the status card of the student who didn't do the assignment The status is clearly marked as "미시작"(in orange). And the submitted time and score are not displayed.
+
+**Step 7-2: View assignment detail - in progress and unstarted**
+
+- **Given:** A registered teacher account exists. The user logged in as teacher. Main(TeacherDashboard) screen is displayed. An assignment card is displayed under the "모든 과제" section. One student started an assignment but not finished. Another one didn't do the assignment.
+- **When:** Teacher touches the assignment card.
+- **Then:** Teacher moves to "과제 상세" screen. Loading indicator is displayed under the "학생별 결과" section. After successful loading the student status cards are displayed. On the status card of the student who started the assignment but not finished, The status is clearly marked as "진행 중"(in orange). And the recent examination time(최근 응시) and score are displayed. On the status card of the student who didn't do the assignment, The status is clearly marked as "미시작"(in orange). And the submitted time and score are not displayed.
+
+**Step 8-1: View detailed assignment results for completed student**
+
+- **Given:** Teacher is on "과제 상세" screen. One student did an assignment. Another one didn't do the assignment. Student who did the assignment is under the "학생별 결과" section.
+- **When:** Teacher touches the status card of the student who did the assignment. The status card is under the "학생별 결과" section.
+- **Then:** Teacher moves to "과제 결과" screen. Loading indicator is displayed under the "문제별 상세 결과" section. After successful loading the question cards are displayed. On "과제 결과" screen, statistics for the assignment of the student who did it is displayed. Percentage of correct answers, Average score, the time required, and the submission time also are displayed. Under "문제별 상세 결과" section, the question cards are displayed.
+
+**Step 8-2: Attempt to view results for unstarted student**
+
+- **Given:** Teacher is on "과제 상세" screen. One student did an assignment. Another one didn't do the assignment. Student who didn't do the assignment is under the "학생별 결과" section.
+- **When:** Teacher touches the status card of the student who didn't do the assignment. The status card is under the "학생별 결과" section.
+- **Then:** The message "아직 과제를 시작하지 않았습니다" appears below in the form of toast.
+
+**Step 8-3: View detailed assignment results for in-progress student**
+
+- **Given:** Teacher is on "과제 상세" screen. One student started an assignment but not finished. Another one didn't do the assignment. Student who started the assignment but not finished is under the "학생별 결과" section.
+- **When:** Teacher touches the status card of the student who started the assignment but not finished. The status card is under the "학생별 결과" section.
+- **Then:** Teacher moves to "과제 결과" screen. Loading indicator is displayed under the "문제별 상세 결과" section. After successful loading the question cards are displayed. On "과제 결과" screen, the student's statistics for the assignment "생성 테스트", percentage of correct answers, Average score, and the submission time are displayed. Under "문제별 상세 결과" section, the question cards are displayed. On the question card, the question, correctness, the student's response to it, the model answer, and the explanation is displayed.
+
+**Step 9: Expand tail questions**
+
+- **Given:** Teacher is on student's "과제 결과" screen. The student did the assignment. The student answered all the tail questions.
+- **When:** Teacher touches the "꼬리질문 펼치기" toggle button on the question card.
+- **Then:** The question card is expanded including the tail question at the bottom. The tail question, correctness, the student's response to it, the model answer, and the explanation is displayed on the expanded tail question card.
+
+**Step 10: Collapse tail questions**
+
+- **Given:** Teacher is on student's "과제 결과" screen. The student did the assignment. The student answered all the tail questions. And the question card is expanded.
+- **When:** Teacher touches the "꼬리질문 접기" button under the expanded question card.
+- **Then:** The question card is compressed to its original size.
+
 </details>
 
 ### B. Common
@@ -173,6 +537,27 @@ As a registered user (either teacher or student), I can view my profile so that 
 - Then the page displays the user's name, email, and role
 
 ### Account
+
+**User Story:**
+As a new user, I can sign up using my email, password, and role (teacher or student), so that I can register my data to the service and start VoiceTutor.
+
+**Acceptance Criteria:**
+- Given the user is on the login screen
+- When the user taps the "계정 만들기" (Sign Up) button
+- Then the app navigates to the sign-up screen
+- And the screen displays input fields for role, email, and password
+- When the user fills in all required fields and taps the "회원가입" (Sign Up) button
+- Then the user account is created successfully
+- And the user is automatically signed in and redirected to the main dashboard screen
+
+**User Story:**
+As a registered user, I can sign in using my email and password, so that I can access the app securely and resume my activities based on my role (teacher or student).
+
+- Given the user already has a registered account
+- And is on the login screen
+- When the user enters a valid email and password and taps the "로그인" (Sign In) button
+- Then the user is authenticated successfully
+- And navigated to the appropriate dashboard based on their role (teacher or student)
 
 **User Story:**
 As a registered user (either teacher or student), I can log out of my account so that I can securely end my session and prevent unauthorized access to my information.
