@@ -15,8 +15,8 @@
     - [Student Flow](#d-student-flow)
 - [7. Non-Functional Requirements](#7-Non-Functional-Requirements)
 - [8. User Interface Requirements](#8-User-Interface-Requirements)
+  - [Key Screens](#Key-Screens-Overview)
   - [Wireframes](#Wireframes)
-  - [Key Screens Overview](#Key-Screens-Overview)
   - [Failure Cases](#Failure-cases)
 - [9. Data Governance & Ethics](#9-data-governance--ethics)
 - [10. Release & QA Checklist](#10-release--qa-checklist)
@@ -408,17 +408,8 @@ As a registered student, I can continue an assignment that I previously started,
 ---
 
 ## 8. User Interface Requirements
-### Wireframes
-**Teacher Wireframe**
-[![teacher wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/teacher-wireframe.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/teacher-wireframe.png)
 
-
-**Student Wireframe**
-[![student wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/student-wireframe.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/student-wireframe.png)
-
----
-
-### Key Screens Overview
+### Key Screens
 - **Onboarding**: Role selection (student/teacher), sign-up/login.  
 - **Settings**: Notifications, language, help, app info.  
 - **Teacher**:  
@@ -433,6 +424,14 @@ As a registered student, I can continue an assignment that I previously started,
   - **Quiz Details & Start**: View quiz info and begin solving.
   - **Recording & Results**: Answers are recorded and results shown with basic analytics.
   - **Reports & Profile**: Students can track performance trends and edit personal settings.  
+
+### Wireframes
+**Teacher Wireframe**
+[![teacher wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/teacher-wireframe.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/teacher-wireframe.png)
+
+
+**Student Wireframe**
+[![student wireframe](https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/student-wireframe.png)](https://github.com/snuhcs-course/swpp-2025-project-team-03/blob/main/docs/images/student-wireframe.png)
 
 ---
 
