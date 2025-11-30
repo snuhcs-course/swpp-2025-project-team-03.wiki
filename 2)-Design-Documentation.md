@@ -445,9 +445,7 @@ The LangGraph state machine consists of four nodes:
 - `recalled_time`: Incremented count of follow-ups on this question chain (capped at 4).
 - `tail_question`: The generated question object (or empty dict if skipped).
 
-**Factory instantiation**: Tail questions are stored via `TailQuestionFactory.create_question()`, which inherits `personal_assignment`, `number`, `topic`, and `achievement_code` from the base question, automatically computes the next `recalled_num`, and links via `base_question` foreign key.
-
-<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/bucket-flow.png" width="1000"/>
+<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/langgraph-iter5.png" width="500"/>
 
 
 #### 4.2.1 Multimodal Feature Extraction
@@ -483,25 +481,13 @@ The extracted 25-dimensional feature vector is fed into a pre-trained XGBoost (v
 1. **Feature preprocessing**: Ratio-based features (`repeat_cnt_ratio`, `filler_words_cnt_ratio`, `pause_cnt_ratio`) are computed on-the-fly by dividing raw counts by `word_cnt`. Missing or `None` values are imputed to 0.0 to prevent null propagation.
 2. **Feature alignment**: The 25 features are arranged into a pandas DataFrame with columns ordered according to `FEATURE_COLUMNS` (the exact sequence used during training), ensuring input schema consistency.
 3. **Regression prediction**: XGBoost predicts a continuous score `pred_cont` ∈ [1, 8], which is rounded to the nearest integer `pred_rounded` and clipped to the valid range.
-4. **Grade mapping**: The rounded score is mapped to a letter grade via the rule: `A` (7-8), `B` (5-6), `C` (3-4), `D` (1-2).
+4. **Grade mapping**: The rounded score is mapped to a letter grade via the rule: `A` (7-8), `B` (5-6), `C` (3-4), `D` (1-2).  
+Invalid or failed STT transcripts (detected via marker strings such as "음성 인식 실패" or empty content) trigger an automatic minimum score of 1 (grade `D`)
 5. **Output**: A dictionary of confidence score (`pred_cont`, `pred_rounded`, `pred_letter`) is returned for downstream routing decisions.
 
-The model exploits gradient-boosted decision trees to capture nonlinear interactions among acoustic, linguistic, and semantic features, achieving inference **latency < 0.4 seconds** (excluding feature extraction). The joblib-serialized model is loaded once per server lifetime and cached in memory for efficiency.
+The model exploits gradient-boosted decision trees to capture nonlinear interactions among acoustic, linguistic, and semantic features, achieving inference **latency < 0.4 seconds** (excluding feature extraction). The joblib-serialized model is loaded once per server lifetime and cached in memory for efficiency.  
 
 <img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/inference-flow-iter5.png" width="800"/>
-
-**Inference and Confidence Threshold**
-
-At inference time, the model outputs a continuous prediction.
-For robustness, invalid or failed STT transcripts (detected via marker strings such as "음성 인식 실패" or empty content) trigger an automatic minimum score of 1 (grade `D`), bypassing model inference entirely.
-
-The continuous confidence score (pred_cont) is used in the application layer (`backend/submissions/views.py`) to determine whether a student's response requires follow-up questioning. A configurable threshold high_thr (default: 3.45 on the 1–8 scale) serves as the decision boundary:  
-
-`Score ≥ high_thr`: The response is considered sufficiently confident. Depending on correctness, the system either moves to the next base question (ONLY_CORRECT) or generates an easier clarification question.  
-
-`Score < high_thr`: The response indicates low confidence, triggering the tail question generator to probe the student's understanding with a follow-up question (ASK).  
-
-This threshold-based routing enables adaptive questioning: students demonstrating high confidence proceed efficiently through the material, while those showing uncertainty receive additional scaffolding questions to reinforce learning.
 
 #### 4.2.3 Training the Confidence Scoring Model
 
