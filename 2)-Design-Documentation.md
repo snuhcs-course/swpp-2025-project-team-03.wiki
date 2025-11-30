@@ -488,6 +488,8 @@ The extracted 25-dimensional feature vector is fed into a pre-trained XGBoost (v
 
 The model exploits gradient-boosted decision trees to capture nonlinear interactions among acoustic, linguistic, and semantic features, achieving inference **latency < 0.4 seconds** (excluding feature extraction). The joblib-serialized model is loaded once per server lifetime and cached in memory for efficiency.
 
+<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/inference-flow-iter5.png" width="1000"/>
+
 **Inference and Confidence Threshold**
 
 At inference time, the model outputs a continuous prediction.
@@ -500,8 +502,6 @@ The continuous confidence score (pred_cont) is used in the application layer (`b
 `Score < high_thr`: The response indicates low confidence, triggering the tail question generator to probe the student's understanding with a follow-up question (ASK).  
 
 This threshold-based routing enables adaptive questioning: students demonstrating high confidence proceed efficiently through the material, while those showing uncertainty receive additional scaffolding questions to reinforce learning.
-
-<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/inference-flow-iter5.png" width="1000"/>
 
 #### 4.2.3 Training the Confidence Scoring Model
 
