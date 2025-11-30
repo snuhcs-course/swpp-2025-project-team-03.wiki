@@ -3,8 +3,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Add backend tests
+- 🔧 Today: Implement network error handling in Student's Screen & Draw diagrams
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -40,8 +40,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Add roberta model into pipelines 
+- 🔧 Today: Add backend tests
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -77,8 +77,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Add achievement standards into base question generation & fix explanation style
+- 🔧 Today: Add roberta model into pipelines
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -114,8 +114,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Test roberta model
+- 🔧 Today: Add achievement standards into base question generation & fix explanation style
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -152,8 +152,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Test trained inference model
+- 🔧 Today: Test roberta model
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -190,7 +190,7 @@
 ### 👤 Doyeon Kim
 
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Test trained inference model
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -226,7 +226,7 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
+- ✅ Yesterday: Improve and fix AssignmentScreen's UI 
 - 🔧 Today: None
 - ⚠ Blockers: None
 
@@ -263,8 +263,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Improve AssignmentDetailScreen's UI
+- 🔧 Today: Improve and fix AssignmentScreen's UI 
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -300,8 +300,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Fix few bugs on AssignmentScreen
+- 🔧 Today: Improve AssignmentDetailScreen's UI
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -337,8 +337,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Refactor Student's Screens & Improve UI
+- 🔧 Today: Fix few bugs on AssignmentScreen
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -374,8 +374,8 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Refactor Student's Screens
+- 🔧 Today: Refactor Student's Screens & Improve UI
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -412,7 +412,7 @@
 ### 👤 Doyeon Kim
 
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Refactor Student's Screens
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
@@ -448,7 +448,7 @@
 
 ### 👤 Doyeon Kim
 
-- ✅ Yesterday: None
+- ✅ Yesterday: Fixed infinite loop error when it is the end of assignment
 - 🔧 Today: None
 - ⚠ Blockers: None
 
@@ -486,7 +486,7 @@
 ### 👤 Doyeon Kim
 
 - ✅ Yesterday: None
-- 🔧 Today: None
+- 🔧 Today: Fixed infinite loop error when it is the end of assignment
 - ⚠ Blockers: None
 
 ### 👤 Jiho Chang
