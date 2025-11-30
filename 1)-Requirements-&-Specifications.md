@@ -39,8 +39,9 @@
 | 3.0    | 2025-11-09 | Expanded detailed requirements, KPIs, and compliance criteria |
 | 3.1    | 2025-11-11 | Updated User Stories, Release & QA Checklist|
 | 3.2    | 2025-11-15 | Updated Failure case & WireFrame |
-| 3.3    | 2025-11-26 | Updated User Acceptance Criteria |
-| 3.4    | 2025-11-29 | Updated Adaptive Feedback Buckets |
+| 4.1    | 2025-11-26 | Updated User Acceptance Criteria |
+| 4.2    | 2025-11-29 | Updated Adaptive Feedback Buckets |
+| 4.3    | 2025-11-30 | Updated Failure cases |
 ---
 
 ## 2. Project Abstract
