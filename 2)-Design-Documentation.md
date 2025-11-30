@@ -447,7 +447,7 @@ The LangGraph state machine consists of four nodes:
 
 **Factory instantiation**: Tail questions are stored via `TailQuestionFactory.create_question()`, which inherits `personal_assignment`, `number`, `topic`, and `achievement_code` from the base question, automatically computes the next `recalled_num`, and links via `base_question` foreign key.
 
-<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/vucket-flow.png" width="1000"/>
+<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/bucket-flow.png" width="1000"/>
 
 
 #### 4.2.1 Multimodal Feature Extraction
