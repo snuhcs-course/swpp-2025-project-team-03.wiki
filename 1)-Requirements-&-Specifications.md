@@ -553,6 +553,7 @@ As a new user, I can sign up using my email, password, and role (teacher or stud
 **User Story:**
 As a registered user, I can sign in using my email and password, so that I can access the app securely and resume my activities based on my role (teacher or student).
 
+**Acceptance Criteria:**
 - Given the user already has a registered account
 - And is on the login screen
 - When the user enters a valid email and password and taps the "로그인" (Sign In) button
