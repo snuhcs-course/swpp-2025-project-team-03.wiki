@@ -11,3 +11,4 @@ Here you can find all documentation related to our system.
 - [Dataset-Info](6%29-Dataset-Info)
 - [Convention](7%29-Convention)
 - [Summary of Test files](8%29-summary-of-test-files)
+- [Setup Guide](9%29-setup-guide)
