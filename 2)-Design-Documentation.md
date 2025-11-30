@@ -34,7 +34,7 @@
 | Version | Date       | Message                                                           |
 | ------- | ---------- | ----------------------------------------------------------------- |
 | 0.1     | 2025-10-02 | Initial draft created                                             |
-| 1.1     | 2025-10-14 | Update api specification                                          |
+| 1.1     | 2025-10-14 | Update API specification                                          |
 | 1.2     | 2025-10-14 | Add Table of Contents                                             |
 | 1.3     | 2025-10-16 | Update Testing Plan & ERD                                         |
 | 1.4     | 2025-10-16 | Update Frontend class diagram                                     |
@@ -42,12 +42,12 @@
 | 2.2     | 2025-10-30 | Update API specification(ver.2)                                   |
 | 2.3     | 2025-10-30 | Update ERD & Data models                                          |
 | 2.4     | 2025-10-30 | Update architecture diagram                                       |
-| 2.5     | 2025=11-01 | Update Iter3 final ERD & API specification(ver.2)                 |
+| 2.5     | 2025-11-01 | Update Iter3 final ERD & API specification(ver.2)                 |
 | 2.6     | 2025-11-02 | Update Testing Plan & Results                                     |
 | 3.1     | 2025-11-09 | Added detailed architecture, data flow, and DevOps specifications |
 | 3.2     | 2025-11-11 | Added Testing Plan                                                |
 | 3.3     | 2025-11-15 | Added Risk Mitigation & Update Architecture, ERD, WireFrame       |
-| 4.1     | 2025-11-16 | Upadate Testing Plan                                              |
+| 4.1     | 2025-11-16 | Update Testing Plan                                              |
 | 4.2     | 2025-11-20 | Update system architecture description & typo                     |
 | 4.3     | 2025-11-26 | Update ERD & API Overview                                         |
 | 4.4     | 2025-11-29 | Added AI Feature Pipeline                                         |
@@ -230,7 +230,7 @@ Currently there is no external event bus. Key state transitions occur inside the
 
 ### 3.1 Backend API Overview
 
-All endpoints are served under `/api/` and return the standard envelope `{ "success": bool, "data": ?? "message": str | null, "error": str | null }`. Detailed API documentation and test interface are available at `/swagger/`.
+All endpoints are served under `/api/` and return the standard envelope `{ "success": bool, "data": any, "message": str | null, "error": str | null }`. Detailed API documentation and test interface are available at `/swagger/`.
 
 **Core**
 
@@ -365,7 +365,7 @@ All endpoints are served under `/api/` and return the standard envelope `{ "succ
 
 ## 4. AI Feature Pipeline
 
-The VoiceTutor system employs a multi-stage AI pipeline to extract meaningful signals from student responses, generating adaptive questions and optimize curriculum alignment. This section details the question generation workflows, confidence analysis, and achievement standard inference.
+The VoiceTutor system employs a multi-stage AI pipeline to extract meaningful signals from student responses, generating adaptive questions and optimizing curriculum alignment. This section details the question generation workflows, confidence analysis, and achievement standard inference.
 
 ### 4.1 Base Question Generation
 
@@ -411,8 +411,8 @@ The LangGraph state machine consists of four nodes:
 2. **Derive & route node**: Deterministic Python function that:
 
    - Combines `is_correct` (from planner) with the ML-inferred confidence score (`eval_grade`) to assign the student to one of four **buckets** via a correctness × confidence matrix:
-     - **Bucket A**: Correct + High confidence (≥4) → "ONLY_CORRECT" (no follow-up).
-     - **Bucket B**: Correct + Low confidence (<4) → "ASK" (reinforcement question).
+     - **Bucket A**: Correct + High confidence (≥ high_thr) → "ONLY_CORRECT" (no follow-up).
+     - **Bucket B**: Correct + Low confidence (< high_thr) → "ASK" (reinforcement question).
      - **Bucket C**: Incorrect + High confidence → "ASK" (misconception correction).
      - **Bucket D**: Incorrect + Low confidence → "ASK" (scaffolding/hint question).
    - Selects a **strategy** and **few-shot example** tailored to the bucket (e.g., "Ask a slightly harder conceptual extension" for B, "Identify the specific misconception and provide a contrasting example" for C).
@@ -460,7 +460,7 @@ When a student submits a spoken answer via WAV audio file, the system extracts a
 
 **Linguistic Features (5 dimensions)** are extracted from the STT transcript using `extract_features_from_script.py`:
 
-- **Disfluency markers**: `repeat_cnt_ratio` (repetition count ratio), `filler_words_cnt_ratio` (frequency of Korean filler words such as "어", "음", "그니까" detected via rule-based lexicon matching with fuzzy tolerance), and `pause_cnt_ratio` (normalized by word count).
+- **Disfluency markers**: `repeat_cnt_ratio` (repetition count ratio) and `filler_words_cnt_ratio` (frequency of Korean filler words such as "어", "음", "그니까" detected via rule-based lexicon matching with fuzzy tolerance).
 - **Lexical metrics**: `word_speed` (words per sentence), `avg_sentence_len` (average sentence length in words).
 
 **Semantic Features (13 dimensions)** are computed by encoding the transcript into sentence embeddings using a locally cached Korean SBERT model (`snunlp/KR-SBERT-V40K-klueNLI-augSTS`, a Sentence-BERT variant fine-tuned on Korean NLI and STS datasets):
@@ -643,7 +643,7 @@ During inference, input text is tokenized and passed to the trained classifier t
 **Schedule & Frequency**
 - **When**:
   - Conducted continuously during feature development.
-  - Each developer must run unit tests before creating a PR to develop.
+  - Each developer must run unit tests before creating a PR to develop branch.
   - Integration tests are executed every weekend.
 - **Frequency**:
   - Unit Tests → Daily (local development)
@@ -655,7 +655,7 @@ During inference, input text is tokenized and passed to the trained classifier t
   - Ensure tests pass before opening PRs.
 - **PM**:
   - Reviews PRs and enforces testing compliance.
-  - Execute weekly integration tests.
+  - Executes weekly integration tests.
 
 #### 5.1.1 Backend Testing
 
@@ -663,7 +663,7 @@ During inference, input text is tokenized and passed to the trained classifier t
 - **Architecture**: MTV, but templates are not used on backend (API-only).
 - **Coverage goal**: > 90% coverage per component.
 - **Testing Result**
-  - Passed 532 tests and achieved total 93% total coverage.
+  - Passed 532 tests and achieved 93% total coverage.
   - Per component coverage: Models: 100%, Views: 97.7%
   - Excluded manage.py, migrations, commands for dummy db, test files in tests.
 
@@ -1121,7 +1121,7 @@ Selected User Stories
 3. Student participates in a voice quiz session
 
 - As a registered student user enrolled in the class,
-- I can start a conversational quiz sessions and submit my spoken answers,
+- I can start a conversational quiz session and submit my spoken answers,
 - so that my submission is recorded and I can receive AI-generated follow-up questions tailored to my weak areas.
 
 4. Student reviews their assignment
@@ -1174,7 +1174,7 @@ Selected User Stories
 
 **Storage & Infrastructure:**
 
-- **Cloud Storage**: AWS S3 for PDFs, audio files, and generated reports
+- **Cloud Storage**: AWS S3 for material PDFs
 - **Web Server**: Nginx + Gunicorn (15 workers, 4 threads per worker)
 
 ## 7. Risk Management & Mitigation
