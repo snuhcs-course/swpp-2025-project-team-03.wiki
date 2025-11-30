@@ -1,4 +1,41 @@
 <details>
+<summary> Date: 2025-11-30</summary>
+
+### 👤 Doyeon Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Jiho Chang
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junha Kim
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Junyoung An
+
+- ✅ Yesterday: None
+- 🔧 Today: None
+- ⚠ Blockers: None
+
+### 👤 Suhan Jang
+
+- ✅ Yesterday: Add description on AI Features in design documentation & add more figures
+- 🔧 Today: add few more test, revise documentation, iter5 submission
+- ⚠ Blockers: None
+
+</details>
+
+---
+
+<details>
 <summary> Date: 2025-11-29</summary>
 
 ### 👤 Doyeon Kim
@@ -27,8 +64,8 @@
 
 ### 👤 Suhan Jang
 
-- ✅ Yesterday: TA meeting, final meeting, manage schedule, pr review
-- 🔧 Today: Setup deploy cd logic, pr review
+- ✅ Yesterday: Setup deploy cd logic, pr review
+- 🔧 Today: Add description on AI Features in design documentation & add more figures
 - ⚠ Blockers: None
 
 </details>
