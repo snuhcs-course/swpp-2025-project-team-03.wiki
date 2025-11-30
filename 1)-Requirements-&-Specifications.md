@@ -17,7 +17,7 @@
 - [8. User Interface Requirements](#8-User-Interface-Requirements)
   - [Key Screens](#Key-Screens)
   - [Wireframes](#Wireframes)
-  - [Failure Cases](#Failure-cases)
+  - [Risk Management & Dealing Failure Cases](#risk-management-dealing-failure-cases)
 - [9. Data Governance & Ethics](#9-data-governance--ethics)
 - [10. Release & QA Checklist](#10-release--qa-checklist)
 
