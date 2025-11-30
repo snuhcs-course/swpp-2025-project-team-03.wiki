@@ -41,7 +41,7 @@
 | 3.2    | 2025-11-15 | Updated Failure case & WireFrame |
 | 4.1    | 2025-11-26 | Updated User Acceptance Criteria |
 | 4.2    | 2025-11-29 | Updated Adaptive Feedback Buckets |
-| 4.3    | 2025-11-30 | Updated Failure cases |
+| 4.3    | 2025-11-30 | Updated Failure Cases |
 ---
 
 ## 2. Project Abstract
