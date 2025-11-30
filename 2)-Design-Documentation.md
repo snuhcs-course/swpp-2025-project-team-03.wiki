@@ -472,6 +472,8 @@ When a student submits a spoken answer via WAV audio file, the system extracts a
 
 The pipeline gracefully handles STT failures by substituting a fallback string ("음성 인식 실패") and propagating default feature values (0.0), ensuring robustness to noisy or unintelligible audio inputs.
 
+<img src="https://raw.githubusercontent.com/snuhcs-course/swpp-2025-project-team-03/main/docs/images/feature-diagram-iter5.png" width="650"/>
+
 #### 4.2.2 Confidence Scoring via XGBoost Regression
 
 The extracted 25-dimensional feature vector is fed into a pre-trained XGBoost (v3.0.5) regression model to produce a continuous confidence score. The model, stored as `backend/submissions/machine/model.joblib`, was trained on an annotated dataset of student speech with human-labeled scoring. Details are described in **4.2.3**.
