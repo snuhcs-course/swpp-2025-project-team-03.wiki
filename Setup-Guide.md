@@ -1,13 +1,13 @@
 # Setup Guide
 
-## Environment Requirements
+### Environment Requirements
 
 - **Backend**: Django (Python 3.8+)
 - **Frontend**: Android (Kotlin, Jetpack Compose)
 - **Database**: SQLite (development) / PostgreSQL (production)
 - **External Services**: OpenAI API, AWS S3, Google Cloud Speech-to-Text API
 
-## Step 1: Backend Setup
+### Step 1: Backend Setup
 
 **Note**: The backend is currently running on Team 3's remote server. You can use the app directly without local backend setup.
 
@@ -113,7 +113,7 @@ python manage.py runserver
 
 </details>
 
-## Step 2: Run Android App
+### Step 2: Run Android App
 
 1. **Open Android Studio** and open the `frontend` directory
 
