@@ -15,8 +15,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Revised UAT steps, Set poster outlines
+- 🔧 Today: Added some error handlings in frontend
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -52,8 +52,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Revised UAT steps
+- 🔧 Today: Revised UAT steps, Set poster outlines
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -89,8 +89,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Set UAT steps for "Teacher generates a quiz from a pdf material"
+- 🔧 Today: Revised UAT steps
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
@@ -126,8 +126,8 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
-- 🔧 Today: None
+- ✅ Yesterday: Refactored TeacherStudentReportScreen, TeacherStudentsScreen
+- 🔧 Today: Set UAT steps for "Teacher generates a quiz from a pdf material"
 - ⚠ Blockers: None
 
 ### 👤 Junyoung An
