@@ -1095,13 +1095,6 @@ Both frontend and backend tests are integrated into development workflows:
 - **Test groups**: Android instrumentation tests split into 5 groups (connectedDebug1-5) for optimized execution
 - **CI/CD readiness**: GitHub Actions configuration for automated format checks and automated deployment
 
-### 5.1.3 AI Evaluation Testing
-
-- **Golden Set**: Curated dataset of 200 annotated responses (science, math, language) with human rubrics; baseline agreement ≥ 85%.
-- **Regression Guardrails**: Each AI prompt/template change triggers automated comparison against the golden set with statistical significance check (McNemar’s test).
-- **Stress Scenarios**: Evaluate STT + scoring pipeline with noisy audio, code-switching, and long pauses; ensure graceful degradation and clear feedback to users.
-- **Explainability Review**: Random sample of AI feedback audited weekly by pedagogy lead; flagged feedback enters retraining backlog.
-
 ### 5.2 Acceptance Testing
 
 Selected User Stories
