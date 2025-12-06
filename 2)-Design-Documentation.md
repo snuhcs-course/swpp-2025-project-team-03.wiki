@@ -1145,7 +1145,7 @@ Selected User Stories
 
 **Feedbacks**
 
-- "The Student Registration and Delete buttons being visible only after scrolling is inconvenient.  
+- The Student Registration and Delete buttons being visible only after scrolling is inconvenient.  
 → Updated so the buttons are now fixed at the bottom.  
 
 - When skipping a question, showing “Grading…” feels awkward; it would be better to indicate that a new question is being generated.  
