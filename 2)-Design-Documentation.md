@@ -1128,10 +1128,6 @@ Selected User Stories
 - I can access each enrolled student's statistics and reports based on Korean curriculum standards,
 - so that I can assess their understandings and identify weak areas
 
-**Schedule**
-
-- Conducted at 12/4.
-
 **Responsibilities**
 
 - **PM**:
@@ -1140,15 +1136,22 @@ Selected User Stories
 - **Developers**:
   - Support setup, fix identified bugs, and assist in validation.
 
+**Schedule**
+
+- Conducted at 12/4.
+
+**Result**
+- passed all 69 test cases
+
 **Feedbacks**
 
-"The Student Registration and Delete buttons being visible only after scrolling is inconvenient.  
+- "The Student Registration and Delete buttons being visible only after scrolling is inconvenient.  
 → Updated so the buttons are now fixed at the bottom.  
 
-When skipping a question, showing “Grading…” feels awkward; it would be better to indicate that a new question is being generated.  
+- When skipping a question, showing “Grading…” feels awkward; it would be better to indicate that a new question is being generated.  
 → Changed the message to “Grading & Generating Question”.  
 
-When expanding a tail question, it’s hard to notice that it actually opened.  
+- When expanding a tail question, it’s hard to notice that it actually opened.  
 → Adjusted the behavior so clicking “Expand Tail Question” automatically scrolls down slightly to reveal the generated tail question.  
 
 ---
