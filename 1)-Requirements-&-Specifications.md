@@ -257,7 +257,7 @@ The four-category scheme also improves interpretability and actionability. Rathe
 
 - **Given:** A valid PDF is selected. The "문제 개수" field has a default value or is empty.
 - **When:** Teacher enters 0 or a negative number, or attempts to enter non-numeric characters into the "문제 개수" field.
-- **Then:** Non-numeric characters are blocked or ignored so that only digits remain. If the resulting value is 0 or negative and the teacher tries to create the assignment, validation fails and an error such as "문제 개수는 1 이상이어야 합니다" is shown.
+- **Then:** Non-numeric characters are blocked or ignored so that only digits remain. If the resulting value is 0 and the teacher tries to create the assignment, validation fails and an error such as "문제 개수는 1 이상이어야 합니다" is shown.
 
 **Step 5: Assign to students**
 
@@ -269,9 +269,9 @@ The four-category scheme also improves interpretability and actionability. Rathe
 - **When:** Teacher switches the radio button to "선택한 학생에게만 배정", then uses the student list to toggle "전체 선택" and to check or uncheck individual students.
 - **Then:** When "선택한 학생에게만 배정" is selected, a student list for the class is displayed with an "전체 선택" checkbox and individual student checkboxes. "전체 선택" toggles all students; individual checkboxes reflect the teacher's final selection.
 
-- **Given:** All required fields are valid. The selected class has no enrolled students. The "선택한 학생에게만 배정" radio button is selected.
-- **When:** Teacher opens or views the student selection section for the selected class.
-- **Then:** A message "해당 반에 학생이 등록되지 않았습니다." is displayed. No student checkbox list is rendered.
+- **Given:** All required fields are valid. The selected class has no enrolled students.
+- **When:** Teacher tries to select "선택한 학생에게만 배정".
+- **Then:** The "선택한 학생에게만 배정" radio button is disabled. Teacher cannot choose that option.
 
 **Step 6: Create assignment**
 
