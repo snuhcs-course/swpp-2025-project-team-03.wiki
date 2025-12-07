@@ -15,7 +15,7 @@
 
 ### 👤 Junha Kim
 
-- ✅ Yesterday: None
+- ✅ Yesterday: Added some error handlings in frontend
 - 🔧 Today: None
 - ⚠ Blockers: None
 
